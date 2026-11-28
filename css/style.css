@@ -708,3 +708,25 @@ a.today-card:hover { outline: 2px solid var(--primary); }
   body.printing-marking-scheme h1, body.printing-marking-scheme h2, body.printing-marking-scheme h3 { color:#111!important; }
   body.printing-marking-scheme * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
 }
+
+
+/* ---------- Interactive simulation laboratory ---------- */
+.sim-lab-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start;margin-top:20px}
+.sim-picker-panel,.sim-workspace{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.sim-list{display:grid;gap:7px;margin-top:12px}
+.sim-list-button{width:100%;text-align:left;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);cursor:pointer;font:inherit}
+.sim-list-button.active{border-color:var(--primary);background:var(--primary-soft);font-weight:800}
+.sim-heading h2{font-size:1.4rem;margin:8px 0 3px}
+.sim-control-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.sim-input{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--border);border-radius:9px;background:var(--bg)}
+.sim-input span{font-size:.9rem;color:var(--muted)}
+.sim-input strong{font-size:.95rem;font-variant-numeric:tabular-nums}
+.sim-input input{width:100%;accent-color:var(--accent)}
+.sim-visual-panel{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg);padding:8px}
+#sim-canvas{display:block;width:100%;height:auto}
+.sim-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}
+.sim-result{display:flex;flex-direction:column;gap:5px;padding:12px;border-radius:9px;background:var(--primary-soft)}
+.sim-result span{font-size:.82rem;color:var(--muted)}
+.sim-result strong{font-size:1.05rem;color:var(--primary);overflow-wrap:anywhere}
+.sim-lab-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+@media(max-width:800px){.sim-lab-layout{grid-template-columns:1fr}.sim-list{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
