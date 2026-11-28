@@ -24,7 +24,6 @@ if (!topic) {
   // Title area
   document.getElementById("topic-header").innerHTML = `
     <span class="tag ${subjectClass(topic.subject)}">${topic.subject}</span>
-    <span class="level">${topic.level}</span>
     <h1>${topic.title}</h1>
     <p class="lead">${topic.summary}</p>
     ${best ? `<p class="score-badge">Your best quiz score: ${best.score}/${best.total}</p>` : ""}`;
