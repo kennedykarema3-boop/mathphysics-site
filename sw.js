@@ -108,7 +108,7 @@ self.addEventListener("fetch", function (event) {
   event.respondWith(
     caches.open(CACHE_NAME).then(function (cache) {
       const isPageOrCode = request.mode === "navigate" ||
-        /\\.(?:html|js|css)$/.test(url.pathname);
+        /\.(?:html|js|css)$/.test(url.pathname);
       if (isPageOrCode) {
         return fetch(request).then(function (response) {
           if (response.ok && response.type === "basic") cache.put(key, response.clone());
