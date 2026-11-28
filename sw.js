@@ -11,6 +11,15 @@ const SHELL_FILES = [
   "./css/style.css",
   "./js/layout.js",
   "./js/data.js",
+  "./js/extra-topics.js",
+  "./js/new-topics.js",
+  "./js/topic-pack-2026.js",
+  "./js/form4-topic-pack.js",
+  "./js/extension-topic-pack.js",
+  "./js/question-expansion-pack.js",
+  "./js/question-expansion-pack-2.js",
+  "./js/topic-expansion-120.js",
+  "./js/advanced-topic-pack.js",
   "./js/progress.js",
   "./js/home.js"
 ];
@@ -39,7 +48,7 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (names) {
       return Promise.all(names.map(function (name) {
-        return name.startsWith("mathphysics-shell-") && name !== CACHE_NAME
+        return name.startsWith("mathphysics-") && name !== CACHE_NAME
           ? caches.delete(name)
           : Promise.resolve(false);
       }));
