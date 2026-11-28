@@ -1,15 +1,90 @@
-/* Temporary pass-through service worker.
-   Clears previous application caches and immediately activates.
-   It deliberately does not intercept requests while launch is being stabilized. */
+/* MathPhysics Hub service worker.
+   Version changes create a waiting worker. It only activates after an
+   explicit SKIP_WAITING message from the user's "Install update" action.
+*/
+const CACHE_NAME = "mathphysics-shell-v25";
+const SHELL_FILES = [
+  "./",
+  "./index.html",
+  "./offline.html",
+  "./manifest.webmanifest",
+  "./css/style.css",
+  "./js/layout.js",
+  "./js/data.js",
+  "./js/progress.js",
+  "./js/home.js"
+];
+
 self.addEventListener("install", function (event) {
-  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(function (cache) {
+      return cache.addAll(SHELL_FILES.map(function (path) {
+        return new Request(new URL(path, self.registration.scope).href, { cache: "reload" });
+      })).catch(function (error) {
+        // A missing optional shell asset must not make the entire app unusable.
+        console.warn("Some MathPhysics shell files could not be cached:", error);
+      });
+    })
+  );
+  // Deliberately do not call skipWaiting() here.
 });
+
+self.addEventListener("message", function (event) {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (names) {
-      return Promise.all(names.map(function (name) { return caches.delete(name); }));
+      return Promise.all(names.map(function (name) {
+        return name.startsWith("mathphysics-shell-") && name !== CACHE_NAME
+          ? caches.delete(name)
+          : Promise.resolve(false);
+      }));
     }).then(function () {
       return self.clients.claim();
+    })
+  );
+});
+
+self.addEventListener("fetch", function (event) {
+  const request = event.request;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  const appScope = new URL(self.registration.scope);
+  if (url.origin !== appScope.origin || !url.href.startsWith(appScope.href)) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request).then(function (response) {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+        }
+        return response;
+      }).catch(function () {
+        return caches.match(request).then(function (cached) {
+          return cached || caches.match(new URL("offline.html", appScope).href) ||
+            caches.match(new URL("index.html", appScope).href);
+        });
+      })
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request).then(function (cached) {
+      const network = fetch(request).then(function (response) {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+        }
+        return response;
+      });
+      return cached || network;
     })
   );
 });
