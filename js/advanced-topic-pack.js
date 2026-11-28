@@ -498,16 +498,24 @@
     "Which option gives the correct meaning of {label} for {title}?"
   ];
   function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+  factPool.forEach(f => { f.h = hash(f.text); });
   entries.forEach(({subject,data}) => {
     const [id,title,summary,formulas,facts]=data;
     if(TOPICS.some(t=>t.id===id)) return;
-    const distractors=factPool.filter(f=>f.subject===subject && !facts.some(x=>x[1]===f.text)).map(f=>f.text);
+    const own=new Set(facts.map(x=>x[1]));
+    const distractors=factPool.filter(f=>f.subject===subject && !own.has(f.text));
     const quiz=[];
     facts.forEach((fact,i)=>{
       for(let variant=0;variant<2;variant++){
         const qtext=stems[(i*2+variant)%stems.length].replace("{label}",fact[0]).replace("{title}",title);
-        const pool=distractors.slice().sort((a,b)=>hash(id+"|"+i+"|"+variant+"|"+a)-hash(id+"|"+i+"|"+variant+"|"+b));
-        const options=[fact[1],...pool.slice(0,3)];
+        // Pick 3 wrong answers in one fast pass (no full sort per question)
+        const seed=hash(id+"|"+i+"|"+variant);
+        const best=[];
+        for(const f of distractors){
+          const score=Math.imul(f.h^seed,2654435761)>>>0;
+          if(best.length<3||score<best[2].s){best.push({s:score,t:f.text});best.sort((a,b)=>a.s-b.s);if(best.length>3)best.pop();}
+        }
+        const options=[fact[1],...best.map(b=>b.t)];
         const correct=hash(id+"|answer|"+i+"|"+variant)%4;
         const answerText=options[0];options[0]=options[correct];options[correct]=answerText;
         quiz.push({question:qtext,options,answer:correct,explanation:fact[1],difficulty:variant===0?"Standard":"Challenge"});

@@ -75,23 +75,34 @@ window.MPH_SYLLABUS_EXTENSION={addedTopics:96,mathematics:48,physics:48};
     return { topic: topic, facts: factsFor(topic) };
   });
 
+  // Build each subject's pool of possible wrong answers ONCE (fast).
+  // Previously this was rebuilt for every question, freezing phones.
+  var subjectPools = {};
+  topicFacts.forEach(function (entry) {
+    var subject = entry.topic.subject;
+    var pool = subjectPools[subject] || (subjectPools[subject] = { list: [], seen: {} });
+    entry.facts.forEach(function (row) {
+      var lower = row.text.toLowerCase();
+      if (pool.seen[lower]) return;
+      pool.seen[lower] = true;
+      pool.list.push({ text: row.text, lower: lower, owner: entry.topic.id, h: hash(row.text) });
+    });
+  });
+
   function distractorsFor(topic, fact, index) {
-    var pool = [];
-    topicFacts.forEach(function (entry) {
-      if (entry.topic.id === topic.id) return;
-      if (entry.topic.subject !== topic.subject) return;
-      entry.facts.forEach(function (row) {
-        var text = row.text;
-        if (text.toLowerCase() !== fact.toLowerCase() &&
-            !pool.some(function (item) { return item.toLowerCase() === text.toLowerCase(); })) {
-          pool.push(text);
-        }
-      });
-    });
-    pool.sort(function (a, b) {
-      return hash(topic.id + "|" + index + "|" + a) - hash(topic.id + "|" + index + "|" + b);
-    });
-    return pool.slice(0, 3);
+    var pool = subjectPools[topic.subject];
+    if (!pool) return [];
+    var factLower = fact.toLowerCase();
+    var seed = hash(topic.id + "|" + index);
+    var best = []; // keep the 3 lowest scores
+    for (var i = 0; i < pool.list.length; i++) {
+      var item = pool.list[i];
+      if (item.owner === topic.id || item.lower === factLower) continue;
+      var score = Math.imul(item.h ^ seed, 2654435761) >>> 0;
+      if (best.length < 3) { best.push({ s: score, t: item.text }); best.sort(function (a, b) { return a.s - b.s; }); }
+      else if (score < best[2].s) { best[2] = { s: score, t: item.text }; best.sort(function (a, b) { return a.s - b.s; }); }
+    }
+    return best.map(function (b) { return b.t; });
   }
 
   var stems = [
