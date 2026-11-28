@@ -229,7 +229,8 @@
     Object.assign(old,{questions,totalMarks:80,duration:120,paperNumber:paperNo,sectionInstructions:["SECTION A (25 marks): Answer all five compulsory short-answer questions.","SECTION B (55 marks): Answer all five compulsory structured questions."]});
   }
   window.EXAM_PAPERS.forEach(p=>{
-    if(p.subject==="Mathematics"&&(p.paperNumber===1||p.paperNumber===2))makeMathPaper(p,p.paperNumber,Number((p.id.match(/(\d+)$/)||[])[1]||1));
-    if(p.subject==="Physics"&&(p.paperNumber===1||p.paperNumber===2))makePhysicsPaper(p,p.paperNumber,Number((p.id.match(/(\d+)$/)||[])[1]||1));
+    const pNo=p.paperNumber||Number((p.paper.match(/Paper (\d)/)||[])[1]);
+    if(p.subject==="Mathematics"&&(pNo===1||pNo===2)){p.paperNumber=pNo;makeMathPaper(p,pNo,Number((p.id.match(/(\d+)$/)||[])[1]||1));}
+    if(p.subject==="Physics"&&(pNo===1||pNo===2)){p.paperNumber=pNo;makePhysicsPaper(p,pNo,Number((p.id.match(/(\d+)$/)||[])[1]||1));}
   });
 })();
