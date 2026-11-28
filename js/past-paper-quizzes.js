@@ -238,5 +238,115 @@ const PAST_PAPER_QUIZZES = [
   {label:"(b)",prompt:"(i) Define pressure and state its SI unit. (ii) Calculate the pressure exerted by a force of 240 N acting on an area of 0.8 m².",marks:6,scheme:["(i) Pressure is force per unit area (1).","(i) Its SI unit is the pascal, Pa, or N/m² (1).","(ii) P = F / A (2).","(ii) P = 240 / 0.8 = 300 Pa (2)."],answer:"(i) Force per unit area, pascal; (ii) 300 Pa."},
   {label:"(c)",prompt:"A stone of mass 2 kg is whirled in a horizontal circle of radius 0.5 m at a speed of 4 m/s. (i) Calculate the centripetal force. (ii) State what provides this force.",marks:8,scheme:["(i) F = mv² / r (2).","(i) F = 2 × 4² / 0.5 (2).","(i) F = 64 N (2).","(ii) The tension in the string (2)."],answer:"(i) 64 N; (ii) tension in the string."}
  ]}
+]},
+{
+ id:"math-2024-p1",year:2024,subject:"Mathematics",paper:"Paper 1",duration:150,totalMarks:100,
+ instructions:["Answer ALL questions.","Show all working clearly. Unsupported answers may not earn full marks.","Give fractions in their lowest terms unless told otherwise."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"Evaluate (3/5 + 1/2) ÷ 1 3/10, giving your answer as a fraction in its lowest terms.",marks:8,scheme:["Common denominator 10: 6/10 + 5/10 = 11/10 (3).","Write 1 3/10 as 13/10 (2).","11/10 ÷ 13/10 = 11/13 (3)."],answer:"11/13."},
+  {label:"(b)",prompt:"A water tank holds 2,400 litres and is empty. Water flows in at 45 litres per minute and flows out at 15 litres per minute at the same time. How many minutes does it take to fill the tank?",marks:6,scheme:["Net rate of filling = 45 − 15 = 30 litres per minute (2).","Time = 2,400 ÷ 30 (2).","= 80 minutes (2)."],answer:"80 minutes."},
+  {label:"(c)",prompt:"Simplify (x³y⁻²)² ÷ (x⁴y), expressing your answer with positive indices.",marks:6,scheme:["(x³y⁻²)² = x⁶y⁻⁴ (2).","Divide: x^(6 − 4) = x² (2).","y^(−4 − 1) = y⁻⁵, so the answer is x²/y⁵ (2)."],answer:"x²/y⁵."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"Solve the simultaneous equations 2x + 3y = 7 and x + 2y = 4.",marks:8,scheme:["x = 4 − 2y (2).","2(4 − 2y) + 3y = 7 (2).","y = 1 (2).","x = 2 (2)."],answer:"x = 2, y = 1."},
+  {label:"(b)",prompt:"Solve the inequality (x − 1)/2 − (x + 3)/3 < 1.",marks:6,scheme:["Multiply every term by 6: 3(x − 1) − 2(x + 3) < 6 (2).","3x − 3 − 2x − 6 < 6 (2).","x < 15 (2)."],answer:"x < 15."},
+  {label:"(c)",prompt:"Factorise completely 3x³ − 12x.",marks:6,scheme:["Common factor 3x: 3x(x² − 4) (2).","Difference of two squares: x² − 4 = (x − 2)(x + 2) (2).","Answer 3x(x − 2)(x + 2) (2)."],answer:"3x(x − 2)(x + 2)."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"A cuboid measures 8 cm by 5 cm by 3 cm. Calculate its total surface area.",marks:6,scheme:["Surface area = 2(lw + lh + wh) (2).","= 2(40 + 24 + 15) (2).","= 158 cm² (2)."],answer:"158 cm²."},
+  {label:"(b)",prompt:"A chord AB of a circle is 16 cm long. The perpendicular distance from the centre O to the chord is 6 cm. Calculate the radius of the circle.",marks:7,scheme:["Half of the chord = 8 cm (2).","r² = 8² + 6² (3).","r = 10 cm (2)."],answer:"10 cm."},
+  {label:"(c)",prompt:"A cone has a base radius of 6 cm and a slant height of 10 cm. Calculate its curved surface area. Use π = 3.14.",marks:7,scheme:["Curved surface area = πrl (2).","3.14 × 6 × 10 (3).","= 188.4 cm² (2)."],answer:"188.4 cm²."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"Two fair coins are tossed. Find the probability of getting at least one head.",marks:7,scheme:["Sample space: HH, HT, TH, TT (2).","Outcomes with at least one head: HH, HT, TH, so 3 (2).","P(at least one head) = 3/4 (3)."],answer:"3/4."},
+  {label:"(b)",prompt:"The heights of six seedlings, in cm, are 12, 15, 9, 15, 18 and 11. Calculate the mean height and the range.",marks:7,scheme:["Sum of heights = 80 (2).","Mean = 80 ÷ 6 = 13.33 cm (3).","Range = 18 − 9 = 9 cm (2)."],answer:"Mean = 13.33 cm; range = 9 cm."},
+  {label:"(c)",prompt:"The frequency table of marks for 20 pupils shows: 0–9: 4 pupils; 10–19: 6 pupils; 20–29: 8 pupils; 30–39: 2 pupils. State the modal class.",marks:6,scheme:["The modal class is the class with the highest frequency (2).","The highest frequency is 8, for the class 20–29 (2).","Modal class = 20–29 (2)."],answer:"20–29."}
+ ]},
+ {number:5,marks:20,parts:[
+  {label:"(a)",prompt:"f(x) = 3x + 2 and g(x) = x² − 4. Find (i) g(f(1)) and (ii) the inverse function f⁻¹(x).",marks:6,scheme:["f(1) = 5 (1).","g(5) = 25 − 4 = 21 (2).","y = 3x + 2 gives x = (y − 2)/3 (2).","f⁻¹(x) = (x − 2)/3 (1)."],answer:"(i) 21; (ii) f⁻¹(x) = (x − 2)/3."},
+  {label:"(b)",prompt:"Solve the quadratic equation x² − 6x + 4 = 0, giving your answers correct to 2 decimal places.",marks:7,scheme:["Use x = (−b ± √(b² − 4ac)) / 2a (2).","√(36 − 16) = √20 = 4.472 (2).","x = (6 ± 4.472) / 2 (2).","x = 5.24 or x = 0.76 (1)."],answer:"x = 5.24 or x = 0.76."},
+  {label:"(c)",prompt:"The points A(−2, 1) and B(4, 9) are given. Find the midpoint of AB and the length of AB.",marks:7,scheme:["Midpoint = ((−2 + 4)/2, (1 + 9)/2) (2).","Midpoint = (1, 5) (1).","AB = √((4 + 2)² + (9 − 1)²) (2).","AB = √100 = 10 (2)."],answer:"Midpoint (1, 5); AB = 10."}
+ ]}
+]},
+{
+ id:"math-2024-p2",year:2024,subject:"Mathematics",paper:"Paper 2",duration:150,totalMarks:100,
+ instructions:["Answer ALL questions.","Show all working clearly. Give exact answers where appropriate.","Diagrams are not drawn to scale."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"Differentiate y = 5x⁴ − 3x² + 2x − 1 with respect to x.",marks:4,scheme:["5x⁴ differentiates to 20x³ (1).","−3x² differentiates to −6x (1).","2x differentiates to 2 (1).","The constant term becomes 0 (1)."],answer:"dy/dx = 20x³ − 6x + 2."},
+  {label:"(b)",prompt:"Find the equation of the normal to the curve y = x² − 6x + 8 at the point where x = 4.",marks:8,scheme:["dy/dx = 2x − 6 (2).","At x = 4, the gradient of the curve is 2 (2).","At x = 4, y = 16 − 24 + 8 = 0, so the point is (4, 0) (2).","The normal has gradient −1/2, so y = −x/2 + 2 (2)."],answer:"y = −x/2 + 2."},
+  {label:"(c)",prompt:"Find the minimum value of y = x² − 8x + 20 and the value of x at which it occurs.",marks:8,scheme:["dy/dx = 2x − 8 (2).","dy/dx = 0 gives x = 4 (2).","At x = 4, y = 16 − 32 + 20 = 4 (2).","d²y/dx² = 2 > 0, so this is a minimum (2)."],answer:"Minimum value 4 at x = 4."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"Solve tan θ = −1 for 0° ≤ θ ≤ 360°.",marks:6,scheme:["tan⁻¹(1) = 45° (2).","Second-quadrant solution: 180° − 45° = 135° (2).","Fourth-quadrant solution: 360° − 45° = 315° (2)."],answer:"θ = 135° or 315°."},
+  {label:"(b)",prompt:"In triangle PQR, PQ = 7 cm, QR = 9 cm and PR = 12 cm. Calculate angle PQR, correct to 1 decimal place.",marks:7,scheme:["cos Q = (7² + 9² − 12²) / (2 × 7 × 9) (3).","= −14 / 126 = −0.1111 (2).","Angle PQR = 96.4° (2)."],answer:"96.4°."},
+  {label:"(c)",prompt:"A man stands 50 m from the foot of a building. The angle of elevation of the top of the building from where he stands is 25°. Calculate the height of the building, correct to 1 decimal place.",marks:7,scheme:["tan 25° = h / 50 (3).","h = 50 × 0.4663 (2).","h = 23.3 m (2)."],answer:"23.3 m."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"Vectors p = (2, 5) and q = (−1, 3). Find the vector p + q and its magnitude, giving the magnitude correct to 2 decimal places.",marks:6,scheme:["p + q = (1, 8) (2).","|p + q|² = 1 + 64 = 65 (2).","|p + q| = √65 = 8.06 (2)."],answer:"(1, 8); 8.06."},
+  {label:"(b)",prompt:"The point P(3, −2) is translated by the vector (−4, 5). Find the image P′.",marks:6,scheme:["Image = P + (−4, 5) (2).","P′ = (3 − 4, −2 + 5) (2).","P′ = (−1, 3) (2)."],answer:"P′(−1, 3)."},
+  {label:"(c)",prompt:"Triangle ABC has vertices A(1, 1), B(3, 1) and C(1, 4). Find the coordinates of its image after reflection in the y-axis, and state the rule for this reflection.",marks:8,scheme:["A′(−1, 1) (2).","B′(−3, 1) (2).","C′(−1, 4) (2).","Rule: (x, y) → (−x, y) (2)."],answer:"A′(−1, 1), B′(−3, 1), C′(−1, 4); rule (x, y) → (−x, y)."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"Given that log 5 = 0.6990 and log 2 = 0.3010, find (i) log 10 and (ii) log 20.",marks:6,scheme:["log 10 = log 2 + log 5 (2).","= 1 (1).","log 20 = log 2 + log 10 (2).","= 1.3010 (1)."],answer:"(i) 1; (ii) 1.3010."},
+  {label:"(b)",prompt:"Solve 5^(x − 1) = 125.",marks:7,scheme:["125 = 5³ (3).","Equate the indices: x − 1 = 3 (2).","x = 4 (2)."],answer:"x = 4."},
+  {label:"(c)",prompt:"A geometric progression has first term 3 and common ratio 2. The sum of the first n terms is 765. Find n.",marks:7,scheme:["Sₙ = a(rⁿ − 1) / (r − 1) (2).","3(2ⁿ − 1) = 765, so 2ⁿ = 256 (3).","n = 8 (2)."],answer:"n = 8."}
+ ]},
+ {number:5,marks:20,parts:[
+  {label:"(a)",prompt:"A car travels 180 km at 60 km/h and then 120 km at 80 km/h. Calculate its average speed for the whole journey, correct to 1 decimal place.",marks:6,scheme:["Total time = 3 + 1.5 = 4.5 hours (2).","Average speed = 300 ÷ 4.5 (2).","= 66.7 km/h (2)."],answer:"66.7 km/h."},
+  {label:"(b)",prompt:"A man deposits KSh 40,000 in a bank that pays 10% per annum simple interest. After how many years will the amount reach KSh 52,000?",marks:7,scheme:["Interest needed = 52,000 − 40,000 = 12,000 (2).","I = PRT / 100 (2).","12,000 = 40,000 × 10 × t / 100 (2).","t = 3 years (1)."],answer:"3 years."},
+  {label:"(c)",prompt:"Convert a speed of 75 km/h to metres per second, correct to 1 decimal place.",marks:7,scheme:["75 km = 75,000 m (2).","1 hour = 3,600 seconds (2).","75,000 ÷ 3,600 = 20.8 m/s (3)."],answer:"20.8 m/s."}
+ ]}
+]},
+{
+ id:"phy-2024-p1",year:2024,subject:"Physics",paper:"Paper 1",duration:120,totalMarks:80,
+ instructions:["Answer ALL questions.","Show all working and state units clearly.","Take g = 10 m/s² where needed."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"A 2 kg trolley is pulled by a 10 N force against a frictional force of 4 N. Calculate its acceleration.",marks:6,scheme:["Resultant force = 10 − 4 = 6 N (2).","a = F / m (2).","a = 3 m/s² (2)."],answer:"3 m/s²."},
+  {label:"(b)",prompt:"A car travelling at 15 m/s brakes uniformly to rest in 6 seconds. Calculate its deceleration and the distance it travels while braking.",marks:6,scheme:["a = (v − u) / t (2).","Deceleration = 2.5 m/s² (1).","s = (u + v)t / 2 (2).","s = 45 m (1)."],answer:"Deceleration = 2.5 m/s²; distance = 45 m."},
+  {label:"(c)",prompt:"A 0.6 kg ball is dropped from a height of 20 m. (i) Calculate its potential energy at the top. (ii) Calculate its speed just before it hits the ground, assuming no air resistance.",marks:8,scheme:["(i) PE = mgh = 0.6 × 10 × 20 (2).","(i) PE = 120 J (1).","(ii) All the potential energy becomes kinetic energy: ½mv² = 120 J (2).","(ii) v² = 400 (2).","(ii) v = 20 m/s (1)."],answer:"(i) 120 J; (ii) 20 m/s."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"Calculate the heat needed to raise the temperature of 2 kg of water from 15°C to 65°C. The specific heat capacity of water is 4,200 J/kg°C.",marks:6,scheme:["Change in temperature = 50°C (1).","Q = mcΔθ (2).","Q = 2 × 4,200 × 50 = 420,000 J (3)."],answer:"420,000 J."},
+  {label:"(b)",prompt:"A spring has a spring constant of 80 N/m. Calculate the energy stored in the spring when it is stretched by 0.15 m.",marks:6,scheme:["E = ½kx² (2).","= ½ × 80 × 0.15² (2).","= 0.9 J (2)."],answer:"0.9 J."},
+  {label:"(c)",prompt:"(a) State Newton's first law of motion. (b) A bus of mass 4,000 kg moves at a constant speed of 20 m/s. Explain why the resultant force on the bus is zero. (c) State the SI unit of momentum.",marks:8,scheme:["(a) A body stays at rest or keeps moving at constant velocity (2).","(a) unless acted on by a resultant external force (1).","(b) Constant speed means no acceleration (2).","(b) so the resultant force is zero (1).","(c) kg m/s, which is the same as N s (2)."],answer:"(a) Inertia law; (b) no acceleration; (c) kg m/s."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"A 60 Ω resistor and a 30 Ω resistor are connected in series with a 9 V battery. Calculate the current in the circuit and the voltage across the 60 Ω resistor.",marks:6,scheme:["R = 60 + 30 = 90 Ω (2).","I = 9 / 90 = 0.1 A (2).","V = IR = 0.1 × 60 = 6 V (2)."],answer:"I = 0.1 A; V = 6 V."},
+  {label:"(b)",prompt:"A heater has a resistance of 40 Ω and operates on a 200 V supply. Calculate its power.",marks:6,scheme:["P = V² / R (2).","= 200² / 40 (2).","= 1,000 W (2)."],answer:"1,000 W."},
+  {label:"(c)",prompt:"(a) State Ohm's law. (b) A graph of current against voltage for a conductor is a straight line through the origin. Explain what this shows. (c) State the purpose of a fuse in a circuit.",marks:8,scheme:["(a) Current through a conductor is directly proportional to the voltage across it (2).","(b) The resistance is constant (2).","(b) so the conductor obeys Ohm's law (1).","(c) A fuse melts when the current exceeds a safe value (2).","(c) to protect the circuit from overheating or fire (1)."],answer:"(a) I ∝ V; (b) constant resistance; (c) protects the circuit."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"A water wave has a wavelength of 0.8 m and a frequency of 5 Hz. Calculate its speed.",marks:6,scheme:["v = fλ (2).","v = 5 × 0.8 (2).","v = 4 m/s (2)."],answer:"4 m/s."},
+  {label:"(b)",prompt:"Explain the difference between reflection and refraction of light.",marks:6,scheme:["Reflection: light bounces off a surface, and the angle of incidence equals the angle of reflection (2).","Refraction: light changes speed and direction when it passes from one medium into another (2).","Refraction occurs because the two media have different optical densities (2)."],answer:"Reflection bounces light back; refraction changes its speed and direction at a boundary."},
+  {label:"(c)",prompt:"A concave mirror has a focal length of 20 cm. An object is placed 30 cm in front of the mirror. Calculate the image distance and state the nature of the image.",marks:8,scheme:["1/f = 1/u + 1/v (2).","1/v = 1/20 − 1/30 = 1/60 (2).","v = 60 cm (1).","The image is real, inverted and magnified (3)."],answer:"v = 60 cm; the image is real, inverted and magnified."}
+ ]}
+]},
+{
+ id:"phy-2024-p2",year:2024,subject:"Physics",paper:"Paper 2",duration:120,totalMarks:80,
+ instructions:["Answer ALL questions.","Show all working and state units clearly.","Take g = 10 m/s² where needed."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"A sealed gas has a volume of 2 m³ at a pressure of 100 kPa. Calculate the pressure when the gas is compressed to 0.5 m³ at constant temperature.",marks:6,scheme:["P₁V₁ = P₂V₂ (2).","100 × 2 = P₂ × 0.5 (2).","P₂ = 400 kPa (2)."],answer:"400 kPa."},
+  {label:"(b)",prompt:"Explain why the pressure of a gas increases when its temperature rises at constant volume.",marks:6,scheme:["The average kinetic energy of the particles increases (2).","The particles hit the walls more often and with greater force (2).","so the pressure increases (2)."],answer:"Higher temperature means faster particles, which hit the walls harder and more often."},
+  {label:"(c)",prompt:"(a) Define the specific latent heat of fusion. (b) Calculate the energy absorbed when 0.3 kg of ice at 0°C melts. The specific latent heat of fusion of ice is 3.3 × 10⁵ J/kg.",marks:8,scheme:["(a) The energy needed to change the state of 1 kg of a substance without a change in temperature (2).","(b) Q = mL (3).","(b) Q = 0.3 × 3.3 × 10⁵ (2).","(b) Q = 9.9 × 10⁴ J (1)."],answer:"(a) Energy per kg for a change of state; (b) 9.9 × 10⁴ J."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"A radioactive sample has an activity of 800 counts per minute. After 3 hours its activity is 100 counts per minute. Calculate the half-life of the sample.",marks:6,scheme:["800 to 100 is a reduction by a factor of 8 (2).","Factor of 8 = 2³, so 3 half-lives (2).","Half-life = 3 hours ÷ 3 = 1 hour (2)."],answer:"1 hour."},
+  {label:"(b)",prompt:"Describe the composition of the nucleus, and explain the terms nucleon number and proton number.",marks:6,scheme:["The nucleus contains protons and neutrons (2).","Nucleon number is the total number of protons and neutrons (2).","Proton number is the number of protons, which equals the atomic number (2)."],answer:"Protons and neutrons; nucleon number = protons + neutrons; proton number = protons."},
+  {label:"(c)",prompt:"A uranium-235 nucleus absorbs a neutron and undergoes fission. (i) State two products of the fission. (ii) Explain why a chain reaction is needed in a nuclear reactor. (iii) Name the material used to control the reaction and state its function.",marks:8,scheme:["(i) Two smaller nuclei (fission fragments) (1).","(i) Two or three neutrons (1).","(ii) Each fission releases neutrons (1).","(ii) These neutrons cause further fissions (1).","(ii) so that energy is released at a steady rate (1).","(iii) Control rods such as boron or cadmium absorb neutrons (2).","(iii) This keeps the reaction at a steady rate (1)."],answer:"(i) Two smaller nuclei and neutrons; (ii) sustained fission; (iii) control rods absorb neutrons."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"A straight wire of length 0.15 m carries a current of 4 A at right angles to a magnetic field of flux density 0.6 T. Calculate the force on the wire and state the rule used to find its direction.",marks:6,scheme:["F = BIL (2).","= 0.6 × 4 × 0.15 (2).","F = 0.36 N, direction given by Fleming's left-hand rule (2)."],answer:"0.36 N; Fleming's left-hand rule."},
+  {label:"(b)",prompt:"A transformer has 500 turns on its primary coil and 2,000 turns on its secondary coil. The input is 60 V at 2 A. Assuming 100% efficiency, calculate the output voltage and the output current.",marks:6,scheme:["Vs = 60 × 2,000 / 500 (2).","Vs = 240 V (1).","Power in = power out: 60 × 2 = 240 × Is (2).","Is = 0.5 A (1)."],answer:"240 V; 0.5 A."},
+  {label:"(c)",prompt:"(a) Describe what happens to a compass needle placed near a current-carrying wire. (b) State two ways of increasing the strength of an electromagnet. (c) Explain why soft iron rather than steel is used as the core of an electromagnet.",marks:8,scheme:["(a) The needle deflects (1).","(a) because the wire's magnetic field acts on it (1).","(b) Increase the current (1).","(b) Increase the number of turns on the coil (1).","(c) Soft iron is easily magnetised and demagnetised (2).","(c) Steel stays magnetised, so it acts as a permanent magnet (2)."],answer:"(a) Deflects; (b) more current or more turns; (c) soft iron loses its magnetism when the current stops."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"Sound travels at 340 m/s. An echo from a wall is heard 2 seconds after the sound is made. Calculate the distance from the source to the wall.",marks:6,scheme:["Total distance travelled = 340 × 2 = 680 m (2).","The sound travels to the wall and back (2).","Distance to the wall = 680 ÷ 2 = 340 m (2)."],answer:"340 m."},
+  {label:"(b)",prompt:"A motor with an input power of 1.6 kW lifts a 60 kg load through 10 m in 5 seconds. Calculate the useful power output and the efficiency of the motor.",marks:6,scheme:["Useful power = mgh / t = 60 × 10 × 10 / 5 (2).","Useful power = 1,200 W (1).","Efficiency = useful power / input power × 100 (2).","Efficiency = 1,200 / 1,600 × 100 = 75% (1)."],answer:"1,200 W; 75%."},
+  {label:"(c)",prompt:"A car of mass 1,000 kg travels at 20 m/s. (i) Calculate its kinetic energy. (ii) State the energy change when the car brakes to rest. (iii) Explain why the brakes become hot.",marks:8,scheme:["(i) KE = ½mv² (2).","(i) KE = ½ × 1,000 × 20² = 200,000 J (2).","(ii) Kinetic energy is converted to thermal energy (1).","(ii) in the brakes and tyres (1).","(iii) Friction between the brake pads and the disc converts kinetic energy into thermal energy (2)."],answer:"(i) 200,000 J; (ii) kinetic to thermal energy; (iii) friction heats the brakes."}
+ ]}
 ]}
 ];
