@@ -4,30 +4,129 @@
    HOW TO ADD A PAPER
    Copy one whole block between { and }, paste it above the closing ], then change:
    - id:        unique, lowercase, e.g. "math-2024-p1" or "phy-2024-p2"
-   - year:      the year, e.g. 2024 (use null for practice samples that are not tied to a year)
+   - year:      the year, e.g. 2024
    - subject:   "Mathematics" or "Physics"
-   - paper:     "Paper 1", "Paper 2" or "Paper 3"
-   - duration:  minutes allowed, e.g. 150 for Maths, 120 for Physics Papers 1 and 2
+   - paper:     "Paper 1" or "Paper 2"
+   - duration:  minutes allowed (150 for Maths, 120 for Physics)
    - totalMarks: the marks for the whole paper
    - questions: each question has number, marks and parts.
-     Each part has label, prompt, marks, scheme (marking points, one per line) and answer.
+     Each part has label, prompt, marks, scheme (marking points, each with its marks in brackets) and answer.
 
    Check the numbers: the part marks in a question must add up to the question's marks,
-   and the question marks must add up to totalMarks. Each scheme point should carry its marks in brackets.
+   and the question marks must add up to totalMarks.
 
    These questions are original practice written in KCSE format. They are not official KNEC papers. */
 const PAST_PAPER_QUIZZES = [
 {
- id:"sample-math-p1",year:null,subject:"Mathematics",paper:"Paper 1",duration:30,totalMarks:20,
- instructions:["SAMPLE PAPER: replace with real questions before publishing.","Answer ALL questions.","Show all working clearly."],
+ id:"math-2025-p1",year:2025,subject:"Mathematics",paper:"Paper 1",duration:150,totalMarks:100,
+ instructions:["Answer ALL questions.","Show all working clearly. Unsupported answers may not earn full marks.","Give fractions in their lowest terms unless told otherwise."],
  questions:[
- {number:1,marks:10,parts:[
-  {label:"(a)",prompt:"Simplify 3/4 + 5/6, giving your answer as a fraction in its lowest terms.",marks:6,scheme:["Common denominator is 12 (2).","9/12 + 10/12 (2).","= 19/12 (2)."],answer:"19/12."},
-  {label:"(b)",prompt:"Solve the equation 2x − 5 = 11.",marks:4,scheme:["2x = 16 (2).","x = 8 (2)."],answer:"x = 8."}
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"Evaluate (3/4 − 1/6) ÷ 1⅓, giving your answer as a fraction in its lowest terms.",marks:8,scheme:["Common denominator 12: 9/12 − 2/12 = 7/12 (3).","Write 1⅓ as 4/3 and multiply by its reciprocal: 7/12 × 3/4 (3).","= 21/48 = 7/16 (2)."],answer:"7/16."},
+  {label:"(b)",prompt:"Wanjiru buys 3 kg of rice at KSh 150 per kg and 2.5 litres of cooking oil at KSh 180 per litre. She pays with a KSh 1,000 note. Calculate her change.",marks:6,scheme:["Cost of rice = 3 × 150 = KSh 450 (2).","Cost of oil = 2.5 × 180 = KSh 450 (2).","Change = 1,000 − 900 = KSh 100 (2)."],answer:"KSh 100."},
+  {label:"(c)",prompt:"Without using a calculator, evaluate 2⁻³ × 4² ÷ 8^(1/3).",marks:6,scheme:["2⁻³ = 1/8 (2).","4² = 16, so 1/8 × 16 = 2 (2).","8^(1/3) = 2, so 2 ÷ 2 = 1 (2)."],answer:"1."}
  ]},
- {number:2,marks:10,parts:[
-  {label:"(a)",prompt:"Find the area of a circle of radius 7 cm. Use π = 22/7.",marks:5,scheme:["Area = πr² (2).","22/7 × 7² (2).","= 154 cm² (1)."],answer:"154 cm²."},
-  {label:"(b)",prompt:"Calculate 25% of KSh 480.",marks:5,scheme:["25/100 × 480 (3).","= KSh 120 (2)."],answer:"KSh 120."}
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"Solve the simultaneous equations 3x + 2y = 16 and x − y = 2.",marks:8,scheme:["Make x the subject of the second equation: x = y + 2 (2).","Substitute into the first equation: 3(y + 2) + 2y = 16 (2).","5y + 6 = 16, so y = 2 (2).","x = 4 (2)."],answer:"x = 4, y = 2."},
+  {label:"(b)",prompt:"Solve the inequality 5 − 2(x − 3) > 3x − 4.",marks:6,scheme:["Expand: 5 − 2x + 6 > 3x − 4 (2).","Collect terms: 15 > 5x (2).","x < 3 (2)."],answer:"x < 3."},
+  {label:"(c)",prompt:"Factorise completely 2x² − 18.",marks:6,scheme:["Common factor 2: 2(x² − 9) (2).","Difference of two squares: x² − 9 = (x − 3)(x + 3) (3).","Answer 2(x − 3)(x + 3) (1)."],answer:"2(x − 3)(x + 3)."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"A cylinder has radius 7 cm and height 10 cm. Calculate its volume. Use π = 22/7.",marks:6,scheme:["Volume = πr²h (2).","22/7 × 7² × 10 (2).","= 1 540 cm³ (2)."],answer:"1 540 cm³."},
+  {label:"(b)",prompt:"In triangle ABC, AB = 8 cm, BC = 10 cm and angle ABC = 60°. Calculate the length of AC, correct to 2 decimal places.",marks:7,scheme:["AC² = 8² + 10² − 2 × 8 × 10 × cos 60° (2).","= 64 + 100 − 80 = 84 (2).","AC = √84 = 9.17 cm (3)."],answer:"9.17 cm."},
+  {label:"(c)",prompt:"A sector of a circle has radius 14 cm and an angle of 90° at the centre. Calculate its arc length and its area. Use π = 22/7.",marks:7,scheme:["Arc length = 90/360 × 2 × 22/7 × 14 (2).","= 22 cm (1).","Area = 90/360 × 22/7 × 14² (2).","= 154 cm² (1).","Units given correctly (1)."],answer:"Arc length = 22 cm; area = 154 cm²."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"A bag contains 5 red, 3 blue and 2 green balls. Two balls are taken at random, one after another, without replacement. Find the probability that both are red.",marks:7,scheme:["Total balls = 10 (1).","P(first red) = 5/10 (2).","P(second red) = 4/9 (2).","P(both red) = 5/10 × 4/9 = 2/9 (2)."],answer:"2/9."},
+  {label:"(b)",prompt:"The marks of 8 students are 45, 52, 60, 52, 38, 71, 52 and 60. Calculate the mean mark and state the mode.",marks:7,scheme:["Sum of marks = 430 (3).","Mean = 430 ÷ 8 = 53.75 (2).","Mode = 52 (2)."],answer:"Mean = 53.75; mode = 52."},
+  {label:"(c)",prompt:"Find the median and the range of the marks in part (b).",marks:6,scheme:["Ordered marks: 38, 45, 52, 52, 52, 60, 60, 71 (1).","Median = (52 + 52) ÷ 2 = 52 (3).","Range = 71 − 38 = 33 (2)."],answer:"Median = 52; range = 33."}
+ ]},
+ {number:5,marks:20,parts:[
+  {label:"(a)",prompt:"Given f(x) = 2x − 3 and g(x) = x² + 1, find f(g(2)) and g(f(2)).",marks:6,scheme:["g(2) = 5, so f(5) = 7 (3).","f(2) = 1, so g(1) = 2 (3)."],answer:"f(g(2)) = 7; g(f(2)) = 2."},
+  {label:"(b)",prompt:"Find f(g(x)) in its simplest form.",marks:2,scheme:["f(x² + 1) = 2(x² + 1) − 3 (1).","= 2x² − 1 (1)."],answer:"2x² − 1."},
+  {label:"(c)",prompt:"Solve the quadratic equation 2x² − 5x − 3 = 0 by factorisation.",marks:6,scheme:["Find two numbers with product −6 and sum −5: −6 and 1 (2).","Split the middle term: 2x² − 6x + x − 3 = 0 (2).","(x − 3)(2x + 1) = 0 (1).","x = 3 or x = −1/2 (1)."],answer:"x = 3 or x = −1/2."},
+  {label:"(d)",prompt:"Given A = [[2, 1], [0, 3]] and B = [[1, 2], [1, 0]], find the product AB.",marks:6,scheme:["First row of AB: (2 × 1 + 1 × 1), (2 × 2 + 1 × 0) = (3, 4) (3).","Second row of AB: (0 × 1 + 3 × 1), (0 × 2 + 3 × 0) = (3, 0) (3)."],answer:"AB = [[3, 4], [3, 0]]."}
+ ]}
+]},
+{
+ id:"math-2025-p2",year:2025,subject:"Mathematics",paper:"Paper 2",duration:150,totalMarks:100,
+ instructions:["Answer ALL questions.","Show all working clearly. Give exact answers where appropriate.","Diagrams are not drawn to scale."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"Differentiate y = 4x³ − 6x² + 5x − 7 with respect to x.",marks:4,scheme:["4x³ differentiates to 12x² (1).","−6x² differentiates to −12x (1).","5x differentiates to 5 (1).","The constant term becomes 0 (1)."],answer:"dy/dx = 12x² − 12x + 5."},
+  {label:"(b)",prompt:"Find the equation of the tangent to the curve y = x² − 4x + 3 at the point where x = 3.",marks:8,scheme:["dy/dx = 2x − 4 (2).","At x = 3, dy/dx = 2 (2).","At x = 3, y = 9 − 12 + 3 = 0 (2).","Tangent: y − 0 = 2(x − 3), so y = 2x − 6 (2)."],answer:"y = 2x − 6."},
+  {label:"(c)",prompt:"Find the stationary points of y = x³ − 3x² and determine the nature of each.",marks:8,scheme:["dy/dx = 3x² − 6x (2).","3x(x − 2) = 0, so x = 0 or x = 2 (2).","At x = 0, y = 0; at x = 2, y = 8 − 12 = −4 (2).","d²y/dx² = 6x − 6: at x = 0 it is −6 < 0, a maximum (1); at x = 2 it is 6 > 0, a minimum (1)."],answer:"Maximum at (0, 0); minimum at (2, −4)."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"Solve sin θ = 0.5 for 0° ≤ θ ≤ 360°.",marks:6,scheme:["θ = sin⁻¹(0.5) = 30° (3).","Second solution θ = 180° − 30° = 150° (3)."],answer:"θ = 30° or 150°."},
+  {label:"(b)",prompt:"In triangle ABC, angle A = 50°, angle B = 70° and side a = 12 cm, where a is opposite angle A. Calculate the length of side b, correct to 2 decimal places.",marks:7,scheme:["Angle C = 180° − 50° − 70° = 60° (1).","Sine rule: b / sin B = a / sin A (2).","b = 12 × sin 70° / sin 50° (2).","b = 12 × 0.9397 / 0.7660 = 14.72 cm (2)."],answer:"14.72 cm."},
+  {label:"(c)",prompt:"A tower is 30 m high. Calculate the angle of elevation of its top from a point on the ground 40 m from its base. Give your answer correct to 1 decimal place.",marks:7,scheme:["tan θ = 30 / 40 = 0.75 (3).","θ = tan⁻¹ 0.75 (2).","θ = 36.9° (2)."],answer:"36.9°."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"Vectors a = (3, −1) and b = (−2, 4). Find 2a − b.",marks:6,scheme:["2a = (6, −2) (2).","2a − b = (6 − (−2), −2 − 4) (2).","= (8, −6) (2)."],answer:"(8, −6)."},
+  {label:"(b)",prompt:"Find the magnitude of vector a, correct to 2 decimal places.",marks:6,scheme:["|a| = √(3² + (−1)²) (3).","= √10 (1).","= 3.16 (2)."],answer:"3.16."},
+  {label:"(c)",prompt:"Points P(1, 2), Q(4, 6) and R(7, 10). (i) Show that P, Q and R lie on a straight line. (ii) Find the ratio PQ : QR.",marks:8,scheme:["PQ = (4 − 1, 6 − 2) = (3, 4) (2).","QR = (7 − 4, 10 − 6) = (3, 4) (2).","PQ and QR are equal and share point Q, so P, Q and R are collinear (2).","PQ : QR = 1 : 1 (2)."],answer:"P, Q and R are collinear; PQ : QR = 1 : 1."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"Given that log 2 = 0.3010 and log 3 = 0.4771, find (i) log 6 and (ii) log 12.",marks:6,scheme:["log 6 = log 2 + log 3 (2).","= 0.7781 (1).","log 12 = log 4 + log 3 = 2 log 2 + log 3 (2).","= 1.0791 (1)."],answer:"log 6 = 0.7781; log 12 = 1.0791."},
+  {label:"(b)",prompt:"Solve log₂(x + 1) + log₂(x − 1) = 3.",marks:7,scheme:["Combine: log₂[(x + 1)(x − 1)] = 3 (2).","(x + 1)(x − 1) = 2³ = 8 (2).","x² − 1 = 8, so x² = 9 (1).","x = 3 (x = −3 is rejected because x − 1 must be positive) (2)."],answer:"x = 3."},
+  {label:"(c)",prompt:"Solve 2^(x + 1) = 4^(x − 1).",marks:7,scheme:["Write 4 as 2²: 4^(x−1) = 2^(2x − 2) (3).","Equate the indices: x + 1 = 2x − 2 (2).","x = 3 (2)."],answer:"x = 3."}
+ ]},
+ {number:5,marks:20,parts:[
+  {label:"(a)",prompt:"Calculate the simple interest earned on KSh 50,000 invested for 3 years at 6% per annum.",marks:8,scheme:["I = PRT / 100 (3).","= 50,000 × 6 × 3 / 100 (3).","Interest = KSh 9,000 (2)."],answer:"KSh 9,000."},
+  {label:"(b)",prompt:"KSh 20,000 is invested at 10% per annum compound interest for 2 years. Calculate the total interest earned.",marks:6,scheme:["A = P(1 + r/100)ⁿ (2).","A = 20,000 × 1.1² = 24,200 (2).","Interest = 24,200 − 20,000 = KSh 4,200 (2)."],answer:"KSh 4,200."},
+  {label:"(c)",prompt:"A trader buys a phone for KSh 12,000 and sells it for KSh 14,400. Calculate the percentage profit.",marks:6,scheme:["Profit = 14,400 − 12,000 = KSh 2,400 (2).","Percentage profit = 2,400 / 12,000 × 100 (2).","= 20% (2)."],answer:"20%."}
+ ]}
+]},
+{
+ id:"phy-2025-p1",year:2025,subject:"Physics",paper:"Paper 1",duration:120,totalMarks:80,
+ instructions:["Answer ALL questions.","Show all working and state units clearly.","Take g = 10 m/s² where needed."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"A car accelerates uniformly from rest to 20 m/s in 8 seconds. Calculate its acceleration and the distance it travels in this time.",marks:6,scheme:["a = (v − u) / t = (20 − 0) / 8 (2).","a = 2.5 m/s² (1).","s = ½at² = ½ × 2.5 × 8² (2).","s = 80 m (1)."],answer:"Acceleration = 2.5 m/s²; distance = 80 m."},
+  {label:"(b)",prompt:"A stone is dropped from rest from the top of a cliff. Calculate its speed after 3 seconds and the distance it has fallen by then.",marks:6,scheme:["v = u + gt = 0 + 10 × 3 (2).","v = 30 m/s (1).","s = ½gt² = ½ × 10 × 9 (2).","s = 45 m (1)."],answer:"Speed = 30 m/s; distance = 45 m."},
+  {label:"(c)",prompt:"A ball of mass 0.4 kg moving at 6 m/s hits a wall and rebounds at 4 m/s. It is in contact with the wall for 0.02 s. Taking the initial direction as positive, calculate (i) the change in momentum of the ball and (ii) the average force the wall exerts on the ball.",marks:8,scheme:["Momentum before = 0.4 × 6 = 2.4 kg m/s (2).","Momentum after = 0.4 × (−4) = −1.6 kg m/s (2).","Change in momentum = −1.6 − 2.4 = −4.0 kg m/s, magnitude 4.0 kg m/s (2).","Force = change in momentum / time = 4.0 / 0.02 = 200 N (2)."],answer:"Change in momentum = 4.0 kg m/s (opposite to the initial direction); average force = 200 N."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"A spring of natural length 10 cm stretches to 14 cm when a 2 N load hangs from it. Assuming Hooke's law applies, calculate (i) the spring constant and (ii) the length of the spring when the load is 5 N.",marks:6,scheme:["Extension = 14 − 10 = 4 cm = 0.04 m (1).","k = F / e = 2 / 0.04 = 50 N/m (2).","Extension for 5 N = 5 / 50 = 0.10 m (2).","Length = 10 cm + 10 cm = 20 cm (1)."],answer:"k = 50 N/m; length = 20 cm."},
+  {label:"(b)",prompt:"A block of mass 6 kg rests on a horizontal table. The area of its base in contact with the table is 0.02 m². Calculate the pressure it exerts on the table.",marks:6,scheme:["Weight = mg = 6 × 10 = 60 N (2).","Pressure = F / A = 60 / 0.02 (2).","= 3,000 Pa (2)."],answer:"3,000 Pa."},
+  {label:"(c)",prompt:"A 2 kg object is lifted vertically through 5 m at constant speed. (a) Calculate its gain in gravitational potential energy. (b) State the work done in lifting it and explain your answer. (c) The object is then released and falls freely from rest through 5 m. Calculate its speed just before it lands.",marks:8,scheme:["(a) PE = mgh = 2 × 10 × 5 (2).","(a) = 100 J (1).","(b) Speed is constant, so the work done equals the gain in PE (1).","(b) Work done = 100 J (1).","(c) v² = 2gh = 2 × 10 × 5 (2).","(c) v = 10 m/s (1)."],answer:"(a) 100 J; (b) 100 J, equal to the gain in PE; (c) 10 m/s."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"A 12 Ω resistor and a 6 Ω resistor are connected in series across a 36 V supply. Calculate the total resistance and the current in the circuit.",marks:6,scheme:["R = 12 + 6 = 18 Ω (2).","I = V / R = 36 / 18 (2).","I = 2 A (2)."],answer:"R = 18 Ω; I = 2 A."},
+  {label:"(b)",prompt:"A 6 Ω resistor and a 3 Ω resistor are connected in parallel. Calculate their combined resistance.",marks:6,scheme:["1/R = 1/6 + 1/3 (3).","1/R = 1/2, so R = 2 Ω (3)."],answer:"2 Ω."},
+  {label:"(c)",prompt:"An electric kettle rated at 2.0 kW operates at 240 V for 3 minutes. (a) Calculate the current. (b) Calculate the energy used in kWh. (c) Calculate the energy used in joules.",marks:8,scheme:["(a) I = P / V = 2,000 / 240 (2).","(a) I = 8.3 A (1).","(b) Time = 3 min = 0.05 h (1).","(b) Energy = 2 kW × 0.05 h = 0.1 kWh (2).","(c) 1 kWh = 3.6 × 10⁶ J, so 0.1 kWh = 3.6 × 10⁵ J (2)."],answer:"(a) 8.3 A; (b) 0.1 kWh; (c) 3.6 × 10⁵ J."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"A wave has a frequency of 50 Hz and a wavelength of 4 m. Calculate the speed of the wave.",marks:6,scheme:["v = fλ (2).","v = 50 × 4 (2).","v = 200 m/s (2)."],answer:"200 m/s."},
+  {label:"(b)",prompt:"A ray of light travels from air into glass of refractive index 1.5. The angle of incidence is 30°. Calculate the angle of refraction, correct to 1 decimal place.",marks:6,scheme:["sin i / sin r = n (2).","sin r = sin 30° / 1.5 = 0.5 / 1.5 = 0.333 (2).","r = 19.5° (2)."],answer:"19.5°."},
+  {label:"(c)",prompt:"A converging lens has a focal length of 10 cm. An object is placed 15 cm from the lens. Using 1/f = 1/u + 1/v, calculate (a) the image distance and (b) the linear magnification.",marks:8,scheme:["(a) 1/v = 1/f − 1/u (2).","(a) 1/v = 1/10 − 1/15 = 1/30 (2).","(a) v = 30 cm (1).","(b) Magnification m = v / u (1).","(b) m = 30 / 15 (1).","(b) m = 2 (1)."],answer:"(a) 30 cm; (b) magnification = 2."}
+ ]}
+]},
+{
+ id:"phy-2025-p2",year:2025,subject:"Physics",paper:"Paper 2",duration:120,totalMarks:80,
+ instructions:["Answer ALL questions.","Show all working and state units clearly.","Take g = 10 m/s² where needed."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"A 0.5 kg block of metal cools from 90°C to 30°C. The specific heat capacity of the metal is 400 J/kg°C. Calculate the heat lost by the block.",marks:6,scheme:["Change in temperature = 90 − 30 = 60°C (1).","Q = mcΔθ (2).","Q = 0.5 × 400 × 60 = 12,000 J (3)."],answer:"12,000 J."},
+  {label:"(b)",prompt:"Calculate the energy needed to melt 0.2 kg of ice at 0°C. The specific latent heat of fusion of ice is 3.3 × 10⁵ J/kg.",marks:6,scheme:["Q = mL (3).","Q = 0.2 × 3.3 × 10⁵ = 66,000 J (3)."],answer:"66,000 J."},
+  {label:"(c)",prompt:"(a) Explain why metals are good conductors of heat. (b) State two ways heat loss is reduced in a vacuum flask. (c) Explain how loft insulation reduces heat loss from a house.",marks:8,scheme:["(a) Metals contain free electrons (1).","(a) These electrons carry energy through the metal (1).","(a) by colliding with atoms and transferring kinetic energy (1).","(b) The vacuum prevents conduction and convection (1).","(b) Silvered walls reduce heat loss by radiation (1).","(c) Trapped air is a poor conductor of heat (2).","(c) Air cannot circulate, so convection is reduced (1)."],answer:"(a) Free electrons carry energy; (b) vacuum and silvered walls; (c) trapped air is a poor conductor and limits convection."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"A sample contains 800 g of a radioactive isotope with a half-life of 6 days. Calculate the mass remaining after 18 days.",marks:6,scheme:["18 days = 3 half-lives (2).","Mass remaining = 800 / 2³ (2).","= 100 g (2)."],answer:"100 g."},
+  {label:"(b)",prompt:"Identify the radiation that (i) is stopped by a sheet of paper and (ii) can pass through thick lead. Then state the charge on a beta particle.",marks:6,scheme:["Alpha radiation is stopped by a sheet of paper (2).","Gamma radiation can pass through thick lead (2).","A beta particle is negatively charged (2)."],answer:"Alpha; gamma; negative."},
+  {label:"(c)",prompt:"Uranium-238 (²³⁸₉₂U) decays by emitting an alpha particle (⁴₂He). (i) Complete the nuclear equation: ²³⁸₉₂U → ? + ⁴₂He. (ii) Explain why alpha particles are highly ionising but have a short range.",marks:8,scheme:["(i) Mass number: 238 − 4 = 234 (1).","(i) Atomic number: 92 − 2 = 90 (1).","(i) The element with atomic number 90 is thorium, Th (2).","(ii) Alpha particles are heavy and carry a large +2 charge (2).","(ii) They strongly ionise the atoms they pass, losing energy quickly, so the range is short (2)."],answer:"(i) ²³⁴₉₀Th; (ii) heavy, highly charged, and they lose energy quickly."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"A transformer has 400 turns on its primary coil and 1,600 turns on its secondary coil. The input voltage is 30 V. Calculate the output voltage and state whether the transformer is step-up or step-down.",marks:6,scheme:["Vs / Vp = Ns / Np (2).","Vs = 30 × 1,600 / 400 (2).","Vs = 120 V; step-up transformer (2)."],answer:"120 V; step-up."},
+  {label:"(b)",prompt:"A straight wire of length 0.2 m carrying a current of 5 A lies at right angles to a magnetic field of flux density 0.4 T. Calculate the force on the wire and state how its direction is found.",marks:6,scheme:["F = BIL (2).","F = 0.4 × 5 × 0.2 = 0.4 N (2).","Direction is found using Fleming's left-hand rule (2)."],answer:"0.4 N; Fleming's left-hand rule."},
+  {label:"(c)",prompt:"A 3.0 kW electric heater is connected to a 240 V mains supply. (a) Explain the purpose of the earth wire. (b) Calculate the current in the heater. (c) State the fuse rating that should be used and justify your answer.",marks:8,scheme:["(a) It carries current to earth if a fault occurs (1).","(a) This makes the fuse blow so the appliance case does not stay live (1).","(b) I = P / V = 3,000 / 240 (2).","(b) I = 12.5 A (1).","(c) The current is 12.5 A, so a 13 A fuse is chosen (2).","(c) The fuse must be just above the normal current (1)."],answer:"(a) Safety path to earth; (b) 12.5 A; (c) 13 A fuse."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"A lever has a 300 N load placed 0.25 m from the pivot. An effort is applied 1.25 m from the pivot on the opposite side. Calculate the effort needed to balance the lever.",marks:6,scheme:["Moment of load = 300 × 0.25 = 75 N m (2).","Moment of effort = F × 1.25 (2).","F = 75 / 1.25 = 60 N (2)."],answer:"60 N."},
+  {label:"(b)",prompt:"Explain why a dam wall is thicker at the base than at the top.",marks:3,scheme:["Pressure in a liquid increases with depth (1).","The base experiences the greatest pressure (1).","so the wall must be thicker there to withstand the greater force (1)."],answer:"Pressure increases with depth, so the base must be stronger."},
+  {label:"(c)",prompt:"Calculate the pressure at the base of a water tank that is 3 m deep. (Density of water = 1,000 kg/m³, g = 10 m/s².)",marks:3,scheme:["P = hρg (1).","= 3 × 1,000 × 10 (1).","= 30,000 Pa (1)."],answer:"30,000 Pa."},
+  {label:"(d)",prompt:"A block of wood of volume 0.002 m³ has a mass of 1.2 kg. (i) Calculate its density. (ii) State and explain whether the block floats in water. (iii) Calculate the volume of water displaced when the block floats. (Density of water = 1,000 kg/m³, g = 10 m/s².)",marks:8,scheme:["(i) Density = mass / volume = 1.2 / 0.002 = 600 kg/m³ (3).","(ii) Its density is less than 1,000 kg/m³, so it floats (2).","(iii) Weight = 12 N = upthrust = ρgV (2).","(iii) V displaced = 12 / (1,000 × 10) = 0.0012 m³ (1)."],answer:"(i) 600 kg/m³; (ii) it floats; (iii) 0.0012 m³."}
  ]}
 ]}
 ];
