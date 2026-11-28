@@ -871,3 +871,25 @@ a.today-card:hover { outline: 2px solid var(--primary); }
 
 .sim-graph-axis{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted);font-weight:650}
 .sim-graph-axis select{min-height:34px;max-width:230px;padding:6px 8px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text);font:inherit}
+
+
+/* ---------- Mobile dashboard: always-visible section navigation ---------- */
+.nav-icon{display:inline-flex;width:28px;min-width:28px;justify-content:center;align-items:center;font-size:1.18rem;font-weight:700}
+@media(max-width:760px){
+  .site-header{padding:16px 16px 18px;gap:14px 10px;align-items:center;background:var(--header)}
+  .logo{font-size:1.12rem;display:flex;align-items:center;gap:9px;min-width:0}
+  .logo img{width:34px;height:34px}
+  .header-buttons{margin-left:auto;gap:8px}
+  .icon-btn{width:48px;height:48px;border-radius:12px;font-size:1.35rem}
+  #main-nav{order:3;display:flex;width:calc(100% + 32px);margin:0 -16px -18px;padding:10px 16px 18px;flex-direction:column;gap:4px;background:var(--header);border-radius:0 0 18px 18px}
+  #main-nav a{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:9px 12px;border-radius:10px;font-size:1rem;font-weight:650}
+  #main-nav a.active{background:rgba(255,255,255,.18);color:var(--accent)}
+  #main-nav a:hover{background:rgba(255,255,255,.12)}
+  .nav-icon{font-size:1.2rem}
+  .hero{padding:34px 4px 18px}
+  .hero h1{font-size:clamp(1.65rem,6vw,2.1rem);line-height:1.25}
+  .hero p{font-size:1rem;line-height:1.65;padding:0 8px}
+  .hero-stats{gap:10px}
+  .hero-stats .subject-stat{min-width:0}
+}
+@media(min-width:761px){.nav-icon{display:none}}
