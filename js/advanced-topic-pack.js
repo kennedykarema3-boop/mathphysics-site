@@ -542,7 +542,7 @@
   "use strict";
   if (typeof TOPICS === "undefined" || !Array.isArray(TOPICS)) return;
   const M = [
-    ["linear-programming","Linear Programming","Formulate and solve optimisation problems using inequalities and feasible regions.","Objective function: P=ax+by; constraints are linear inequalities.",[
+    ["linear-programming-kcse","Linear Programming","Formulate and solve optimisation problems using inequalities and feasible regions.","Objective function: P=ax+by; constraints are linear inequalities.",[
       ["Decision variables","Define unknown quantities such as x and y before writing constraints."],
       ["Constraint","A constraint is a linear inequality representing a resource or condition that must be satisfied."],
       ["Feasible region","The feasible region is the intersection of all constraint half-planes."],
@@ -661,7 +661,7 @@
       ["Initial condition","The initial value determines the constant multiplying the exponential solution."],
       ["Parameter units","The constant k has units reciprocal to the time unit used."]
     ]],
-    ["numerical-methods","Numerical Methods and Iteration","Approximate roots and solutions using iteration and assess convergence.","xₙ₊₁=g(xₙ)",[
+    ["numerical-methods-iteration","Numerical Methods and Iteration","Approximate roots and solutions using iteration and assess convergence.","xₙ₊₁=g(xₙ)",[
       ["Iteration","An iterative method repeatedly applies a rule to generate successive approximations."],
       ["Initial estimate","The starting value can affect whether an iteration converges to a root."],
       ["Convergence","A convergent iteration approaches a fixed value as the number of steps increases."],
@@ -759,7 +759,7 @@
       ["Diophantine equation","A Diophantine equation requires integer solutions."],
       ["Solvability condition","The equation ax+by=c has integer solutions exactly when gcd(a,b) divides c."]
     ]],
-    ["financial-mathematics","Financial Mathematics: Annuities and Loans","Calculate regular payments, present values and outstanding loan balances.","PV=R[1−(1+i)⁻ⁿ]/i",[
+    ["financial-mathematics-annuity","Financial Mathematics: Annuities and Loans","Calculate regular payments, present values and outstanding loan balances.","PV=R[1−(1+i)⁻ⁿ]/i",[
       ["Annuity","An annuity is a sequence of equal payments made at regular intervals."],
       ["Present value","Present value discounts future payments to their equivalent value at the valuation date."],
       ["Interest period","The periodic interest rate must match the payment interval."],
@@ -775,7 +775,7 @@
       ["Electric potential","Electric potential is electric potential energy per unit charge."],
       ["Potential difference","Moving charge through a potential difference changes its electric potential energy."]
     ]],
-    ["capacitors-energy","Capacitance and Energy Storage","Calculate capacitance, charge, potential difference and stored energy in capacitor networks.","Q=CV; U=½CV²",[
+    ["capacitors-energy-storage","Capacitance and Energy Storage","Calculate capacitance, charge, potential difference and stored energy in capacitor networks.","Q=CV; U=½CV²",[
       ["Capacitance","Capacitance is the charge stored per unit potential difference."],
       ["Parallel capacitors","Capacitances add directly when capacitors are connected in parallel."],
       ["Series capacitors","The reciprocal of equivalent capacitance is the sum of reciprocals in series."],
@@ -803,7 +803,7 @@
       ["Lenz's law","The induced current opposes the change in magnetic flux that produces it."],
       ["Ways to induce emf","Change field strength, coil area, coil orientation or relative motion to change flux."]
     ]],
-    ["alternating-current","Alternating Current and RMS Values","Interpret sinusoidal alternating quantities, frequency, phase and effective values.","Vᵣₘₛ=V₀/√2 for a sine wave",[
+    ["alternating-current-waveforms","Alternating Current and RMS Values","Interpret sinusoidal alternating quantities, frequency, phase and effective values.","Vᵣₘₛ=V₀/√2 for a sine wave",[
       ["Alternating current","Alternating current periodically reverses direction."],
       ["Frequency","Frequency is the number of complete cycles per second."],
       ["Peak value","Peak value is the maximum instantaneous magnitude of an alternating quantity."],
@@ -831,7 +831,7 @@
       ["Cut-off","In cut-off, the transistor is effectively off and collector current is very small."],
       ["Saturation","In saturation, the transistor is fully on as a switch."]
     ]],
-    ["logic-gates","Digital Electronics and Logic Gates","Evaluate Boolean expressions and truth tables for common logic gates.","NAND=NOT(AND); NOR=NOT(OR)",[
+    ["logic-gates-digital","Digital Electronics and Logic Gates","Evaluate Boolean expressions and truth tables for common logic gates.","NAND=NOT(AND); NOR=NOT(OR)",[
       ["AND gate","An AND gate outputs 1 only when all its inputs are 1."],
       ["OR gate","An OR gate outputs 1 when at least one input is 1."],
       ["NOT gate","A NOT gate reverses its single input."],
@@ -1090,7 +1090,7 @@
       ["Acceptance cone","The acceptance cone describes the range of launch directions that can be guided."],
       ["Applications","Optical fibres carry communication signals and light in medical instruments."]
     ]],
-    ["electromagnetic-spectrum","Electromagnetic Spectrum and Radiation Safety","Compare spectrum regions by frequency, wavelength, energy and biological effects.","c=fλ; E=hf",[
+    ["electromagnetic-spectrum-radiation","Electromagnetic Spectrum and Radiation Safety","Compare spectrum regions by frequency, wavelength, energy and biological effects.","c=fλ; E=hf",[
       ["Frequency ordering","Radio waves have lower frequency than microwaves, infrared, visible, ultraviolet, X-rays and gamma rays."],
       ["Photon energy","Photon energy increases with frequency."],
       ["Ionising radiation","X-rays and gamma rays can ionise atoms and damage biological tissue."],
