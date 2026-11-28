@@ -52,7 +52,7 @@
 
         if (!papers.length) {
           const note = document.createElement("p");
-          note.textContent = "Coming soon.";
+          note.textContent = "No in-app paper is available for this selection. Try the Exam Room for source-paper access.";
           card.appendChild(note);
         } else {
           const actions = document.createElement("div");
