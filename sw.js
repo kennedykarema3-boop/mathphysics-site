@@ -8,7 +8,7 @@
    phones to download the new files.
    ========================================================= */
 
-const CACHE_NAME = "mathphysics-v11";
+const CACHE_NAME = "mathphysics-v12";
 
 // Every file the app needs to work offline
 const FILES = [
@@ -30,6 +30,7 @@ const FILES = [
   "js/data.js",
   "js/extra-topics.js",
   "js/new-topics.js",
+  "js/topic-pack-2026.js",
   "js/past-papers-data.js",
   "js/past-paper-quizzes.js",
   "js/past-papers.js",
