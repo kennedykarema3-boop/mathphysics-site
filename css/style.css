@@ -1016,3 +1016,16 @@ a.today-card:hover { outline: 2px solid var(--primary); }
  .icon-btn{width:36px;height:36px}
 }
 @media(prefers-reduced-motion:reduce){.dashboard-loading:after{animation:none}}
+
+
+/* User-controlled app update action */
+.update-check-btn{
+  min-height:36px;padding:7px 11px;border:1px solid rgba(255,255,255,.38);
+  border-radius:9px;background:rgba(255,255,255,.12);color:#fff;
+  font:inherit;font-size:.82rem;font-weight:750;cursor:pointer;
+}
+.update-check-btn:hover{background:rgba(255,255,255,.22)}
+.update-check-btn:focus-visible{outline:3px solid #ffd18a;outline-offset:2px}
+@media(max-width:760px){
+  .update-check-btn{min-height:42px;padding:7px 9px;font-size:.76rem}
+}
