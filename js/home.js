@@ -52,35 +52,38 @@ function renderTopics() {
 
 function renderStats() {
   const subjects = ["Mathematics", "Physics"];
-  document.getElementById("hero-stats").innerHTML = subjects.map(function (subject) {
-    const topics = TOPICS.filter(function (t) { return t.subject === subject; });
-    const questionCount = topics.reduce(function (sum, topic) { return sum + (topic.quiz || []).length; }, 0);
-    const subjectClassName = subject === "Mathematics" ? "maths" : "physics";
-    return `
-      <button type="button" class="subject-stat ${subjectClassName}" data-open-subject="${subject}">
-        <h2>${subject}</h2>
-        <div class="subject-stat-values">
-          <div><b>${questionCount.toLocaleString()}</b><span>Questions</span></div>
-        </div>
-        <span class="subject-open-label">View topics →</span>
-      </button>`;
-  }).join("");
+  const totalTopics = TOPICS.length;
+  const totalQuestions = TOPICS.reduce(function (sum, topic) {
+    return sum + (Array.isArray(topic.quiz) ? topic.quiz.length : 0);
+  }, 0);
+  const mathsTopics = TOPICS.filter(function (t) { return t.subject === "Mathematics"; });
+  const physicsTopics = TOPICS.filter(function (t) { return t.subject === "Physics"; });
+  const mathsQuestions = mathsTopics.reduce(function (sum, t) { return sum + (t.quiz || []).length; }, 0);
+  const physicsQuestions = physicsTopics.reduce(function (sum, t) { return sum + (t.quiz || []).length; }, 0);
+
+  document.getElementById("hero-stats").innerHTML = `
+    <div class="dashboard-metric"><b>${totalTopics.toLocaleString()}</b><span>Available topics</span></div>
+    <div class="dashboard-metric"><b>${totalQuestions.toLocaleString()}</b><span>Topic quiz questions</span></div>
+    <div class="dashboard-metric"><b>2</b><span>Core subjects</span></div>
+    <div class="dashboard-metric"><b>16</b><span>3D Physics practicals</span></div>
+  `;
 
   document.querySelectorAll("[data-open-subject]").forEach(function (button) {
+    if (button.dataset.boundSubject === "1") return;
+    button.dataset.boundSubject = "1";
     button.addEventListener("click", function () {
       activeSubject = button.dataset.openSubject;
       filterButtons.forEach(function (filter) {
-        const selected = filter.dataset.subject === activeSubject;
+        const selected = filter.dataset.subject === activeSubject || (activeSubject === "All" && filter.dataset.subject === "All");
         filter.classList.toggle("active", selected);
       });
-      subjectHeading.textContent = activeSubject + " topics";
+      subjectHeading.textContent = activeSubject === "All" ? "All topics" : activeSubject + " topics";
       topicBrowser.hidden = false;
       renderTopics();
       topicBrowser.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 }
-
 /* "Today" panel: study streak, this week, continue, quick practice */
 function renderToday() {
   const streak = getStreak();
