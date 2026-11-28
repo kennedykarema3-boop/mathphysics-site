@@ -58,6 +58,7 @@ const FILES = [
   "js/formulas.js",
   "js/simulation.js",
   "js/sim-lab.js",
+  "js/sim-lab-three.js",
   "js/progress-page.js",
   "manifest.webmanifest",
   "icons/icon.svg",
