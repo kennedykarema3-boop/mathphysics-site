@@ -8,7 +8,7 @@
    phones to download the new files.
    ========================================================= */
 
-const CACHE_NAME = "mathphysics-v28";
+const CACHE_NAME = "mathphysics-v29";
 
 // Every file the app needs to work offline
 const FILES = [
@@ -107,6 +107,20 @@ self.addEventListener("fetch", function (event) {
 
   event.respondWith(
     caches.open(CACHE_NAME).then(function (cache) {
+      const isPageOrCode = request.mode === "navigate" ||
+        /\\.(?:html|js|css)$/.test(url.pathname);
+      if (isPageOrCode) {
+        return fetch(request).then(function (response) {
+          if (response.ok && response.type === "basic") cache.put(key, response.clone());
+          return response;
+        }).catch(function () {
+          return cache.match(key).then(function (saved) {
+            if (saved) return saved;
+            if (request.mode === "navigate") return cache.match("offline.html");
+            return Response.error();
+          });
+        });
+      }
       return cache.match(key).then(function (saved) {
         const fromNetwork = fetch(request).then(function (response) {
           if (response.ok && response.type === "basic") cache.put(key, response.clone());
@@ -119,5 +133,4 @@ self.addEventListener("fetch", function (event) {
         return saved || fromNetwork;
       });
     })
-  );
-});
+  );});
