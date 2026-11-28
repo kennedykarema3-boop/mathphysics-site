@@ -43,5 +43,41 @@
 <a class="feature" href="sim-lab.html"><span class="feature-icon">🧪</span><b>16 Interactive 3D Physics Practicals</b><span>Explore 16 interactive models including projectile motion, SHM, gas laws, calorimetry, circuits, waves and mechanics.</span></a>
 <a class="feature" href="progress.html"><span class="feature-icon">📊</span><b>My Progress</b><span>See your scores and which topics need more work.</span></a>
 </section></main><div id="site-footer"></div>
-<script src="js/layout.js"></script><script src="js/data.js"></script><script src="js/extra-topics.js"></script><script src="js/new-topics.js"></script><script src="js/topic-pack-2026.js"></script><script src="js/form4-topic-pack.js"></script><script src="js/extension-topic-pack.js"></script><script src="js/question-expansion-pack.js"></script><script src="js/question-expansion-pack-2.js"></script><script src="js/topic-expansion-120.js"></script><script src="js/advanced-topic-pack.js"></script><script src="js/progress.js"></script><script src="js/home.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/data.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/home.js"></script>
+<script>
+/* Load supplementary question banks after the dashboard has initialized.
+   Each file is loaded in order and yields to the browser between files. */
+(function () {
+  var packs = [
+    "js/extra-topics.js",
+    "js/new-topics.js",
+    "js/topic-pack-2026.js",
+    "js/form4-topic-pack.js",
+    "js/extension-topic-pack.js",
+    "js/question-expansion-pack.js",
+    "js/question-expansion-pack-2.js",
+    "js/topic-expansion-120.js",
+    "js/advanced-topic-pack.js"
+  ];
+  var index = 0;
+  function loadNext() {
+    if (index >= packs.length) return;
+    var script = document.createElement("script");
+    script.src = packs[index++];
+    script.onload = function () {
+      document.dispatchEvent(new CustomEvent("mph:topics-updated"));
+      window.setTimeout(loadNext, 80);
+    };
+    script.onerror = function () {
+      console.error("Could not load supplementary content:", script.src);
+      window.setTimeout(loadNext, 80);
+    };
+    document.body.appendChild(script);
+  }
+  window.setTimeout(loadNext, 0);
+})();
+</script>
 </body></html>
