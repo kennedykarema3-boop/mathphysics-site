@@ -32,7 +32,7 @@ function renderTopics() {
       <article class="topic-card">
         <div class="card-top">
           <span class="tag ${subjectClass(topic.subject)}">${topic.subject}</span>
-          <span class="level">${topic.level}</span>
+          
         </div>
         <h2><a href="topic.html?id=${topic.id}">${topic.title}</a></h2>
         <p>${topic.summary}</p>
