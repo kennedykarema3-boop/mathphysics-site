@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Physics Simulation Lab — MathPhysics Hub</title>
+<link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79"><link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+</head>
+<body data-page="simulation">
+<div id="site-header"></div>
+<main class="page wide sim-lab">
+<nav class="breadcrumb"><a href="index.html">Topics</a> › <span>Simulation Lab</span></nav>
+<h1>Interactive Physics Simulation Lab</h1>
+<p class="lead">Change the variables, run the model and observe how the physics changes. These are simplified learning models; real experiments may include friction, measurement uncertainty and other effects.</p>
+<div class="sim-lab-layout">
+  <aside class="sim-picker-panel">
+    <h2>Choose a simulation</h2>
+    <div id="sim-list" class="sim-list"></div>
+  </aside>
+  <section class="sim-workspace">
+    <div class="sim-heading"><div><span class="tag physics">Physics</span><h2 id="sim-title">Newton's Second Law</h2><p id="sim-description" class="muted"></p></div></div>
+    <div id="sim-controls" class="sim-control-grid"></div>
+    <div class="sim-visual-panel"><canvas id="sim-canvas" width="900" height="420" aria-label="Physics simulation visualisation"></canvas></div>
+    <div id="sim-results" class="sim-result-grid" aria-live="polite"></div>
+    <div class="note"><h3>Model and assumptions</h3><p id="sim-formula"></p><p id="sim-assumptions" class="muted"></p></div>
+    <div class="sim-lab-actions"><button class="btn" id="sim-reset">Reset values</button><button class="btn btn-light" id="sim-random">Try a new set of values</button></div>
+  </section>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="js/progress.js"></script><script src="js/layout.js"></script><script src="js/sim-lab.js"></script>
+</body></html>
