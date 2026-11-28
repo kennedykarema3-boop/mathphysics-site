@@ -1133,3 +1133,9 @@ body:not(.app-ready)::after {
   .library-load-status[aria-busy="true"]::before { animation: none; }
   body:not(.app-ready)::after { animation: none; }
 }
+
+/* Expanded timed examination library */
+.exam-subject-group { margin:24px 0; }
+.exam-subject-group > h3 { margin:0 0 10px; color:var(--primary); }
+.exam-grid-expanded { margin:10px 0 22px; }
+.exam-grid-expanded .exam-choice { min-height:92px; }
