@@ -4,7 +4,9 @@
   const buttons = document.querySelectorAll("#past-paper-subjects .filter");
   const yearSelect = document.getElementById("past-year");
   const grid = document.getElementById("past-paper-grid");
-  let subject = "Mathematics";
+  const params = new URLSearchParams(window.location.search);
+  const requestedSubject = params.get("subject");
+  let subject = requestedSubject === "Physics" ? "Physics" : "Mathematics";
 
   const years = [];
   for (let year = 2026; year >= 2009; year--) years.push(year);
@@ -80,7 +82,10 @@
     });
   });
   yearSelect.addEventListener("change", render);
-  const requestedYear = new URLSearchParams(window.location.search).get("year");
+  buttons.forEach(function (button) {
+    button.classList.toggle("active", button.dataset.subject === subject);
+  });
+  const requestedYear = params.get("year");
   if (requestedYear && years.includes(Number(requestedYear))) yearSelect.value = requestedYear;
   render();
 })();
