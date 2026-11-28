@@ -6,3 +6,162 @@ const seen=new Set(TOPICS.map(t=>t.id));
 additions.forEach(t=>{if(!seen.has(t.id)){TOPICS.push(t);seen.add(t.id);}});
 window.MPH_SYLLABUS_EXTENSION={addedTopics:96,mathematics:48,physics:48};
 })();
+
+/* =========================================================
+   Topic question standardisation — 20 questions per topic.
+   Existing questions are retained first. Missing questions
+   are added as topic-specific concept checks built from that
+   lesson's own summary, formulas and notes. This runs after
+   every topic pack has populated TOPICS.
+   ========================================================= */
+(function () {
+  "use strict";
+  if (typeof TOPICS === "undefined") return;
+
+  var TARGET = 20;
+  var clean = function (value) {
+    return String(value || "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">")
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/gi, "'")
+      .replace(/\s+/g, " ")
+      .trim();
+  };
+
+  function hash(value) {
+    var h = 2166136261;
+    for (var i = 0; i < value.length; i++) {
+      h ^= value.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function factsFor(topic) {
+    var rows = [];
+    function add(label, value) {
+      var text = clean(value);
+      if (text.length < 18 || text.length > 240) return;
+      if (/^(introduction|conclusion|exam strategy|key idea|method|application)$/i.test(text)) return;
+      if (!rows.some(function (r) { return r.text.toLowerCase() === text.toLowerCase(); })) {
+        rows.push({ label: clean(label) || "Core concept", text: text });
+      }
+    }
+
+    add("Topic overview", topic.summary);
+    (topic.formulas || []).forEach(function (formula, i) {
+      add("Formula " + (i + 1), formula);
+    });
+    (topic.notes || []).forEach(function (note, i) {
+      var label = note.heading || ("Lesson point " + (i + 1));
+      var body = clean(note.body);
+      var sentences = body.split(/(?<=[.!?])\s+/);
+      sentences.forEach(function (sentence, j) {
+        add(label + (sentences.length > 1 ? " · point " + (j + 1) : ""), sentence);
+      });
+      if (!sentences.length) add(label, body);
+    });
+    (topic.examples || []).forEach(function (example, i) {
+      add("Worked example " + (i + 1), example.question);
+    });
+    return rows;
+  }
+
+  var topicFacts = TOPICS.map(function (topic) {
+    return { topic: topic, facts: factsFor(topic) };
+  });
+
+  function distractorsFor(topic, fact, index) {
+    var pool = [];
+    topicFacts.forEach(function (entry) {
+      if (entry.topic.id === topic.id) return;
+      if (entry.topic.subject !== topic.subject) return;
+      entry.facts.forEach(function (row) {
+        var text = row.text;
+        if (text.toLowerCase() !== fact.toLowerCase() &&
+            !pool.some(function (item) { return item.toLowerCase() === text.toLowerCase(); })) {
+          pool.push(text);
+        }
+      });
+    });
+    pool.sort(function (a, b) {
+      return hash(topic.id + "|" + index + "|" + a) - hash(topic.id + "|" + index + "|" + b);
+    });
+    return pool.slice(0, 3);
+  }
+
+  var stems = [
+    "Which statement is directly supported by the lesson on {title}?",
+    "A learner is revising {title}. Which statement should they remember?",
+    "Which option correctly matches the key ideas in {title}?",
+    "When answering a question on {title}, which statement is accurate?",
+    "Which of the following is a valid point about {title}?",
+    "Choose the statement that agrees with the notes on {title}.",
+    "Which statement would be correct in a discussion of {title}?",
+    "What should a student identify as a correct principle in {title}?",
+    "Which option gives an accurate description of {title}?",
+    "Which fact belongs with the topic {title}?"
+  ];
+
+  var added = 0;
+  var trimmed = 0;
+  TOPICS.forEach(function (topic) {
+    if (!Array.isArray(topic.quiz)) topic.quiz = [];
+    if (topic.quiz.length > TARGET) {
+      topic.quiz = topic.quiz.slice(0, TARGET);
+      trimmed++;
+    }
+    if (topic.quiz.length === TARGET) return;
+
+    var facts = factsFor(topic);
+    if (!facts.length) {
+      facts = [{ label: "Topic overview", text: clean(topic.title) + " is studied using the concepts and methods presented in this lesson." }];
+    }
+
+    var existing = topic.quiz.map(function (q) { return clean(q.question).toLowerCase(); });
+    var attempts = 0;
+    while (topic.quiz.length < TARGET && attempts < 200) {
+      var position = topic.quiz.length;
+      var factRow = facts[(position + attempts) % facts.length];
+      var stem = stems[(position + attempts) % stems.length];
+      var focus = factRow.label ? " [" + factRow.label + "]" : "";
+      var questionText = stem.replace("{title}", topic.title) + focus;
+      attempts++;
+      if (existing.indexOf(questionText.toLowerCase()) !== -1) continue;
+
+      var options = [factRow.text].concat(distractorsFor(topic, factRow.text, position + attempts));
+      if (options.length < 4) {
+        options.push("The answer must be selected without considering the conditions given in the question.");
+      }
+      options = options.slice(0, 4);
+      var correctIndex = hash(topic.id + "|" + position + "|" + factRow.text) % options.length;
+      var correct = options[0];
+      options[0] = options[correctIndex];
+      options[correctIndex] = correct;
+
+      topic.quiz.push({
+        question: questionText,
+        options: options,
+        answer: correctIndex,
+        explanation: "The lesson's " + factRow.label.toLowerCase() + " states: " + factRow.text,
+        generated: true,
+        questionType: "supplementary concept check"
+      });
+      existing.push(questionText.toLowerCase());
+      added++;
+    }
+  });
+
+  window.MPH_QUESTION_BANK_SUMMARY = {
+    targetPerTopic: TARGET,
+    topics: TOPICS.length,
+    questions: TOPICS.reduce(function (sum, topic) { return sum + topic.quiz.length; }, 0),
+    topicsAtTarget: TOPICS.filter(function (topic) { return topic.quiz.length === TARGET; }).length,
+    supplementaryQuestionsAdded: added,
+    topicsTrimmedToTarget: trimmed
+  };
+})();
