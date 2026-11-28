@@ -868,3 +868,6 @@ a.today-card:hover { outline: 2px solid var(--primary); }
 #sim-data-graph{display:block;width:100%;height:auto;max-height:380px;border:1px solid var(--border);border-radius:8px;background:#f8fafc}
 @media(max-width:760px){.sim-accuracy-grid{grid-template-columns:1fr}.sim-tool-heading{align-items:flex-start}}
 @media(max-width:480px){.sim-instrument-controls{grid-template-columns:1fr}.sim-tool-card{padding:13px}}
+
+.sim-graph-axis{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted);font-weight:650}
+.sim-graph-axis select{min-height:34px;max-width:230px;padding:6px 8px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text);font:inherit}
