@@ -146,8 +146,8 @@ const STRUCTURED_PAPERS = [
   ]},
   {number:4,marks:20,parts:[
    {label:"(a)",prompt:"A circle has equation x² + y² − 6x + 8y − 11 = 0. Find its centre and radius by completing the square.",marks:8,scheme:["Rearrange x²−6x + y²+8y = 11 (1).","Complete squares: (x−3)²−9 + (y+4)²−16 = 11 (3).","(x−3)² + (y+4)² = 36 (2).","Centre (3, −4); radius = 6 (2)."],answer:"Centre (3, −4); radius 6."},
-   {label:"(b)",prompt:"Find the equation of the tangent to the circle in (a) at the point (6, 0).",marks:8,scheme:["Gradient of radius from (3,−4) to (6,0) = 4/3 (2).","Tangent gradient = −3/4 (2).","Use y−0 = −3/4(x−6) (2).","3x + 4y − 18 = 0 (2)."],answer:"3x + 4y − 18 = 0."},
-   {label:"(c)",prompt:"Verify that (6, 0) lies on the circle.",marks:4,scheme:["Substitute: 36 + 0 − 36 + 0 − 11 = −11? (2).","Correct verification: (6−3)² + (0+4)² = 9+16 = 25, not 36; therefore the point is NOT on the circle (2)."],answer:"It does not lie on the circle; the question's stated point is not a point of contact."}
+   {label:"(b)",prompt:"Find the equation of the tangent to the circle in (a) at the point (9, −4).",marks:8,scheme:["Gradient of radius from (3,−4) to (9,−4) is horizontal (2).","The tangent is vertical because it is perpendicular to the horizontal radius (2).","The tangent through (9,−4) is x = 9 (2).","Equation: x − 9 = 0 (2)."],answer:"x = 9."},
+   {label:"(c)",prompt:"Verify that (9, −4) lies on the circle.",marks:4,scheme:["Substitute: (9−3)² + (−4+4)² = 36 + 0 = 36 (2).","Since the result is 36, the point lies on the circle (2)."],answer:"It lies on the circle."}
   ]},
   {number:5,marks:20,parts:[
    {label:"(a)",prompt:"Given y = 2x³ − 9x² + 12x + 4, find dy/dx and the stationary points' x-coordinates.",marks:8,scheme:["dy/dx = 6x² − 18x + 12 (3).","Set derivative to zero: 6(x²−3x+2)=0 (2).","(x−1)(x−2)=0 (2).","x = 1 or x = 2 (1)."],answer:"dy/dx = 6x² − 18x + 12; stationary x-values are 1 and 2."},
