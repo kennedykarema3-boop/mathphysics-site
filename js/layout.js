@@ -93,8 +93,8 @@ function buildLayout() {
       <div class="footer-contact" aria-label="Contact MathPhysics Hub">
         <strong>Questions or feedback?</strong>
         <a href="mailto:directorkenny342@gmail.com">✉ directorkenny342@gmail.com</a>
-        <a href="tel:+254114824971">☎ +254 114 824 971</a>
-        <a href="https://wa.me/254114824971" target="_blank" rel="noopener noreferrer">WhatsApp support ↗</a>
+        <a href="https://wa.me/254114824971" target="_blank" rel="noopener noreferrer">WhatsApp: +254 114 824 971 ↗</a>
+        <a href="tel:+254114824971">Call: +254 114 824 971</a>
       </div>
       <p>&copy; ${new Date().getFullYear()} MathPhysics Hub · Learn. Practise. Master.</p>
     </footer>
