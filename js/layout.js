@@ -1,16 +1,16 @@
 const NAV_LINKS = [
-  { href: "index.html", label: "Topics", page: "home" },
-  { href: "quiz.html?id=mixed", label: "Practice", page: "practice" },
-  { href: "question-bank-exam.html", label: "Timed Practice Test", page: "question-exam" },
-  { href: "kcse.html", label: "KCSE Practice", page: "kcse" },
-  { href: "past-papers.html", label: "Past Papers", page: "past-papers" },
-  { href: "exam-room.html", label: "Exam Room", page: "exam-room" },
-  { href: "structured-papers.html", label: "Timed Exams", page: "kcse" },
-  { href: "formulas.html", label: "Formula Sheet", page: "formulas" },
-  { href: "simulation.html", label: "Projectile", page: "simulation" },
-  { href: "sim-lab.html", label: "Simulation Lab", page: "simulation" },
-  { href: "progress.html", label: "My Progress", page: "progress" },
-  { href: "about.html", label: "About", page: "about" }
+  { href: "index.html", label: "Topics", icon: "▦", page: "home" },
+  { href: "quiz.html?id=mixed", label: "Practice", icon: "✎", page: "practice" },
+  { href: "question-bank-exam.html", label: "Timed Practice Test", icon: "◷", page: "question-exam" },
+  { href: "kcse.html", label: "KCSE Practice", icon: "☑", page: "kcse" },
+  { href: "past-papers.html", label: "Past Papers", icon: "▤", page: "past-papers" },
+  { href: "exam-room.html", label: "Exam Room", icon: "▣", page: "exam-room" },
+  { href: "structured-papers.html", label: "Timed Exams", icon: "◴", page: "kcse" },
+  { href: "formulas.html", label: "Formula Sheet", icon: "⌗", page: "formulas" },
+  { href: "simulation.html", label: "Projectile Simulation", icon: "➤", page: "simulation" },
+  { href: "sim-lab.html", label: "Simulation Lab", icon: "⚗", page: "simulation" },
+  { href: "progress.html", label: "My Progress", icon: "▥", page: "progress" },
+  { href: "about.html", label: "About", icon: "ⓘ", page: "about" }
 ];
 
 /* ---------- Small storage helpers (never crash if storage is blocked) ---------- */
@@ -52,7 +52,7 @@ function buildLayout() {
 
   const links = NAV_LINKS.map(function (link) {
     const active = link.page === currentPage ? ' class="active" aria-current="page"' : "";
-    return `<a href="${link.href}"${active}>${link.label}</a>`;
+    return `<a href="${link.href}"${active}><span class="nav-icon" aria-hidden="true">${link.icon || ""}</span><span>${link.label}</span></a>`;
   }).join("");
 
   document.getElementById("site-header").innerHTML = `
@@ -91,12 +91,21 @@ function buildLayout() {
     applyTheme(now === "dark" ? "light" : "dark", true);
   });
 
-  // Mobile menu button
+  // Mobile menu: show the full section list by default, while keeping it collapsible.
   const menuBtn = document.getElementById("menu-toggle");
   const nav = document.getElementById("main-nav");
+  const mobileView = window.matchMedia("(max-width: 760px)");
+  function syncMobileNav() {
+    const open = mobileView.matches;
+    nav.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+  }
+  syncMobileNav();
+  if (mobileView.addEventListener) mobileView.addEventListener("change", syncMobileNav);
+  else if (mobileView.addListener) mobileView.addListener(syncMobileNav);
   menuBtn.addEventListener("click", function () {
     const open = nav.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
   });
 
   document.getElementById("ios-help-close").addEventListener("click", function () {
