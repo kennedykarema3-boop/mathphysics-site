@@ -513,7 +513,7 @@
     ]]
   ];
   const entries = M.map(x => ({subject:"Mathematics",data:x})).concat(P.map(x => ({subject:"Physics",data:x})));
-  const factPool = entries.flatMap(e => e.data[5].map(f => ({subject:e.subject,text:f[1]})));
+  const factPool = entries.flatMap(e => e.data[4].map(f => ({subject:e.subject,text:f[1]})));
   const stems = [
     "Which statement correctly describes {label} in {title}?",
     "A student is revising {title}. What should they recall about {label}?",
