@@ -1,17 +1,19 @@
 const NAV_LINKS = [
-  { href: "index.html", label: "Topics", icon: "▦", page: "home" },
-  { href: "quiz.html?id=mixed", label: "Practice", icon: "✎", page: "practice" },
-  { href: "question-bank-exam.html", label: "Timed Practice Test", icon: "◷", page: "question-exam" },
-  { href: "kcse.html", label: "KCSE Practice", icon: "☑", page: "kcse" },
-  { href: "past-papers.html", label: "Past Papers", icon: "▤", page: "past-papers" },
-  { href: "exam-room.html", label: "Exam Room", icon: "▣", page: "exam-room" },
-  { href: "structured-papers.html", label: "Timed Exams", icon: "◴", page: "kcse" },
-  { href: "formulas.html", label: "Formula Sheet", icon: "⌗", page: "formulas" },
-  { href: "simulation.html", label: "Projectile Simulation", icon: "➤", page: "simulation" },
-  { href: "sim-lab.html", label: "Simulation Lab", icon: "⚗", page: "simulation" },
-  { href: "progress.html", label: "My Progress", icon: "▥", page: "progress" },
-  { href: "about.html", label: "About", icon: "ⓘ", page: "about" }
+  { href: "index.html", label: "Topics", icon: "▦", page: "home", group: "Learn" },
+  { href: "quiz.html?id=mixed", label: "Practice", icon: "✎", page: "practice", group: "Learn" },
+  { href: "question-bank-exam.html", label: "Timed Practice Test", icon: "◷", page: "question-exam", group: "Learn" },
+  { href: "kcse.html", label: "KCSE Practice", icon: "☑", page: "kcse", group: "KCSE Exams" },
+  { href: "past-papers.html", label: "Past Papers", icon: "▤", page: "past-papers", group: "KCSE Exams" },
+  { href: "exam-room.html", label: "Exam Room", icon: "▣", page: "exam-room", group: "KCSE Exams" },
+  { href: "structured-papers.html", label: "Timed Exams", icon: "◴", page: "structured-papers", group: "KCSE Exams" },
+  { href: "formulas.html", label: "Formula Sheet", icon: "⌗", page: "formulas", group: "Tools" },
+  { href: "simulation.html", label: "Projectile Simulation", icon: "➤", page: "simulation", group: "Tools" },
+  { href: "sim-lab.html", label: "Simulation Lab", icon: "⚗", page: "sim-lab", group: "Tools" },
+  { href: "progress.html", label: "My Progress", icon: "▥", page: "progress", group: "Tools" },
+  { href: "about.html", label: "About", icon: "ⓘ", page: "about", group: "Tools" }
 ];
+
+const NAV_GROUPS = ["Learn", "KCSE Exams", "Tools"];
 
 /* ---------- Small storage helpers (never crash if storage is blocked) ---------- */
 function storeGet(key) {
@@ -46,29 +48,47 @@ document.documentElement.setAttribute("data-theme", preferredTheme());
 
 /* ---------- Build the header and footer ---------- */
 function buildLayout() {
-  let currentPage = document.body.dataset.page; // set in each HTML file
+  let currentPage = document.body.dataset.page || "home";
   if (currentPage === "quiz" && new URLSearchParams(location.search).get("id") === "mixed") currentPage = "practice";
-  if (currentPage === "topic" || currentPage === "quiz") currentPage = "home"; // they belong under Topics
+  if (currentPage === "topic" || currentPage === "quiz") currentPage = "home";
 
-  const links = NAV_LINKS.map(function (link) {
-    const active = link.page === currentPage ? ' class="active" aria-current="page"' : "";
-    return `<a href="${link.href}"${active}><span class="nav-icon" aria-hidden="true">${link.icon || ""}</span><span>${link.label}</span></a>`;
-  }).join("");
+  function renderLinks(grouped) {
+    if (!grouped) {
+      return NAV_LINKS.map(function (link) {
+        const active = link.page === currentPage ? ' class="active" aria-current="page"' : "";
+        return `<a href="${link.href}"${active}><span class="nav-icon" aria-hidden="true">${link.icon}</span><span>${link.label}</span></a>`;
+      }).join("");
+    }
+    return NAV_GROUPS.map(function (group) {
+      const items = NAV_LINKS.filter(function (link) { return link.group === group; });
+      return `<div class="nav-group"><span class="nav-group-label">${group}</span><div class="nav-group-links">${items.map(function (link) {
+        const active = link.page === currentPage ? ' class="active" aria-current="page"' : "";
+        return `<a href="${link.href}"${active}><span class="nav-icon" aria-hidden="true">${link.icon}</span><span>${link.label}</span></a>`;
+      }).join("")}</div></div>`;
+    }).join("");
+  }
 
-  document.getElementById("site-header").innerHTML = `
+  const header = document.getElementById("site-header");
+  const footer = document.getElementById("site-footer");
+  if (!header || !footer) {
+    console.error("MathPhysics Hub layout containers are missing.");
+    return;
+  }
+
+  header.innerHTML = `
     <header class="site-header">
-      <a href="index.html" class="logo"><img src="icons/icon.svg" alt="" width="30" height="30"><span class="logo-text">Math<em>Physics</em> Hub</span></a>
+      <a href="index.html" class="logo" aria-label="MathPhysics Hub home"><img src="icons/icon.svg" alt="" width="30" height="30"><span class="logo-text">Math<em>Physics</em> Hub</span></a>
       <div class="header-buttons">
-        <button id="install-btn" class="install-btn" hidden>⬇ Install app</button>
-        <button id="theme-toggle" class="icon-btn" aria-label="Switch light or dark mode">🌙</button>
-        <button id="menu-toggle" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+        <button id="install-btn" class="install-btn" type="button" hidden>⬇ Install app</button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark mode" title="Switch colour theme">🌙</button>
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open site navigation" aria-controls="main-nav" aria-expanded="false">☰</button>
       </div>
-      <nav id="main-nav">${links}<button class="nav-install install-trigger" hidden>⬇ Install app</button></nav>
+      <nav id="main-nav" aria-label="Main navigation">${renderLinks(true)}<button class="nav-install install-trigger" type="button" hidden>⬇ Install app</button></nav>
     </header>`;
 
-  document.getElementById("site-footer").innerHTML = `
+  footer.innerHTML = `
     <footer class="site-footer">
-      <nav class="footer-nav">${links}</nav>
+      <nav class="footer-nav" aria-label="Footer navigation">${renderLinks(false)}</nav>
       <p>&copy; ${new Date().getFullYear()} MathPhysics Hub · Learn. Practise. Master.</p>
     </footer>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -78,41 +98,55 @@ function buildLayout() {
         <ol>
           <li>Tap the <b>Share</b> button <span class="share-icon">⬆︎</span> at the bottom (or top) of Safari.</li>
           <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
-          <li>Tap <b>Add</b>. The app appears on your home screen and works offline.</li>
+          <li>Tap <b>Add</b>. The app appears on your home screen.</li>
         </ol>
-        <button class="btn" id="ios-help-close">Got it</button>
+        <button class="btn" id="ios-help-close" type="button">Got it</button>
       </div>
     </div>`;
 
-  // Dark mode button
   applyTheme(preferredTheme(), false);
   document.getElementById("theme-toggle").addEventListener("click", function () {
     const now = document.documentElement.getAttribute("data-theme");
     applyTheme(now === "dark" ? "light" : "dark", true);
   });
 
-  // Mobile menu: show the full section list by default, while keeping it collapsible.
   const menuBtn = document.getElementById("menu-toggle");
   const nav = document.getElementById("main-nav");
   const mobileView = window.matchMedia("(max-width: 760px)");
-  function syncMobileNav() {
-    const open = mobileView.matches;
-    nav.classList.toggle("open", open);
-    menuBtn.setAttribute("aria-expanded", String(open));
+
+  function setMenuOpen(open) {
+    const shouldOpen = mobileView.matches && Boolean(open);
+    nav.classList.toggle("open", shouldOpen);
+    menuBtn.setAttribute("aria-expanded", String(shouldOpen));
+    menuBtn.setAttribute("aria-label", shouldOpen ? "Close site navigation" : "Open site navigation");
+    menuBtn.textContent = shouldOpen ? "✕" : "☰";
   }
-  syncMobileNav();
-  if (mobileView.addEventListener) mobileView.addEventListener("change", syncMobileNav);
-  else if (mobileView.addListener) mobileView.addListener(syncMobileNav);
+
+  // Mobile navigation starts closed; desktop navigation remains visible.
+  setMenuOpen(false);
+  function handleViewportChange() { setMenuOpen(false); }
+  if (mobileView.addEventListener) mobileView.addEventListener("change", handleViewportChange);
+  else if (mobileView.addListener) mobileView.addListener(handleViewportChange);
+
   menuBtn.addEventListener("click", function () {
-    const open = nav.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", String(open));
+    setMenuOpen(!nav.classList.contains("open"));
+  });
+
+  nav.addEventListener("click", function (event) {
+    if (event.target.closest("a") && mobileView.matches) setMenuOpen(false);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setMenuOpen(false);
+      menuBtn.focus();
+    }
   });
 
   document.getElementById("ios-help-close").addEventListener("click", function () {
     document.getElementById("ios-help").hidden = true;
   });
 }
-
 /* ---------- Toast: a small message at the bottom of the screen ---------- */
 let toastTimer;
 function showToast(message, actionLabel, action) {
