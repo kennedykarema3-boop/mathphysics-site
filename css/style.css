@@ -785,3 +785,14 @@ a.today-card:hover { outline: 2px solid var(--primary); }
 .subject-stat-values span{font-size:.82rem;color:var(--muted)}
 .subject-stat small{font-size:.8rem;color:var(--muted)}
 @media(max-width:520px){.hero-stats .subject-stat{min-width:100%}}
+
+
+/* Subject-first home dashboard */
+.hero-stats .subject-stat{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--border);border-top-width:4px;border-radius:var(--radius);box-shadow:var(--shadow);cursor:pointer;text-align:left;transition:transform .15s ease,border-color .15s ease}
+.hero-stats .subject-stat:hover{transform:translateY(-2px);border-color:var(--primary)}
+.subject-stat .subject-open-label{display:block;margin-top:5px;color:var(--primary);font-size:.85rem;font-weight:800}
+.topic-browser{margin:28px 0}
+.topic-browser-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.topic-browser-heading h2{margin:3px 0}
+.topic-browser-heading .eyebrow{margin:0;color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.1em}
+.topic-browser[hidden]{display:none}
