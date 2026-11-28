@@ -94,7 +94,7 @@
   // Even-numbered sets are Paper 2; odd-numbered sets are Paper 1.
   for(let n=1;n<=60;n++) {
     const paperNo=n%2===1?1:2;
-    const labelNo=n<=30?n:n-30;
+    const labelNo=Math.ceil(n/2);
     const idNo=String(n).padStart(2,"0");
     added.push(paper("math-full-"+idNo,"Mathematics",labelNo,paperNo,150,100,mathSet(n),[
       "Mathematics Paper "+paperNo+" — answer all five structured questions.",
