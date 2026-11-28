@@ -36,6 +36,9 @@ const rim=new THREE.PointLight(0xffd7a0,55,18);rim.position.set(0,7,-5);scene.ad
 const mat=(color,roughness=.55,metalness=0,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
 const M={steel:mat(0x9eabb5,.28,.82),dark:mat(0x263746,.4,.55),blue:mat(0x347da8,.32,.35),glass:mat(0x9ed9ee,.12,.05,{transparent:true,opacity:.28,side:THREE.DoubleSide}),rubber:mat(0x222a31,.85),wood:mat(0x9a7048,.72),brass:mat(0xc49a45,.28,.72),red:mat(0xd45a48,.32,.25),green:mat(0x398a68,.32,.2),white:mat(0xe8edf0,.34),amber:mat(0xf0a43a,.3,.12),water:mat(0x4aa8d8,.18,.05,{transparent:true,opacity:.58}),copper:mat(0xb66c3b,.3,.7)};
 const root=new THREE.Group();scene.add(root);
+const rulerGroup=new THREE.Group();scene.add(rulerGroup);rulerGroup.visible=false;
+const probeGroup=new THREE.Group();scene.add(probeGroup);probeGroup.visible=false;
+rod;
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0xd5dfe6,.9));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
 const grid=new THREE.GridHelper(30,60,0x9baebc,0xc5d1da);grid.position.y=-.025;scene.add(grid);
 const bench=new THREE.Mesh(new THREE.BoxGeometry(9,.35,5),mat(0x596b78,.48,.2));bench.position.set(0,.85,0);bench.castShadow=true;bench.receiveShadow=true;scene.add(bench);
@@ -121,8 +124,21 @@ function updateScene(){
 }
 const rulerButton=document.getElementById("sim-ruler-toggle"),probeButton=document.getElementById("sim-probe-toggle");
 let rulerOn=false,probeOn=false;
-rulerButton?.addEventListener("click",()=>{rulerOn=!rulerOn;rulerButton.textContent="Ruler: "+(rulerOn?"on":"off");rulerButton.setAttribute("aria-pressed",String(rulerOn));grid.visible=!rulerOn;});
-probeButton?.addEventListener("click",()=>{probeOn=!probeOn;probeButton.textContent="Measurement probe: "+(probeOn?"on":"off");probeButton.setAttribute("aria-pressed",String(probeOn));rim.visible=probeOn;});
+function makeRuler(){
+ while(rulerGroup.children.length){const o=rulerGroup.children.pop();o.geometry?.dispose();o.material?.dispose();}
+ mesh(new THREE.BoxGeometry(4,.055,.18),M.white,0,1.3,1.75,rulerGroup);
+ for(let i=0;i<=40;i++){const x=-2+i*.1;mesh(new THREE.BoxGeometry(.018,i%5===0?.17:.08,.025),M.dark,x,1.34,1.75,rulerGroup);}
+ for(let i=0;i<5;i++){mesh(new THREE.BoxGeometry(.018,.2,.025),M.red,-2+i,1.36,1.75,rulerGroup);}
+}
+function makeProbe(){
+ while(probeGroup.children.length){const o=probeGroup.children.pop();o.geometry?.dispose();o.material?.dispose();}
+ const shaft=mesh(new THREE.CylinderGeometry(.035,.035,1.7,16),M.steel,2.2,2.5,1.2,probeGroup);
+ shaft.rotation.z=-.55;
+ mesh(new THREE.ConeGeometry(.09,.22,20),M.red,1.76,1.78,1.2,probeGroup).rotation.z=-.55;
+ mesh(new THREE.SphereGeometry(.12,20,12),M.amber,2.2,3.4,1.2,probeGroup);
+}
+rulerButton?.addEventListener("click",()=>{rulerOn=!rulerOn;if(rulerOn)makeRuler();rulerGroup.visible=rulerOn;rulerButton.textContent="Ruler: "+(rulerOn?"on":"off");rulerButton.setAttribute("aria-pressed",String(rulerOn));});
+probeButton?.addEventListener("click",()=>{probeOn=!probeOn;if(probeOn)makeProbe();probeGroup.visible=probeOn;probeButton.textContent="Measurement probe: "+(probeOn?"on":"off");probeButton.setAttribute("aria-pressed",String(probeOn));});
 document.getElementById("sim-play-toggle")?.addEventListener("click",()=>{playing=!playing;});
 document.getElementById("sim-speed")?.addEventListener("change",e=>{speed=Number(e.target.value)||1;});
 document.getElementById("sim-view-reset")?.addEventListener("click",()=>{camera.position.set(8,6.5,10);orbit.target.set(0,1.25,0);orbit.update();});
