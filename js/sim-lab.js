@@ -24,16 +24,16 @@ function select(id){active=models.find(m=>m.id===id)||models[0];values={};active
 function renderControls(){ $("sim-controls").innerHTML=active.controls.map(c=>'<label class="sim-input"><span>'+c[1]+'</span><strong id="value-'+c[0]+'">'+format(values[c[0]])+' '+c[6]+'</strong><input type="range" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+values[c[0]]+'" data-key="'+c[0]+'"></label>').join("");$("sim-controls").querySelectorAll("input").forEach(input=>input.addEventListener("input",()=>{const c=active.controls.find(x=>x[0]===input.dataset.key);values[c[0]]=Number(input.value);$("value-"+c[0]).textContent=format(values[c[0]])+" "+c[6];update();}));}
 function update(){const result=active.calc(values);$("sim-results").innerHTML=result.metrics.map(m=>'<div class="sim-result"><span>'+m[0]+'</span><strong>'+m[1]+'</strong></div>').join("");$("sim-formula").textContent=active.formula+" "+result.formula;draw(result);}
 function line(x1,y1,x2,y2){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
-let animationPhase=0, animationFrame=0;
+let animationPhase=0, animationFrame=0, cameraYaw=0.38, cameraZoom=1, dragging=false, lastPointer=null;
 function draw(r){
  const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
  const bg=getComputedStyle(document.documentElement).getPropertyValue("--card").trim()||"#fff";
  const ink=getComputedStyle(document.documentElement).getPropertyValue("--text").trim()||"#1d2430";
  const muted=getComputedStyle(document.documentElement).getPropertyValue("--muted").trim()||"#8290a0";
  const accent="#e89b32",blue="#4b9bd1",green="#4a9b78";
- ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const backdrop=ctx.createLinearGradient(0,0,0,h);backdrop.addColorStop(0,"#eaf2f8");backdrop.addColorStop(.52,bg);backdrop.addColorStop(1,"#dce7ef");ctx.fillStyle=backdrop;ctx.fillRect(0,0,w,h);
  // Perspective workbench: ground plane and soft horizon make the objects read as 3D.
- const project=(x,y,z)=>({x:w*.5+(x-z*.48)*Math.min(w/900,1),y:h*.55+(y+z*.28)*Math.min(w/900,1)});
+ const project=(x,y,z)=>{const cy=Math.cos(cameraYaw),sy=Math.sin(cameraYaw),cp=Math.cos(.18),sp=Math.sin(.18);const rx=x*cy-z*sy,rz=x*sy+z*cy,ry=y*cp-rz*sp,depth=1250+rz*cp+y*sp,scale=1250/Math.max(500,depth)*cameraZoom*.82;return {x:w*.5+rx*scale,y:h*.54+(ry+rz*.16)*scale,scale};};
  function path3(points,fill,stroke=fill){ctx.beginPath();points.forEach((v,i)=>{const q=project(...v);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y)});ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}
  function line3(a,b,color=ink,width=4){const A=project(...a),B=project(...b);ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap="round";ctx.stroke();}
  function cube(x,y,z,sx,sy,sz,color=blue){
@@ -42,7 +42,7 @@ function draw(r){
   path3([p0,p1,p2,p3],c(color,.75));path3([p0,p1,p5,p4],c(color,1.12));path3([p1,p2,p6,p5],c(color,.88));path3([p4,p5,p6,p7],c(color,.68));
  }
  function sphere(x,y,z,r,color=accent){
-  const q=project(x,y,z),scale=Math.min(w/900,1),rr=r*scale;
+  const q=project(x,y,z),rr=r*q.scale;
   const g=ctx.createRadialGradient(q.x-rr*.35,q.y-rr*.4,rr*.08,q.x,q.y,rr);
   g.addColorStop(0,"#ffffff");g.addColorStop(.25,color);g.addColorStop(1,"#34495e");
   ctx.beginPath();ctx.arc(q.x,q.y,rr,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="rgba(20,35,50,.35)";ctx.stroke();
@@ -105,9 +105,19 @@ function draw(r){
   ctx.beginPath();for(let i=0;i<=100;i++){const y=top+20+(bottom-top-20)*i/100;const x=Math.sin(i/100*values.coils*2*Math.PI)*28;const q=project(x,y,0);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);}ctx.strokeStyle="#d18b39";ctx.lineWidth=7;ctx.stroke();
   cube(-50,bottom,-35,100,45,70,"#4d91bd");arrow([90,bottom+10,0],[90,bottom+100,0]);label("Load "+values.load+" N",115,bottom+110);label("Extension "+(ext*100).toFixed(2)+" cm",-200,150);
  }
- ctx.fillStyle=muted;ctx.font="14px system-ui";ctx.fillText("3D perspective model • drag values to change the experiment",18,h-18);
+ ctx.fillStyle=muted;ctx.font="14px system-ui";ctx.fillText("Interactive perspective model • drag to orbit · scroll to zoom",18,h-18);
 }
 function animate(){animationPhase+=0.035;draw(active.calc(values));animationFrame=requestAnimationFrame(animate);}
+canvas.addEventListener("pointerdown",e=>{dragging=true;lastPointer={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);canvas.classList.add("is-dragging");});
+canvas.addEventListener("pointermove",e=>{if(!dragging||!lastPointer)return;const dx=e.clientX-lastPointer.x;cameraYaw+=dx*.008;lastPointer={x:e.clientX,y:e.clientY};});
+function endOrbit(){dragging=false;lastPointer=null;canvas.classList.remove("is-dragging");}
+canvas.addEventListener("pointerup",endOrbit);canvas.addEventListener("pointercancel",endOrbit);
+canvas.addEventListener("wheel",e=>{e.preventDefault();cameraZoom=Math.max(.68,Math.min(1.55,cameraZoom*(e.deltaY<0?1.08:.92)));},{passive:false});
+$("sim-view-reset").addEventListener("click",()=>{cameraYaw=.38;cameraZoom=1;});
+$("sim-view-left").addEventListener("click",()=>{cameraYaw-=.35;});
+$("sim-view-right").addEventListener("click",()=>{cameraYaw+=.35;});
+$("sim-view-zoom-in").addEventListener("click",()=>{cameraZoom=Math.min(1.55,cameraZoom*1.12);});
+$("sim-view-zoom-out").addEventListener("click",()=>{cameraZoom=Math.max(.68,cameraZoom/1.12);});
 
 function reset(){values={};active.controls.forEach(c=>values[c[0]]=c[5]);renderControls();update();}
 $("sim-reset").addEventListener("click",reset);
