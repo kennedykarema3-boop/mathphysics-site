@@ -1,6 +1,7 @@
 const NAV_LINKS = [
   { href: "index.html", label: "Topics", page: "home" },
   { href: "quiz.html?id=mixed", label: "Practice", page: "practice" },
+  { href: "question-bank-exam.html", label: "Timed Practice Test", page: "question-exam" },
   { href: "kcse.html", label: "KCSE Practice", page: "kcse" },
   { href: "past-papers.html", label: "Past Papers", page: "past-papers" },
   { href: "exam-room.html", label: "Exam Room", page: "exam-room" },
