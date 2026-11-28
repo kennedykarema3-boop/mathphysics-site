@@ -9,9 +9,6 @@
   const years = [];
   for (let year = 2026; year >= 2009; year--) years.push(year);
 
-  const requestedYear = new URLSearchParams(window.location.search).get("year");
-  if (requestedYear && years.includes(Number(requestedYear))) yearSelect.value = requestedYear;
-
   years.forEach(function (year) {
     const option = document.createElement("option");
     option.value = String(year);
@@ -83,5 +80,7 @@
     });
   });
   yearSelect.addEventListener("change", render);
+  const requestedYear = new URLSearchParams(window.location.search).get("year");
+  if (requestedYear && years.includes(Number(requestedYear))) yearSelect.value = requestedYear;
   render();
 })();
