@@ -2,7 +2,7 @@
    Version changes create a waiting worker. It only activates after an
    explicit SKIP_WAITING message from the user's "Install update" action.
 */
-const CACHE_NAME = "mathphysics-shell-v25";
+const CACHE_NAME = "mathphysics-shell-v26";
 const SHELL_FILES = [
   "./",
   "./index.html",
@@ -84,16 +84,31 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
+  // Stale-while-revalidate: show a cached asset immediately, but fetch the
+  // current version in the background whenever the device is online. This
+  // prevents an old cached JavaScript file from pinning the site to an older
+  // release indefinitely.
+  const network = fetch(request).then(function (response) {
+    if (response && response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then(function (cache) {
+        return cache.put(request, copy);
+      }).catch(function () {});
+    }
+    return response;
+  });
+
   event.respondWith(
     caches.match(request).then(function (cached) {
-      const network = fetch(request).then(function (response) {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
-        }
-        return response;
+      if (cached) {
+        network.catch(function () {});
+        return cached;
+      }
+      return network.catch(function () {
+        return caches.match(request).then(function (fallback) {
+          return fallback || Response.error();
+        });
       });
-      return cached || network;
     })
   );
 });

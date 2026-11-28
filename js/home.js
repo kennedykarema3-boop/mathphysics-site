@@ -171,3 +171,79 @@ try {
     today.setAttribute("aria-busy", "false");
   }
 }
+
+
+/* Load the large supplementary KCSE packs after the dashboard is already usable.
+   Ordered dynamic scripts keep the topic bank deterministic while avoiding a
+   long blank/placeholder period on the first screen. */
+function setLibraryStatus(message, busy) {
+  const status = document.getElementById("library-status");
+  if (!status) return;
+  status.textContent = message;
+  status.setAttribute("aria-busy", String(Boolean(busy)));
+  status.classList.toggle("is-ready", !busy);
+}
+
+async function loadSupplementaryTopicPacks() {
+  if (typeof TOPICS === "undefined" || !Array.isArray(TOPICS)) {
+    setLibraryStatus("The core topic library could not be loaded. Refresh the page when your connection is stable.", false);
+    return;
+  }
+
+  const packs = [
+    "js/topic-pack-2026.js",
+    "js/form4-topic-pack.js",
+    "js/extension-topic-pack.js",
+    "js/question-expansion-pack.js",
+    "js/question-expansion-pack-2.js",
+    "js/topic-expansion-120.js",
+    "js/advanced-topic-pack.js"
+  ];
+  let completed = 0;
+  const failed = [];
+
+  setLibraryStatus("Loading supplementary KCSE topics and questions (0 of " + packs.length + ")…", true);
+
+  const jobs = packs.map(function (path) {
+    return new Promise(function (resolve) {
+      const script = document.createElement("script");
+      script.async = false;
+      script.src = new URL(path, document.baseURI).href;
+      script.onload = function () {
+        completed += 1;
+        setLibraryStatus("Loading supplementary KCSE topics and questions (" + completed + " of " + packs.length + ")…", true);
+        resolve(true);
+      };
+      script.onerror = function () {
+        failed.push(path);
+        completed += 1;
+        setLibraryStatus("Loading supplementary KCSE topics and questions (" + completed + " of " + packs.length + ")…", true);
+        script.remove();
+        resolve(false);
+      };
+      document.head.appendChild(script);
+    });
+  });
+
+  await Promise.all(jobs);
+
+  try {
+    renderStats();
+    if (topicBrowser && !topicBrowser.hidden) renderTopics();
+    renderToday();
+  } catch (error) {
+    console.warn("The extended topic library loaded, but the dashboard could not refresh all summaries:", error);
+  }
+
+  if (failed.length) {
+    setLibraryStatus(
+      "The core library is ready. " + failed.length + " supplementary file(s) could not load; reconnect and refresh to try again.",
+      false
+    );
+  } else {
+    setLibraryStatus("Learning library ready · " + TOPICS.length.toLocaleString() + " topics available.", false);
+  }
+}
+
+document.body.classList.add("app-ready");
+loadSupplementaryTopicPacks();

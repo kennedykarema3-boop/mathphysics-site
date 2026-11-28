@@ -321,5 +321,20 @@ document.addEventListener("click", function (event) {
   if (event.target.closest("#update-check-btn")) checkForAppUpdates(true);
 });
 
+
+/* Keep a visible startup indicator while the document and its essential
+   scripts are loading. A timeout prevents a broken request from leaving it
+   on screen indefinitely. The dashboard can mark itself ready earlier. */
+function markMathPhysicsPageReady() {
+  if (document.body) document.body.classList.add("app-ready");
+}
+if (document.readyState === "complete") {
+  markMathPhysicsPageReady();
+} else {
+  window.addEventListener("load", markMathPhysicsPageReady, { once: true });
+}
+window.addEventListener("pageshow", markMathPhysicsPageReady);
+window.setTimeout(markMathPhysicsPageReady, 15000);
+
 buildLayout();
 updateInstallUI();

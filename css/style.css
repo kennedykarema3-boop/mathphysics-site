@@ -1063,3 +1063,73 @@ a.today-card:hover { outline: 2px solid var(--primary); }
   .quick-access-links{grid-template-columns:1fr}
   .quick-access-link{min-height:62px}
 }
+
+
+/* ---------- Reliable startup and dashboard loading feedback ---------- */
+body:not(.app-ready)::before {
+  content: "";
+  position: fixed;
+  z-index: 10000;
+  top: 0;
+  left: 0;
+  width: 34%;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--primary), #64b5f6, transparent);
+  animation: mathphysics-startup-progress 1.25s ease-in-out infinite,
+             mathphysics-startup-timeout .25s 15s forwards;
+}
+body:not(.app-ready)::after {
+  content: "Opening MathPhysics Hub…";
+  position: fixed;
+  z-index: 9999;
+  right: 16px;
+  bottom: 16px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 14px 10px 34px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  font-size: .82rem;
+  pointer-events: none;
+  animation: mathphysics-startup-timeout .25s 15s forwards;
+}
+body:not(.app-ready)::after {
+  background-image: radial-gradient(circle at 17px 50%, var(--primary) 0 4px, transparent 4.5px);
+  background-repeat: no-repeat;
+}
+@keyframes mathphysics-startup-progress {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(320%); }
+}
+@keyframes mathphysics-startup-timeout {
+  to { opacity: 0; visibility: hidden; }
+}
+.library-load-status {
+  min-height: 1.4em;
+  margin: -2px auto 18px;
+  color: var(--muted);
+  font-size: .86rem;
+  text-align: center;
+}
+.library-load-status[aria-busy="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  vertical-align: -1px;
+  animation: library-loader-spin .75s linear infinite;
+}
+.library-load-status.is-ready { color: var(--success, var(--primary)); }
+@keyframes library-loader-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  body:not(.app-ready)::before,
+  .library-load-status[aria-busy="true"]::before { animation: none; }
+  body:not(.app-ready)::after { animation: none; }
+}
