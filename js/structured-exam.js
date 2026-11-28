@@ -35,7 +35,8 @@
   results.scrollIntoView({behavior:"smooth",block:"start"});
   results.querySelectorAll(".self-mark").forEach(el=>el.addEventListener("input",()=>{let v=Number(el.value);if(!Number.isFinite(v))v=0;v=Math.max(0,Math.min(Number(el.dataset.max),Math.floor(v)));el.value=String(v);updateScore();}));
   byId("finish-marking").addEventListener("click",()=>{updateScore();const score=results.querySelector("#self-score").textContent;const pct=results.querySelector("#self-percent").textContent;const msg=document.createElement("p");msg.className="marking-complete";msg.textContent="Self-assessed result: "+score+" / "+paper.totalMarks+" ("+pct+"). Review the topics for any marks you missed.";results.querySelector(".exam-result-head").appendChild(msg);});
-  byId("print-paper").addEventListener("click",()=>window.print());
+  byId("print-paper").addEventListener("click",()=>{document.body.classList.add("printing-marking-scheme");window.print();});
+  window.addEventListener("afterprint",()=>document.body.classList.remove("printing-marking-scheme"));
   updateScore();
  }
  function updateScore(){
