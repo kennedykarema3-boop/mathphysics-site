@@ -16,7 +16,7 @@
   byId("exam-instructions").innerHTML=(paper.sectionInstructions||paper.instructions).map(x=>"<li>"+esc(x)+"</li>").join("");
   byId("exam-questions").innerHTML=paper.questions.map((q,index)=>(index===0||paper.questions[index-1].section!==q.section?'<h3 class="exam-section-heading">SECTION '+q.section+'</h3>':'')+'<article class="exam-question" data-question-number="'+q.number+'"><div class="exam-qhead"><h2>Question '+q.number+'</h2><b>'+q.marks+' marks</b></div>'+(q.optional?'<label class="exam-choice-toggle"><input type="checkbox" class="optional-question" data-question="'+q.number+'" '+(index<21?'checked':'')+'> Include this Section II question</label>':'')+q.parts.map((part,i)=>'<div class="exam-part"><p><b>'+esc(part.label)+' </b>'+esc(part.prompt)+' <span class="mark-value">['+part.marks+' marks]</span></p>'+(part.diagram?'<div class="exam-diagram">'+part.diagram+'</div>':'')+'<textarea class="exam-answer" rows="4" data-key="'+q.number+'-'+i+'" placeholder="Write your working and final answer here..."></textarea></div>').join("")+'</article>').join("");
   byId("exam-questions").querySelectorAll("textarea").forEach(el=>el.addEventListener("input",()=>{answers[el.dataset.key]=el.value;}));
-  if(paper.choiceCount){const status=document.createElement("p");status.className="exam-selection-status";status.textContent="Select exactly "+paper.choiceCount+" of "+paper.questions.filter(q=>q.optional).length+" Section II questions.";byId("exam-questions").prepend(status);}
+  if(paper.choiceCount){const status=document.createElement("p");status.id="exam-selection-status";status.className="exam-selection-status";status.textContent="5 of 8 Section II questions selected.";byId("exam-questions").prepend(status);byId("exam-questions").querySelectorAll(".optional-question").forEach(el=>el.addEventListener("change",()=>{const count=byId("exam-questions").querySelectorAll(".optional-question:checked").length;status.textContent=count+" of 8 Section II questions selected"+(count===5?" — ready":" — select exactly five");}));}
   byId("submit-exam").disabled=false;byId("submit-exam").textContent="Submit examination";
   timer=setInterval(()=>{if(submitted)return;remaining--;byId("exam-clock").textContent=fmt(remaining);if(remaining<=300)byId("exam-clock").classList.add("time-low");if(remaining<=0){stopTimer();submit(true);}},1000);
   workspace.scrollIntoView({behavior:"smooth",block:"start"});
@@ -25,7 +25,7 @@
   if(submitted||!paper)return;
   const filled=Object.values(answers).filter(v=>v.trim()).length;
   const selected=paper.choiceCount?byId("exam-questions").querySelectorAll(".optional-question:checked").length:paper.choiceCount;
-  if(paper.choiceCount&&selected!==paper.choiceCount){alert("Select exactly "+paper.choiceCount+" questions from Section II before submitting.");return;}
+  if(paper.choiceCount&&selected!==paper.choiceCount){if(auto){const choices=byId("exam-questions").querySelectorAll(".optional-question");choices.forEach((el,i)=>{el.checked=i<paper.choiceCount;});}else{alert("Select exactly "+paper.choiceCount+" questions from Section II before submitting.");return;}}
   if(!auto&&!confirm("Submit this paper now? You have entered answers in "+filled+" of "+paper.questions.reduce((n,q)=>n+q.parts.length,0)+" parts. You cannot edit answers after submission."))return;
   submitted=true;stopTimer();byId("submit-exam").disabled=true;
   byId("exam-clock").textContent=auto?"TIME EXPIRED":fmt(remaining);
