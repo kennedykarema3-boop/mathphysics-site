@@ -772,3 +772,16 @@ a.today-card:hover { outline: 2px solid var(--primary); }
 #sim-canvas{display:block;width:100%;height:auto;aspect-ratio:15/7;cursor:grab;touch-action:pan-y}
 #sim-canvas.is-dragging{cursor:grabbing;touch-action:none}
 @media(max-width:760px){.eh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.eh-two-col{grid-template-columns:1fr}.eh-weak,.eh-attempt{grid-template-columns:minmax(0,1fr) auto}.eh-weak a{grid-column:1/-1}.sim-visual-toolbar{align-items:flex-start}.sim-visual-toolbar div{width:100%}}
+
+
+/* Subject-separated dashboard statistics */
+.hero-stats .subject-stat{min-width:280px;max-width:420px;flex:1;text-align:left;padding:16px 18px;gap:10px}
+.subject-stat h2{font-size:1.05rem;margin:0}
+.subject-stat.maths{border-top:4px solid var(--maths)}
+.subject-stat.physics{border-top:4px solid var(--physics)}
+.subject-stat-values{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.subject-stat-values div{display:flex;flex-direction:column}
+.subject-stat-values b{font-size:1.65rem;line-height:1.25;color:var(--primary)}
+.subject-stat-values span{font-size:.82rem;color:var(--muted)}
+.subject-stat small{font-size:.8rem;color:var(--muted)}
+@media(max-width:520px){.hero-stats .subject-stat{min-width:100%}}
