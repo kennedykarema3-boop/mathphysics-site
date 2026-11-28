@@ -841,3 +841,30 @@ a.today-card:hover { outline: 2px solid var(--primary); }
   .sim-measurement-bar { align-items:stretch; }
   #sim-measurement-readout { flex-basis:100%; }
 }
+
+
+/* Practical accuracy tools: procedures, instruments, observations and graphs */
+.sim-accuracy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.sim-tool-card{min-width:0;margin:16px 0;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text)}
+.sim-accuracy-grid .sim-tool-card{margin:0}
+.sim-tool-card h3{margin:0 0 8px}
+.sim-tool-card ol{padding-left:22px;margin:12px 0}
+.sim-tool-card li{padding:4px 0;line-height:1.5}
+.sim-safety-note{padding:10px 12px;border-left:3px solid #d49a35;background:var(--surface,rgba(180,140,50,.08));font-size:.9rem}
+.sim-instrument-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.sim-instrument-controls label{display:grid;gap:5px;font-size:.85rem;color:var(--muted);font-weight:650}
+.sim-instrument-controls input,.sim-instrument-controls select{width:100%;min-height:38px;padding:7px;border:1px solid var(--border);border-radius:7px;background:var(--background,var(--card));color:var(--text);font:inherit}
+.sim-instrument-controls button,.sim-tool-heading button{min-height:36px;padding:7px 11px;border:1px solid var(--border);border-radius:7px;background:var(--primary);color:white;cursor:pointer}
+.sim-instrument-reading{padding:10px;border-radius:8px;background:var(--background,rgba(100,120,140,.08));font-size:.9rem;line-height:1.5}
+.sim-tool-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sim-tool-heading h3{margin:0 0 4px}
+.sim-tool-heading p{margin:0}
+.sim-tool-heading>div:last-child{display:flex;gap:7px;flex-wrap:wrap}
+.sim-tool-heading button.btn-light{background:transparent;color:var(--text)}
+.sim-table-wrap{width:100%;overflow:auto}
+#sim-data-table{width:100%;border-collapse:collapse;font-size:.88rem}
+#sim-data-table th,#sim-data-table td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+#sim-data-table th{background:var(--background,rgba(100,120,140,.08));font-weight:750}
+#sim-data-graph{display:block;width:100%;height:auto;max-height:380px;border:1px solid var(--border);border-radius:8px;background:#f8fafc}
+@media(max-width:760px){.sim-accuracy-grid{grid-template-columns:1fr}.sim-tool-heading{align-items:flex-start}}
+@media(max-width:480px){.sim-instrument-controls{grid-template-columns:1fr}.sim-tool-card{padding:13px}}
