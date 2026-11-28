@@ -796,3 +796,13 @@ a.today-card:hover { outline: 2px solid var(--primary); }
 .topic-browser-heading h2{margin:3px 0}
 .topic-browser-heading .eyebrow{margin:0;color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.1em}
 .topic-browser[hidden]{display:none}
+
+
+/* Simulation lab: sharper canvas and clearer instrument controls */
+.sim-visual-toolbar{align-items:center;gap:14px}
+.sim-visual-toolbar button{min-height:36px;min-width:38px;font-weight:750}
+.sim-speed-control{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:.85rem;font-weight:700}
+.sim-speed-control select{min-height:36px;padding:6px 9px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text);font:inherit}
+#sim-canvas{aspect-ratio:15/7;max-height:68vh;image-rendering:auto;touch-action:pan-y}
+#sim-canvas:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+@media(max-width:650px){.sim-visual-toolbar{align-items:flex-start}.sim-visual-toolbar>div{display:flex;gap:6px;flex-wrap:wrap}.sim-speed-control{margin-top:4px}}
