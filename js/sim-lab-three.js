@@ -1,0 +1,134 @@
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
+import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/controls/OrbitControls.js";
+
+const host=document.getElementById("sim-three-container");
+const fallback=document.getElementById("sim-canvas");
+if(!host||!fallback) throw new Error("3D laboratory mount point is missing.");
+fallback.style.display="none";
+const loading=host.querySelector(".sim-three-loading");
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xeaf1f6);
+scene.fog=new THREE.Fog(0xeaf1f6,15,32);
+const camera=new THREE.PerspectiveCamera(38,1,.1,100);
+camera.position.set(8,6.5,10);
+let renderer;
+try{
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});
+}catch(error){
+ if(loading) loading.textContent="WebGL is unavailable in this browser or device. Try an updated Chrome, Edge or Firefox browser with hardware acceleration enabled.";
+ throw error;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+renderer.domElement.setAttribute("aria-label","Interactive 3D physics laboratory. Drag to orbit and scroll to zoom.");
+host.appendChild(renderer.domElement);
+const orbit=new OrbitControls(camera,renderer.domElement);
+orbit.enableDamping=true;orbit.dampingFactor=.06;orbit.minDistance=5;orbit.maxDistance=22;orbit.maxPolarAngle=Math.PI*.48;orbit.target.set(0,1.25,0);
+scene.add(new THREE.HemisphereLight(0xdcecff,0x6b5947,2.0));
+const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-5,10,7);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-10;key.shadow.camera.right=10;key.shadow.camera.top=10;key.shadow.camera.bottom=-10;scene.add(key);
+const fill=new THREE.DirectionalLight(0x9bcaff,1.15);fill.position.set(7,5,-6);scene.add(fill);
+const rim=new THREE.PointLight(0xffd7a0,55,18);rim.position.set(0,7,-5);scene.add(rim);
+
+const mat=(color,roughness=.55,metalness=0,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
+const M={steel:mat(0x9eabb5,.28,.82),dark:mat(0x263746,.4,.55),blue:mat(0x347da8,.32,.35),glass:mat(0x9ed9ee,.12,.05,{transparent:true,opacity:.28,side:THREE.DoubleSide}),rubber:mat(0x222a31,.85),wood:mat(0x9a7048,.72),brass:mat(0xc49a45,.28,.72),red:mat(0xd45a48,.32,.25),green:mat(0x398a68,.32,.2),white:mat(0xe8edf0,.34),amber:mat(0xf0a43a,.3,.12),water:mat(0x4aa8d8,.18,.05,{transparent:true,opacity:.58}),copper:mat(0xb66c3b,.3,.7)};
+const root=new THREE.Group();scene.add(root);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0xd5dfe6,.9));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(30,60,0x9baebc,0xc5d1da);grid.position.y=-.025;scene.add(grid);
+const bench=new THREE.Mesh(new THREE.BoxGeometry(9,.35,5),mat(0x596b78,.48,.2));bench.position.set(0,.85,0);bench.castShadow=true;bench.receiveShadow=true;scene.add(bench);
+const top=new THREE.Mesh(new THREE.BoxGeometry(9,.12,5),mat(0xb5c2ca,.28,.12));top.position.set(0,1.08,0);top.castShadow=true;top.receiveShadow=true;scene.add(top);
+function mesh(g,m,x=0,y=0,z=0,parent=root){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
+function box(x,y,z,sx,sy,sz,m){return mesh(new THREE.BoxGeometry(sx,sy,sz),m,x,y,z);}
+function cyl(x,y,z,r1,r2,h,m,segments=32){return mesh(new THREE.CylinderGeometry(r1,r2,h,segments),m,x,y,z);}
+function sphere(x,y,z,r,m){return mesh(new THREE.SphereGeometry(r,28,18),m,x,y,z);}
+function rod(a,b,r,m){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A);const o=mesh(new THREE.CylinderGeometry(r,r,d.length(),16),m,...A.clone().add(B).multiplyScalar(.5).toArray());o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return o;}
+function label(text,x,y,z,color="#203344"){const c=document.createElement("canvas");c.width=512;c.height=96;const g=c.getContext("2d");g.fillStyle="rgba(255,255,255,.88)";g.fillRect(0,0,512,96);g.fillStyle=color;g.font="bold 34px system-ui";g.fillText(text,18,62);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const o=mesh(new THREE.PlaneGeometry(2.7,.5),new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide}),x,y,z);o.userData.billboard=true;return o;}
+function stand(x=0,z=0){box(x,1.22,z,.22,.12,.22,M.dark);rod([x,1.28,z],[x,4.2,z],.045,M.steel);rod([x-.65,1.35,z],[x+.65,1.35,z],.035,M.steel);}
+function ruler(length=4,y=1.25,z=1.5){box(0,y,z,length,.045,.16,M.white);for(let i=0;i<=40;i++){const x=-length/2+i*length/40;box(x,y+.03,z,.018,i%5===0?.18:.08,.025,M.dark);}}
+function beaker(x=0,z=0){cyl(x,1.8,z,.55,.45,1.2,M.glass);cyl(x,1.23,z,.55,.55,.08,M.steel);cyl(x,1.62,z,.49,.49,.05,M.water);for(let i=0;i<4;i++)box(x+.42,1.4+i*.18,z,.12,.018,.018,M.white);}
+function thermometer(x,z,y=2.2){rod([x,y-0.65,z],[x,y+.7,z],.035,M.white);sphere(x,y-.62,z,.09,M.red);box(x,y+.2,z,.08,.75,.08,M.white);}
+function clearRoot(){while(root.children.length){const o=root.children.pop();o.geometry?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose();}}
+let currentId="newton",phase=0,playing=true,speed=1,measurements={};
+const readValues=()=>Object.fromEntries([...document.querySelectorAll("#sim-controls input[data-key]")].map(e=>[e.dataset.key,Number(e.value)]));
+function build(id,v){
+ clearRoot();measurements={};
+ const add=(k,obj)=>measurements[k]=obj;
+ if(id==="newton"){
+  box(-1,1.32,0,2.5,.18,1.1,M.blue);for(const x of [-1.65,-.35]){cyl(x,1.23,.48,.22,.22,.13,M.rubber);cyl(x,1.23,-.48,.22,.22,.13,M.rubber);}
+  rod([.25,1.3,0],[2,1.3,0],.035,M.copper);cyl(2,1.12,0,.16,.16,.25,M.brass);label("Dynamics trolley",-1.3,2.2,0);label("Applied force",1.2,2.3,0);
+  add("trolley",root.children[0]);
+ }else if(id==="ohm"||id==="series"){
+  box(0,1.18,0,4.8,.12,2.4,M.green);
+  const points=[[-1.8,1.35,-.65],[1.7,1.35,-.65],[1.7,1.35,.65],[-1.8,1.35,.65],[-1.8,1.35,-.65]];
+  for(let i=0;i<4;i++)rod(points[i],points[i+1],.035,M.copper);
+  box(-1.5,1.55,-.65,.7,.38,.4,M.dark);box(-1.5,1.78,-.65,.35,.08,.12,M.red);
+  for(let i=0;i<(id==="series"?2:1);i++){cyl(.2+i*1.05,1.45,-.65,.17,.17,.6,M.brass,24);rod([-.1+i*1.05,1.45,-.65],[.1+i*1.05,1.45,-.65],.035,M.dark);}
+  label("DC supply",-2.2,2.2,0);label("Resistor",-0.1,2.2,-.65);add("board",root.children[0]);
+ }else if(id==="wave"){
+  box(0,1.2,0,5,.12,2,M.blue);for(let i=0;i<12;i++){const x=-2.3+i*.42;const o=sphere(x,1.55,0,.12,M.amber);o.userData.waveIndex=i;add("wave"+i,o);}
+  rod([-2.5,1.45,0],[2.5,1.45,0],.025,M.steel);label("Wave propagation",-1.2,2.3,0);
+ }else if(id==="refraction"){
+  box(0,1.35,0,3.3,.5,2.2,M.glass);box(0,1.11,0,3.3,.06,2.2,M.blue);
+  rod([-2,3,-.1],[0,1.65,-.1],.035,M.amber);rod([0,1.65,-.1],[1.7,2.4,-.1],.035,M.red);
+  rod([0,1.15,-1.2],[0,3.2,-1.2],.018,M.dark);label("Glass block",-1,2,0);label("Incident ray",-2.2,3.1,0);
+ }else if(id==="moments"){
+  cyl(0,1.38,0,.28,.28,.35,M.brass);box(0,1.75,0,5,.16,.35,M.wood);
+  for(const x of [-1.8,1.8]){rod([x,1.85,0],[x,2.6,0],.06,M.red);cyl(x,2.7,0,.2,.2,.18,M.brass);}
+  label("Pivot",-0.3,2.2,.4);label("Load",-2.2,3,0);
+ }else if(id==="liquid"){
+  box(0,2,0,2.5,1.9,1.8,M.glass);box(0,1.85,0,2.3,1.4,1.6,M.water);
+  for(let i=0;i<5;i++){const y=1.35+i*.3;rod([1.3,y,0],[1.8,y,0],.025,M.red);}
+  label("Liquid column",-1,3.3,0);label("Depth",-2,1.6,0);
+ }else if(id==="thermal"){
+  rod([-2,1.45,0],[2,1.45,0],.12,M.copper);for(let x=-1.7;x<1.8;x+=.35)cyl(x,1.45,0,.13,.13,.05,M.brass);
+  box(0,1.18,0,5,.08,1.2,M.dark);label("Metal rod",-1,2.2,0);
+ }else if(id==="radioactive"){
+  box(0,1.35,0,3.6,.18,2.2,M.dark);for(let i=0;i<48;i++){const x=-1.65+(i%12)*.3,z=-.8+Math.floor(i/12)*.5;sphere(x,1.55,z,.07,i%3===0?M.red:M.green);}
+  label("Radioactive sample",-1,2.3,0);
+ }else if(id==="density"){
+  box(0,1.9,0,3.2,1.5,2.2,M.glass);box(0,1.7,0,3,1.1,2,M.water);const obj=box(0,1.75,0,.75,.75,.75,M.amber);add("floatingObject",obj);label("Displacement tank",-1.2,3,0);
+ }else if(id==="pendulum"){
+  stand(-.3,0);const bob=sphere(0,2.1,0,.27,M.amber);rod([-.3,4.1,0],[0,2.1,0],.025,M.steel);add("bob",bob);label("Pendulum bob",.3,2.4,0);ruler(2,1.25,1);
+ }else if(id==="hooke"){
+  stand(-.3,0);const spring= new THREE.Group();root.add(spring);for(let i=0;i<12;i++){const a=i/12*Math.PI*2,b=(i+1)/12*Math.PI*2;rod([Math.cos(a)*.2,3.6-i*.12,0],[Math.cos(b)*.2,3.6-(i+1)*.12,0],.025,M.brass);}const load=box(0,1.9,0,.55,.45,.55,M.blue);add("load",load);label("Helical spring",.3,3.4,0);
+ }else if(id==="projectile"){
+  box(-.5,1.3,0,4.5,.18,1.2,M.wood);const launcher=cyl(-2.1,1.7,0,.16,.16,1.2,M.dark);launcher.rotation.z=Math.PI/2;const ball=sphere(-1.5,2,0,.16,M.amber);add("projectile",ball);label("Launch platform",-2,2.5,0);
+ }else if(id==="shm"){
+  stand(-.3,0);rod([-.3,4.1,0],[-.3,3.3,0],.025,M.steel);const spring=box(-.3,2.75,0,.1,1,.1,M.brass);const mass=sphere(-.3,2.1,0,.25,M.blue);add("oscillator",mass);add("spring",spring);label("Equilibrium position",.2,2.3,0);
+ }else if(id==="calorimetry"){
+  beaker(0,0);thermometer(.25,.1,2.6);rod([-.5,1.2,0],[.5,1.2,0],.04,M.red);label("Insulated calorimeter",-1,3.1,0);
+ }else if(id==="gas-law"){
+  cyl(0,2.1,0,.8,.8,1.8,M.glass);cyl(0,1.35,0,.72,.72,.08,M.water);rod([0,2.9,0],[0,3.5,0],.12,M.steel);box(0,3.55,0,1.3,.15,1.3,M.dark);for(let i=0;i<18;i++)sphere(Math.sin(i*5)*.5,1.7+(i%5)*.22,Math.cos(i*3)*.5,.045,M.amber);label("Gas syringe",-1,3.9,0);
+ }
+ if(id==="newton"||id==="ohm"||id==="series"||id==="wave"||id==="refraction"||id==="moments"||id==="liquid"||id==="thermal"||id==="radioactive"||id==="density"||id==="pendulum"||id==="hooke"||id==="projectile"||id==="shm"||id==="calorimetry"||id==="gas-law"){}
+}
+function updateScene(){
+ const title=document.getElementById("sim-title")?.textContent||"";
+ const active=document.querySelector(".sim-list-button.active");const id=active?.dataset.id||"newton";const v=readValues();
+ if(id!==currentId){currentId=id;build(id,v);}else if(Object.keys(measurements).length===0)build(id,v);
+ const t=phase;
+ if(measurements.bob){const L=Math.max(.5,Math.min(2.8,v.length||1));const a=(v.angle||20)*Math.PI/180*Math.sin(t*2.2);measurements.bob.position.set(-.3+Math.sin(a)*L*1.3,4.1-Math.cos(a)*L*1.3,0);}
+ if(measurements.load){measurements.load.position.y=2.6-Math.min(1.1,(v.load||2)/(v.stiffness||25)*2.8);}
+ if(measurements.floatingObject){const density=(v.mass||2)/(v.volume||.002);measurements.floatingObject.position.y=density<(v.fluidDensity||1000)?2.15+Math.sin(t*2)*.05:1.45;}
+ if(measurements.projectile){const u=v.speed||20,a=(v.angle||45)*Math.PI/180,g=v.gravity||9.8,T=2*u*Math.sin(a)/g,tt=(t%(T||1));measurements.projectile.position.set(-1.5+u*Math.cos(a)*tt*.12,2+u*Math.sin(a)*tt*.12-.5*g*tt*tt*.12,0);}
+ if(measurements.oscillator){const x=(v.amplitude||.2)*Math.cos(2*Math.PI*(v.frequency||1)*t)*2;measurements.oscillator.position.y=2.1+x;measurements.spring.position.y=2.75+x*.5;}
+ if(id==="wave"){for(const o of root.children){if(o.userData.waveIndex!==undefined)o.position.y=1.55+Math.sin(o.userData.waveIndex*.85-t*2.4)*.48;}}
+ const metrics=[...document.querySelectorAll("#sim-results .sim-result")].map(e=>e.innerText.replace(/\n/g," — ")).join("  |  ");
+ const readout=document.getElementById("sim-measurement-readout");if(readout)readout.textContent=(metrics||title)+"  ·  model time "+t.toFixed(1)+" s";
+}
+const rulerButton=document.getElementById("sim-ruler-toggle"),probeButton=document.getElementById("sim-probe-toggle");
+let rulerOn=false,probeOn=false;
+rulerButton?.addEventListener("click",()=>{rulerOn=!rulerOn;rulerButton.textContent="Ruler: "+(rulerOn?"on":"off");rulerButton.setAttribute("aria-pressed",String(rulerOn));grid.visible=!rulerOn;});
+probeButton?.addEventListener("click",()=>{probeOn=!probeOn;probeButton.textContent="Measurement probe: "+(probeOn?"on":"off");probeButton.setAttribute("aria-pressed",String(probeOn));rim.visible=probeOn;});
+document.getElementById("sim-play-toggle")?.addEventListener("click",()=>{playing=!playing;});
+document.getElementById("sim-speed")?.addEventListener("change",e=>{speed=Number(e.target.value)||1;});
+document.getElementById("sim-view-reset")?.addEventListener("click",()=>{camera.position.set(8,6.5,10);orbit.target.set(0,1.25,0);orbit.update();});
+for(const [id,dx] of [["sim-view-left",-.8],["sim-view-right",.8]])document.getElementById(id)?.addEventListener("click",()=>{const p=camera.position.clone().sub(orbit.target);p.applyAxisAngle(new THREE.Vector3(0,1,0),dx);camera.position.copy(orbit.target).add(p);orbit.update();});
+document.getElementById("sim-view-zoom-in")?.addEventListener("click",()=>{camera.position.sub(orbit.target).multiplyScalar(.88).add(orbit.target);orbit.update();});
+document.getElementById("sim-view-zoom-out")?.addEventListener("click",()=>{camera.position.sub(orbit.target).multiplyScalar(1.12).add(orbit.target);orbit.update();});
+const observer=new MutationObserver(()=>updateScene());observer.observe(document.getElementById("sim-title"),{childList:true,characterData:true,subtree:true});observer.observe(document.getElementById("sim-controls"),{childList:true,subtree:true});observer.observe(document.getElementById("sim-results"),{childList:true,subtree:true});
+const resize=()=>{const w=Math.max(320,host.clientWidth),h=Math.max(260,host.clientHeight||420);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(host);resize();updateScene();if(loading)loading.remove();
+function animate(){requestAnimationFrame(animate);if(playing)phase+=.016*speed;updateScene();orbit.update();renderer.render(scene,camera);}animate();
