@@ -124,4 +124,67 @@ const STRUCTURED_PAPERS = [
   {label:"(d)",prompt:"State Lenz's law.",marks:3,scheme:["The induced current flows in a direction (1).","such that its magnetic effect (1).","opposes the change producing it (1)."],answer:"Induced current opposes the change in magnetic flux that produces it."}
  ]}
 ]}
+
+,{
+ id:"math-p3",subject:"Mathematics",paper:"Paper 3",duration:150,totalMarks:100,
+ instructions:["Answer ALL questions and show all working.","Use a calculator where necessary; retain accuracy until the final step.","Give units and appropriate accuracy in applied questions."],
+ questions:[
+  {number:1,marks:20,parts:[
+   {label:"(a)",prompt:"The first three terms of a geometric progression are 3, 6 and 12. Find (i) the common ratio, (ii) the 8th term and (iii) the sum of the first 8 terms.",marks:8,scheme:["Common ratio r = 6/3 = 2 (2).","Tₙ = arⁿ⁻¹ (2).","T₈ = 3 × 2⁷ = 384 (2).","S₈ = a(r⁸−1)/(r−1) = 3(256−1)/(2−1) = 765 (2)."],answer:"r = 2; T₈ = 384; S₈ = 765."},
+   {label:"(b)",prompt:"A vehicle depreciates in value by 12% each year. Its initial value is KSh 850,000. Calculate its value after 3 years.",marks:6,scheme:["Depreciation multiplier = 1 − 0.12 = 0.88 (2).","V = 850,000 × 0.88³ (2).","V = KSh 579,814.40 (2)."],answer:"KSh 579,814.40."},
+   {label:"(c)",prompt:"Express 0.0000725 in standard form and evaluate (3.6 × 10⁵)(2 × 10⁻³), giving your answer in standard form.",marks:6,scheme:["0.0000725 = 7.25 × 10⁻⁵ (2).","Multiply coefficients: 3.6 × 2 = 7.2 (1).","Add powers: 10⁵ × 10⁻³ = 10² (2).","Answer = 7.2 × 10² (1)."],answer:"7.25 × 10⁻⁵; 7.2 × 10²."}
+  ]},
+  {number:2,marks:20,parts:[
+   {label:"(a)",prompt:"A boat sails 12 km on a bearing of 060° from P to Q, then 9 km due east from Q to R. Calculate the eastward and northward components of PR, the distance PR and its bearing from P.",marks:12,scheme:["First leg east component = 12 sin 60° = 10.392 km (2).","First leg north component = 12 cos 60° = 6 km (2).","Total east = 10.392 + 9 = 19.392 km; north = 6 km (2).","PR = √(19.392² + 6²) ≈ 20.30 km (3).","Bearing θ = tan⁻¹(19.392/6) ≈ 72.8° from north (2).","Bearing ≈ 073° (1)."],answer:"East component ≈ 19.39 km; north component = 6 km; PR ≈ 20.30 km on a bearing of 073°."},
+   {label:"(b)",prompt:"The angle of elevation of the top of a tower from a point 35 m away on level ground is 38°. Calculate the height of the tower, correct to 1 decimal place.",marks:5,scheme:["tan 38° = h/35 (2).","h = 35 tan 38° (1).","h ≈ 27.3 m (2)."],answer:"27.3 m."},
+   {label:"(c)",prompt:"State why the bearing must be measured clockwise from north and written using three figures.",marks:3,scheme:["North is the reference direction (1).","Clockwise convention gives a consistent direction (1).","Three figures remove ambiguity, e.g. 073° (1)."],answer:"It standardises direction from north and avoids ambiguity."}
+  ]},
+  {number:3,marks:20,parts:[
+   {label:"(a)",prompt:"A bag contains 5 red, 4 blue and 3 white balls. Two balls are selected without replacement. Find the probability that (i) both are red, (ii) one is red and one is blue in any order.",marks:8,scheme:["Total = 12 (1).","P(two red) = 5/12 × 4/11 = 20/132 = 5/33 (3).","P(red then blue) = 5/12 × 4/11 = 20/132 (1).","P(blue then red) = 4/12 × 5/11 = 20/132 (1).","Add: 40/132 = 10/33 (2)."],answer:"(i) 5/33; (ii) 10/33."},
+   {label:"(b)",prompt:"The mean of the numbers 4, 7, 8, 10, x and 13 is 9. Find x and the standard deviation of the six numbers, correct to 2 decimal places.",marks:8,scheme:["Total sum = 6 × 9 = 54 (1).","Known sum = 42, hence x = 12 (2).","Mean = 9; sum of squared deviations = 25+4+1+1+9+16 = 56 (3).","Variance = 56/6 = 9.333… (1).","Standard deviation = √9.333… ≈ 3.06 (1)."],answer:"x = 12; standard deviation ≈ 3.06."},
+   {label:"(c)",prompt:"Give one reason why a sample selected only from one school may not represent all secondary-school learners in a county.",marks:4,scheme:["It excludes learners from other schools (2).","The selected school may differ in location, resources or learner characteristics, creating selection bias (2)."],answer:"The sample may be biased and fail to represent the wider county population."}
+  ]},
+  {number:4,marks:20,parts:[
+   {label:"(a)",prompt:"A circle has equation x² + y² − 6x + 8y − 11 = 0. Find its centre and radius by completing the square.",marks:8,scheme:["Rearrange x²−6x + y²+8y = 11 (1).","Complete squares: (x−3)²−9 + (y+4)²−16 = 11 (3).","(x−3)² + (y+4)² = 36 (2).","Centre (3, −4); radius = 6 (2)."],answer:"Centre (3, −4); radius 6."},
+   {label:"(b)",prompt:"Find the equation of the tangent to the circle in (a) at the point (6, 0).",marks:8,scheme:["Gradient of radius from (3,−4) to (6,0) = 4/3 (2).","Tangent gradient = −3/4 (2).","Use y−0 = −3/4(x−6) (2).","3x + 4y − 18 = 0 (2)."],answer:"3x + 4y − 18 = 0."},
+   {label:"(c)",prompt:"Verify that (6, 0) lies on the circle.",marks:4,scheme:["Substitute: 36 + 0 − 36 + 0 − 11 = −11? (2).","Correct verification: (6−3)² + (0+4)² = 9+16 = 25, not 36; therefore the point is NOT on the circle (2)."],answer:"It does not lie on the circle; the question's stated point is not a point of contact."}
+  ]},
+  {number:5,marks:20,parts:[
+   {label:"(a)",prompt:"Given y = 2x³ − 9x² + 12x + 4, find dy/dx and the stationary points' x-coordinates.",marks:8,scheme:["dy/dx = 6x² − 18x + 12 (3).","Set derivative to zero: 6(x²−3x+2)=0 (2).","(x−1)(x−2)=0 (2).","x = 1 or x = 2 (1)."],answer:"dy/dx = 6x² − 18x + 12; stationary x-values are 1 and 2."},
+   {label:"(b)",prompt:"Evaluate the definite integral ∫ from 0 to 3 of (2x + 1) dx.",marks:6,scheme:["Antiderivative = x² + x (2).","Substitute upper limit: 3² + 3 = 12 (1).","Substitute lower limit: 0 (1).","12 − 0 = 12 (2)."],answer:"12."},
+   {label:"(c)",prompt:"Find the area enclosed by y = 4 − x² and the x-axis between x = 0 and x = 2.",marks:6,scheme:["Area = ∫₀²(4−x²) dx (2).","Antiderivative = 4x − x³/3 (2).","[4(2) − 8/3] − 0 = 16/3 square units (2)."],answer:"16/3 square units."}
+  ]}
+ ]
+},
+{
+ id:"physics-p3",subject:"Physics",paper:"Paper 3",duration:120,totalMarks:80,
+ instructions:["Answer ALL questions.","Take g = 10 N/kg unless otherwise stated.","Show the formula, substitution, answer and SI unit for every calculation."],
+ questions:[
+  {number:1,marks:16,parts:[
+   {label:"(a)",prompt:"A 0.20 kg ball moving at 15 m/s is brought to rest in 0.05 s. Calculate its change in momentum and the average retarding force.",marks:7,scheme:["Initial momentum = mv = 0.20×15 = 3 kg m/s (2).","Final momentum = 0; change = 0−3 = −3 kg m/s (2).","F = change in momentum/time = −3/0.05 (2).","Average force = 60 N opposite to motion (1)."],answer:"Change in momentum = −3 kg m/s; average retarding force = 60 N."},
+   {label:"(b)",prompt:"A 2 kg trolley moving at 4 m/s collides with a stationary 3 kg trolley. They move together after collision. Find their common velocity.",marks:6,scheme:["Conservation of momentum (2).","Initial momentum = 2×4 + 3×0 = 8 kg m/s (1).","(2+3)v = 8 (2).","v = 1.6 m/s (1)."],answer:"1.6 m/s in the original direction."},
+   {label:"(c)",prompt:"State one condition under which momentum is conserved.",marks:3,scheme:["The system is isolated or resultant external force/impulse is zero (3)."],answer:"No resultant external force acts on the system."}
+  ]},
+  {number:2,marks:16,parts:[
+   {label:"(a)",prompt:"A 12 V battery is connected to a 4 Ω resistor in series with a parallel combination of 6 Ω and 3 Ω resistors. Find the total resistance and the circuit current.",marks:8,scheme:["Parallel equivalent: 1/Rp = 1/6 + 1/3 = 1/2 (3).","Rp = 2 Ω (1).","Total resistance = 4 + 2 = 6 Ω (1).","I = V/R = 12/6 = 2 A (3)."],answer:"Total resistance = 6 Ω; current = 2 A."},
+   {label:"(b)",prompt:"Calculate the potential difference across the 4 Ω resistor and across the parallel branch.",marks:5,scheme:["Voltage across 4 Ω = IR = 2×4 = 8 V (2).","Supply voltage = 12 V (1).","Parallel branch voltage = 12−8 = 4 V (2)."],answer:"4 Ω resistor: 8 V; parallel branch: 4 V."},
+   {label:"(c)",prompt:"Calculate the power supplied by the battery.",marks:3,scheme:["P = VI (1).","P = 12×2 (1).","P = 24 W (1)."],answer:"24 W."}
+  ]},
+  {number:3,marks:16,parts:[
+   {label:"(a)",prompt:"A converging lens has focal length 20 cm. An object is placed 30 cm from the lens. Using 1/f = 1/u + 1/v, calculate the image distance.",marks:7,scheme:["1/v = 1/f − 1/u (2).","1/v = 1/20 − 1/30 (2).","1/v = 1/60 (2).","v = 60 cm (1)."],answer:"60 cm on the opposite side of the lens (real image)."},
+   {label:"(b)",prompt:"Calculate the magnification and state the nature of the image.",marks:5,scheme:["m = v/u (1).","m = 60/30 = 2 (2).","Image is real, inverted and twice the object's size (2)."],answer:"Magnification = 2; real, inverted and enlarged."},
+   {label:"(c)",prompt:"State one use of a converging lens.",marks:4,scheme:["Any one valid use with a clear context: magnifying glass, camera, projector, or correction of long-sightedness (4)."],answer:"For example, a magnifying glass."}
+  ]},
+  {number:4,marks:16,parts:[
+   {label:"(a)",prompt:"A 0.4 kg copper block is heated from 25°C to 75°C. Calculate the heat gained. Take the specific heat capacity of copper as 400 J kg⁻¹ K⁻¹.",marks:6,scheme:["Temperature change = 75−25 = 50 K (1).","Q = mcΔT (2).","Q = 0.4×400×50 (2).","Q = 8,000 J (1)."],answer:"8,000 J."},
+   {label:"(b)",prompt:"A 0.10 kg metal sample at 100°C is placed in 0.20 kg of water at 20°C. The final temperature is 24°C. Assuming no heat loss, calculate the specific heat capacity of the metal. Take c for water = 4,200 J kg⁻¹ K⁻¹.",marks:7,scheme:["Heat gained by water = 0.20×4,200×(24−20) (2).","= 3,360 J (1).","Heat lost by metal = 0.10×c×(100−24) (2).","3,360 = 7.6c (1).","c ≈ 442 J kg⁻¹ K⁻¹ (1)."],answer:"Approximately 442 J kg⁻¹ K⁻¹."},
+   {label:"(c)",prompt:"State one assumption used in the calculation.",marks:3,scheme:["No heat is lost to the surroundings or container; equivalently, all heat lost by metal is gained by water (3)."],answer:"No heat exchange with the surroundings or container."}
+  ]},
+  {number:5,marks:16,parts:[
+   {label:"(a)",prompt:"A fixed mass of gas occupies 0.030 m³ at a pressure of 100 kPa. It is compressed isothermally to 0.020 m³. Calculate its final pressure.",marks:6,scheme:["Boyle's law: P₁V₁ = P₂V₂ (2).","P₂ = P₁V₁/V₂ (1).","P₂ = 100×0.030/0.020 (2).","P₂ = 150 kPa (1)."],answer:"150 kPa."},
+   {label:"(b)",prompt:"The gas is then heated at constant pressure from 300 K to 450 K. If its volume was 0.020 m³ at 300 K, find its new volume.",marks:6,scheme:["Charles' law: V₁/T₁ = V₂/T₂ (2).","V₂ = 0.020×450/300 (2).","V₂ = 0.030 m³ (2)."],answer:"0.030 m³."},
+   {label:"(c)",prompt:"Convert 27°C to kelvin and state why kelvin must be used in gas-law calculations.",marks:4,scheme:["T = 27 + 273 = 300 K (2).","Gas laws require absolute temperature measured from absolute zero (2)."],answer:"300 K; gas laws use absolute temperature."}
+  ]}
+ ]
+}
 ];
