@@ -9,6 +9,9 @@
   const years = [];
   for (let year = 2026; year >= 2009; year--) years.push(year);
 
+  const requestedYear = new URLSearchParams(window.location.search).get("year");
+  if (requestedYear && years.includes(Number(requestedYear))) yearSelect.value = requestedYear;
+
   years.forEach(function (year) {
     const option = document.createElement("option");
     option.value = String(year);
@@ -28,7 +31,7 @@
         });
 
         const card = document.createElement("article");
-        card.className = "past-paper-card";
+        card.className = "past-paper-card" + (year === 2026 ? " current-year-paper" : "");
 
         const head = document.createElement("div");
         head.className = "past-paper-card-head";
@@ -43,6 +46,12 @@
         title.textContent = "KCSE " + year + " " + subject;
 
         card.append(head, title);
+        if (year === 2026) {
+          const status = document.createElement("p");
+          status.className = "muted small";
+          status.textContent = "2026 practice papers · original KCSE-style questions, not official KNEC papers.";
+          card.appendChild(status);
+        }
 
         if (!papers.length) {
           const note = document.createElement("p");
