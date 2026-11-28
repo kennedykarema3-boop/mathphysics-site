@@ -117,6 +117,7 @@ function renderToday() {
       <b>🎯 10 mixed questions</b>
       <span>All topics, shuffled</span>
     </a>`;
+  document.getElementById("today").setAttribute("aria-busy", "false");
 }
 
 filterButtons.forEach(function (button) {
