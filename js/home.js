@@ -50,12 +50,22 @@ function renderTopics() {
 
 function renderStats() {
   const progress = loadProgress();
-  const done = TOPICS.filter(function (t) { return progress[t.id]; }).length;
-  const questions = TOPICS.reduce(function (sum, t) { return sum + t.quiz.length; }, 0);
-  document.getElementById("hero-stats").innerHTML = `
-    <div><b>${TOPICS.length}</b><span>topics</span></div>
-    <div><b>${questions}</b><span>quiz questions</span></div>
-    <div><b>${done}/${TOPICS.length}</b><span>you've attempted</span></div>`;
+  const subjects = ["Mathematics", "Physics"];
+  document.getElementById("hero-stats").innerHTML = subjects.map(function (subject) {
+    const topics = TOPICS.filter(function (t) { return t.subject === subject; });
+    const questionCount = topics.reduce(function (sum, topic) { return sum + (topic.quiz || []).length; }, 0);
+    const attempted = topics.filter(function (topic) { return progress[topic.id]; }).length;
+    const subjectClassName = subject === "Mathematics" ? "maths" : "physics";
+    return `
+      <section class="subject-stat ${subjectClassName}">
+        <h2>${subject}</h2>
+        <div class="subject-stat-values">
+          <div><b>${topics.length}</b><span>Topics</span></div>
+          <div><b>${questionCount.toLocaleString()}</b><span>Questions</span></div>
+        </div>
+        <small>${attempted} of ${topics.length} topics attempted</small>
+      </section>`;
+  }).join("");
 }
 
 /* "Today" panel: study streak, this week, continue, quick practice */
