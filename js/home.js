@@ -140,6 +140,34 @@ backToSubjects.addEventListener("click", function () {
   renderTopics();
 });
 
-renderStats();
-renderToday();
-topicBrowser.hidden = true;
+/* Initialise dashboard regions independently so one optional feature
+   cannot leave the entire home screen stuck on loading placeholders. */
+try {
+  if (typeof TOPICS === "undefined" || !Array.isArray(TOPICS)) {
+    throw new Error("The topic library did not load.");
+  }
+  renderStats();
+  topicBrowser.hidden = true;
+} catch (error) {
+  console.error("Dashboard content initialisation failed:", error);
+  const stats = document.getElementById("hero-stats");
+  if (stats) {
+    stats.innerHTML = '<div class="dashboard-metric"><b>Content unavailable</b><span>Refresh when your connection is stable.</span></div>';
+    stats.setAttribute("aria-busy", "false");
+  }
+  if (grid) grid.innerHTML = '<p class="empty">The topic library could not be loaded. Please refresh the page or reconnect to the internet.</p>';
+}
+
+try {
+  if (typeof getStreak !== "function" || typeof getLastSevenDays !== "function") {
+    throw new Error("Study progress helpers are unavailable.");
+  }
+  renderToday();
+} catch (error) {
+  console.warn("Study summary could not be prepared:", error);
+  const today = document.getElementById("today");
+  if (today) {
+    today.innerHTML = '<div class="today-card"><b>Your learning workspace is ready.</b><span>Study activity will appear here when progress data is available.</span></div>';
+    today.setAttribute("aria-busy", "false");
+  }
+}
