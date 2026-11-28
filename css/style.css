@@ -1139,3 +1139,9 @@ body:not(.app-ready)::after {
 .exam-subject-group > h3 { margin:0 0 10px; color:var(--primary); }
 .exam-grid-expanded { margin:10px 0 22px; }
 .exam-grid-expanded .exam-choice { min-height:92px; }
+
+.exam-section-heading{margin:22px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--border);color:var(--primary)}
+.exam-choice-toggle,.exam-selection-status{display:block;margin:8px 0;padding:9px 12px;background:var(--surface,#f3f6fa);border:1px solid var(--border);border-radius:8px;font-size:.9rem}
+.exam-choice-toggle input{margin-right:8px}
+.exam-diagram{margin:14px 0;padding:8px;background:#fff;border:1px solid var(--border);border-radius:10px;overflow-x:auto}
+.exam-diagram svg{display:block;max-width:100%;height:auto}
