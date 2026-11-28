@@ -41,18 +41,6 @@
       ["Complementary selection","Count all selections and subtract those that fail the required condition."],
       ["Order test","If swapping selected objects changes the outcome, use permutations; otherwise use combinations."]
     ]],
-    ["mathematical-induction-advanced","Mathematical Induction: Advanced Proofs","Prove identities, divisibility statements and inequalities for positive integers using induction.",["Base case P(1)","Assume P(k); prove P(k+1)"],[
-      ["Base case","Verify the statement at the first permitted integer."],
-      ["Inductive hypothesis","Assume the statement is true for an arbitrary integer k in the permitted range."],
-      ["Inductive step","Use the hypothesis to establish the statement for k+1."],
-      ["Conclusion","State that the proposition holds for every integer in the specified range."],
-      ["Divisibility","For divisibility proofs, express the k+1 case as a multiple of the required divisor."],
-      ["Summation","For a series identity, add the next term to the assumed sum and simplify."],
-      ["Inequality proofs","Preserve inequality direction and justify any multiplication by a positive quantity."],
-      ["Strong induction","Assume all cases up to k when the next case depends on more than one earlier case."],
-      ["Starting value","Use the correct first integer; it need not always be 1."],
-      ["Logical role","The inductive hypothesis is an assumption for the proof step, not the final conclusion."]
-    ]],
     ["trigonometric-identities","Trigonometric Identities and Equations","Use fundamental identities, compound-angle formulae and exact values to simplify and solve trigonometric equations.",["sin²θ+cos²θ=1","tanθ=sinθ/cosθ","sin(A±B)=sinAcosB±cosAsinB"],[
       ["Fundamental identity","For every angle θ, sin²θ+cos²θ=1."],
       ["Tangent ratio","tanθ=sinθ/cosθ wherever cosθ is non-zero."],
@@ -220,18 +208,6 @@
       ["Unit vector","A unit vector has magnitude one and gives direction."],
       ["Midpoint","The midpoint coordinates are the averages of the corresponding endpoint coordinates."],
       ["Direction ratios","The components of a direction vector give direction ratios for a line."]
-    ]],
-    ["linear-programming-dual","Linear Programming: Integer Constraints","Extend linear optimisation to integer-valued decisions and interpret practical restrictions.",["x,y∈Z, x≥0, y≥0"],[
-      ["Integer decision","An integer constraint requires a decision variable to take whole-number values."],
-      ["Continuous relaxation","Ignoring integer restrictions gives a relaxed problem whose feasible region may include fractions."],
-      ["Feasible integer points","Only lattice points satisfying all inequalities are valid integer solutions."],
-      ["Objective comparison","Evaluate the objective function at feasible integer candidates."],
-      ["Rounding caution","Rounding a continuous optimum does not always produce the best feasible integer solution."],
-      ["Bounded search","Use constraints to establish a finite range of possible integer values."],
-      ["Interpretation","Whole units, people or vehicles often require integer decision variables."],
-      ["Infeasibility","A model is infeasible if no point satisfies all constraints."],
-      ["Optimality","An integer optimum must be feasible and have the best objective value among feasible integer points."],
-      ["Model assumptions","Check whether divisibility, capacity and resource assumptions match the real situation."]
     ]],
     ["financial-mathematics-annuity","Annuities and Loan Repayments","Model regular payments, accumulated savings and outstanding loan balances using compound interest.",["FV=R[((1+i)^n−1)/i]","PV=R[1−(1+i)^(-n)]/i"],[
       ["Annuity","An annuity is a sequence of equal payments made at regular intervals."],
