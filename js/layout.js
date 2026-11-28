@@ -199,33 +199,27 @@ window.addEventListener("online", function () {
   showToast("✅ Back online.");
 });
 
-/* ---------- Service worker: saves the site for offline use ---------- */
-if ("serviceWorker" in navigator && location.protocol !== "file:") {
+/* ---------- Temporarily disable offline caching while stabilizing launch ----------
+   A stale or partially cached asset can prevent the dashboard from initializing.
+   Unregister the service worker and clear its old caches; normal network loading
+   remains available. Offline support can be reintroduced after verification.
+   ----------------------------------------------------------------------------- */
+if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").then(function (reg) {
-      // A new version of the site was downloaded in the background
-      function offerUpdate(worker) {
-        showToast("New lessons and fixes are ready.", "Update", function () {
-          worker.postMessage("skipWaiting");
-        });
-      }
-      if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
-      reg.addEventListener("updatefound", function () {
-        const worker = reg.installing;
-        worker.addEventListener("statechange", function () {
-          if (worker.state === "installed" && navigator.serviceWorker.controller) offerUpdate(worker);
-        });
-      });
-    }).catch(function () { /* offline support unavailable: site still works */ });
-
-    // Reload only when an OLD version is replaced (not on the very first visit)
-    const hadController = !!navigator.serviceWorker.controller;
-    let reloading = false;
-    navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (reloading || !hadController) return;
-      reloading = true;
-      location.reload();
+    navigator.serviceWorker.getRegistrations().then(function (registrations) {
+      return Promise.all(registrations.map(function (registration) {
+        return registration.unregister();
+      }));
+    }).catch(function (error) {
+      console.warn("Could not unregister old service worker:", error);
     });
+    if ("caches" in window) {
+      caches.keys().then(function (names) {
+        return Promise.all(names.map(function (name) { return caches.delete(name); }));
+      }).catch(function (error) {
+        console.warn("Could not clear old app caches:", error);
+      });
+    }
   });
 }
 
