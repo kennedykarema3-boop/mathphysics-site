@@ -348,5 +348,115 @@ const PAST_PAPER_QUIZZES = [
   {label:"(b)",prompt:"A motor with an input power of 1.6 kW lifts a 60 kg load through 10 m in 5 seconds. Calculate the useful power output and the efficiency of the motor.",marks:6,scheme:["Useful power = mgh / t = 60 × 10 × 10 / 5 (2).","Useful power = 1,200 W (1).","Efficiency = useful power / input power × 100 (2).","Efficiency = 1,200 / 1,600 × 100 = 75% (1)."],answer:"1,200 W; 75%."},
   {label:"(c)",prompt:"A car of mass 1,000 kg travels at 20 m/s. (i) Calculate its kinetic energy. (ii) State the energy change when the car brakes to rest. (iii) Explain why the brakes become hot.",marks:8,scheme:["(i) KE = ½mv² (2).","(i) KE = ½ × 1,000 × 20² = 200,000 J (2).","(ii) Kinetic energy is converted to thermal energy (1).","(ii) in the brakes and tyres (1).","(iii) Friction between the brake pads and the disc converts kinetic energy into thermal energy (2)."],answer:"(i) 200,000 J; (ii) kinetic to thermal energy; (iii) friction heats the brakes."}
  ]}
+]},
+{
+ id:"math-2023-p1",year:2023,subject:"Mathematics",paper:"Paper 1",duration:150,totalMarks:100,
+ instructions:["Answer ALL questions.","Show all working clearly. Unsupported answers may not earn full marks.","Give fractions in their lowest terms unless told otherwise."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"Evaluate (5/6 − 1/3) ÷ 1 1/4, giving your answer as a fraction in its lowest terms.",marks:8,scheme:["5/6 − 2/6 = 1/2 (3).","Write 1 1/4 as 5/4 (2).","1/2 × 4/5 = 2/5 (3)."],answer:"2/5."},
+  {label:"(b)",prompt:"A farmer harvested 480 kg of maize. He sold 3/8 of it at KSh 45 per kg and the rest at KSh 60 per kg. Calculate his total income.",marks:6,scheme:["3/8 × 480 = 180 kg sold at KSh 45 (2).","180 × 45 = KSh 8,100 (2).","300 × 60 + 8,100 = KSh 26,100 (2)."],answer:"KSh 26,100."},
+  {label:"(c)",prompt:"Simplify 2⁻² × 8^(2/3) ÷ 4^(1/2), giving your answer as a fraction.",marks:6,scheme:["2⁻² = 1/4 (2).","8^(2/3) = 4 (2).","4^(1/2) = 2, so the result is 1/4 × 4 ÷ 2 = 1/2 (2)."],answer:"1/2."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"Solve the simultaneous equations 5x − 2y = 17 and x + 3y = 0.",marks:8,scheme:["x = −3y (2).","5(−3y) − 2y = 17 (2).","−17y = 17, so y = −1 (2).","x = 3 (2)."],answer:"x = 3, y = −1."},
+  {label:"(b)",prompt:"Solve the inequality 2(3x − 1) < 5x + 4.",marks:6,scheme:["Expand: 6x − 2 < 5x + 4 (2).","Collect terms: x < 6 (2).","Answer x < 6 (2)."],answer:"x < 6."},
+  {label:"(c)",prompt:"Factorise completely 4x² − 16y².",marks:6,scheme:["Common factor 4: 4(x² − 4y²) (2).","Difference of two squares: (x − 2y)(x + 2y) (2).","Answer 4(x − 2y)(x + 2y) (2)."],answer:"4(x − 2y)(x + 2y)."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"A cylindrical tin has radius 5 cm and height 12 cm. Calculate its total surface area. Use π = 3.14.",marks:6,scheme:["Total surface area = 2πr(r + h) (2).","= 2 × 3.14 × 5 × (5 + 12) (2).","= 533.8 cm² (2)."],answer:"533.8 cm²."},
+  {label:"(b)",prompt:"In triangle ABC, AB = 10 cm, AC = 14 cm and angle A = 60°. Calculate BC, correct to 2 decimal places.",marks:7,scheme:["Use the cosine rule (2).","BC² = 10² + 14² − 2 × 10 × 14 × cos 60° (2).","BC² = 156 (2).","BC = 12.49 cm (1)."],answer:"12.49 cm."},
+  {label:"(c)",prompt:"Calculate the area of a sector of a circle of radius 9 cm and angle 120°. Use π = 3.14 and give your answer correct to 1 decimal place.",marks:7,scheme:["Area = θ/360 × πr² (2).","= 120/360 × 3.14 × 9² (3).","= 84.8 cm² (2)."],answer:"84.8 cm²."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"A bag contains 3 red, 4 blue and 5 green marbles. One marble is picked and not replaced, then a second marble is picked. Find the probability that the first is blue and the second is green.",marks:7,scheme:["Total marbles = 12 (1).","P(first blue) = 4/12 (2).","P(second green) = 5/11 (2).","P = 4/12 × 5/11 = 5/33 (2)."],answer:"5/33."},
+  {label:"(b)",prompt:"The scores of 10 students are: 5, 7, 8, 6, 9, 7, 5, 8, 7 and 10. Find the mode, the median and the mean.",marks:7,scheme:["Ordered: 5, 5, 6, 7, 7, 7, 8, 8, 9, 10 (1).","Mode = 7 (2).","Median = (7 + 7) ÷ 2 = 7 (2).","Mean = 72 ÷ 10 = 7.2 (2)."],answer:"Mode = 7; median = 7; mean = 7.2."},
+  {label:"(c)",prompt:"In a pie chart of 630 students, the sector for mathematics has an angle of 84°. Calculate the number of students who chose mathematics.",marks:6,scheme:["Fraction = 84/360 (2).","Number = 84/360 × 630 (2).","= 147 students (2)."],answer:"147 students."}
+ ]},
+ {number:5,marks:20,parts:[
+  {label:"(a)",prompt:"The points P(−1, 4) and Q(3, −2) lie on a straight line. (i) Find the gradient of PQ. (ii) Find the equation of PQ in the form y = mx + c.",marks:6,scheme:["(i) Gradient = (−2 − 4) / (3 + 1) = −3/2 (2).","(ii) Use y = mx + c with P(−1, 4): 4 = (−3/2)(−1) + c (2).","(ii) c = 5/2 (1).","(ii) y = −3x/2 + 5/2 (1)."],answer:"(i) −3/2; (ii) y = −3x/2 + 5/2."},
+  {label:"(b)",prompt:"Solve 2x² + 3x − 5 = 0 by factorisation.",marks:7,scheme:["Find two numbers with product −10 and sum 3: 5 and −2 (2).","Split the middle term: 2x² + 5x − 2x − 5 = 0 (2).","(2x + 5)(x − 1) = 0 (2).","x = 1 or x = −5/2 (1)."],answer:"x = 1 or x = −5/2."},
+  {label:"(c)",prompt:"Make x the subject of the formula y = (2x − 3) / (x + 4).",marks:7,scheme:["Cross-multiply: y(x + 4) = 2x − 3 (2).","Expand: xy + 4y = 2x − 3 (2).","Collect the x terms: x(y − 2) = −3 − 4y (2).","x = (3 + 4y) / (2 − y) (1)."],answer:"x = (3 + 4y) / (2 − y)."}
+ ]}
+]},
+{
+ id:"math-2023-p2",year:2023,subject:"Mathematics",paper:"Paper 2",duration:150,totalMarks:100,
+ instructions:["Answer ALL questions.","Show all working clearly. Give exact answers where appropriate.","Diagrams are not drawn to scale."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"Differentiate y = 6x³ + 4x − 9 with respect to x.",marks:4,scheme:["6x³ differentiates to 18x² (2).","4x differentiates to 4 (1).","The constant term becomes 0 (1)."],answer:"dy/dx = 18x² + 4."},
+  {label:"(b)",prompt:"Find the coordinates of the turning points of y = 2x³ − 9x² + 12x + 3 and determine the nature of each.",marks:8,scheme:["dy/dx = 6x² − 18x + 12 (2).","6(x − 1)(x − 2) = 0, so x = 1 or x = 2 (2).","At x = 1, y = 8; at x = 2, y = 7 (2).","d²y/dx² = 12x − 18: at (1, 8) it is −6 < 0, a maximum; at (2, 7) it is 6 > 0, a minimum (2)."],answer:"Maximum at (1, 8); minimum at (2, 7)."},
+  {label:"(c)",prompt:"The displacement of a particle is s = t³ − 6t² + 9t metres. (i) Find its velocity at t = 2 seconds. (ii) Find the times when the particle is momentarily at rest.",marks:8,scheme:["v = ds/dt = 3t² − 12t + 9 (2).","v(2) = 12 − 24 + 9 = −3 m/s (2).","Set v = 0: t² − 4t + 3 = 0 (2).","(t − 1)(t − 3) = 0, so t = 1 s or t = 3 s (2)."],answer:"(i) −3 m/s; (ii) t = 1 s and t = 3 s."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"Solve 2 sin θ = √3 for 0° ≤ θ ≤ 360°.",marks:6,scheme:["sin θ = √3 / 2 (2).","θ = 60° (2).","θ = 120° (2)."],answer:"θ = 60° or 120°."},
+  {label:"(b)",prompt:"A vertical pole stands on level ground. The angle of elevation of its top from a point P is 35°. From a point 20 m closer to the pole, the angle of elevation is 55°. Calculate the height of the pole, correct to 1 decimal place.",marks:7,scheme:["h = d tan 35° and h = (d − 20) tan 55° (3).","d = 39.24 m (2).","h = 27.5 m (2)."],answer:"27.5 m."},
+  {label:"(c)",prompt:"Given that cos x = 3/5 and x is acute, find sin x and tan x, and hence x in degrees correct to 1 decimal place.",marks:7,scheme:["sin x = √(1 − 9/25) = 4/5 (3).","tan x = (4/5) / (3/5) = 4/3 (2).","x = 53.1° (2)."],answer:"sin x = 4/5; tan x = 4/3; x = 53.1°."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"Vectors u = (3, 2) and v = (−1, 4). Find 2u − 3v.",marks:6,scheme:["2u = (6, 4) (2).","3v = (−3, 12) (2).","2u − 3v = (9, −8) (2)."],answer:"(9, −8)."},
+  {label:"(b)",prompt:"Find the unit vector in the direction of u, giving its components in surd form.",marks:6,scheme:["|u| = √(9 + 4) = √13 (3).","Unit vector = (1/√13)(3, 2) (2).","= (3/√13, 2/√13) (1)."],answer:"(3/√13, 2/√13)."},
+  {label:"(c)",prompt:"OABC is a parallelogram with O(0, 0), A(4, 1) and B(7, 5). (i) Find the coordinates of C. (ii) Find the length of OB, correct to 2 decimal places.",marks:8,scheme:["AB = B − A = (3, 4) (2).","C = (3, 4) (2).","OB = √(7² + 5²) (2).","OB = √74 = 8.60 (2)."],answer:"(i) C(3, 4); (ii) OB = 8.60."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"Given that log 3 = 0.4771 and log 7 = 0.8451, find log 21 and log(7/3).",marks:6,scheme:["log 21 = log 3 + log 7 (2).","= 1.3222 (1).","log(7/3) = log 7 − log 3 (2).","= 0.3680 (1)."],answer:"log 21 = 1.3222; log(7/3) = 0.3680."},
+  {label:"(b)",prompt:"Solve log₁₀(x + 3) − log₁₀(x − 1) = 1.",marks:7,scheme:["Combine: log₁₀[(x + 3)/(x − 1)] = 1 (2).","x + 3 = 10(x − 1) (2).","9x = 13 (2).","x = 13/9 = 1.44 (1)."],answer:"x = 13/9."},
+  {label:"(c)",prompt:"The 4th term of a geometric progression is 24 and the 7th term is 192. Find the common ratio and the first term.",marks:7,scheme:["ar³ = 24 and ar⁶ = 192 (2).","r³ = 8, so r = 2 (3).","a = 24 ÷ 8 = 3 (2)."],answer:"r = 2; a = 3."}
+ ]},
+ {number:5,marks:20,parts:[
+  {label:"(a)",prompt:"Akinyi buys a phone for KSh 18,000 and sells it for KSh 15,300. Calculate the percentage loss.",marks:8,scheme:["Loss = 18,000 − 15,300 = KSh 2,700 (3).","Percentage loss = 2,700 / 18,000 × 100 (3).","= 15% (2)."],answer:"15%."},
+  {label:"(b)",prompt:"KSh 25,000 is invested at 8% per annum simple interest. How many years does it take for the investment to double?",marks:6,scheme:["Interest needed = 25,000 (2).","I = PRT / 100 (2).","25,000 = 25,000 × 8 × t / 100, so t = 12.5 years (2)."],answer:"12.5 years."},
+  {label:"(c)",prompt:"A journey of 300 km takes 2 hours 30 minutes. Calculate the average speed in km/h.",marks:6,scheme:["Time = 2.5 hours (2).","Average speed = distance ÷ time (2).","= 120 km/h (2)."],answer:"120 km/h."}
+ ]}
+]},
+{
+ id:"phy-2023-p1",year:2023,subject:"Physics",paper:"Paper 1",duration:120,totalMarks:80,
+ instructions:["Answer ALL questions.","Show all working and state units clearly.","Take g = 10 m/s² where needed."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"A cyclist accelerates uniformly from 2 m/s to 8 m/s in 12 seconds. Calculate the acceleration and the distance travelled.",marks:6,scheme:["a = (v − u) / t (2).","a = 0.5 m/s² (1).","s = (u + v)t / 2 (2).","s = 60 m (1)."],answer:"Acceleration = 0.5 m/s²; distance = 60 m."},
+  {label:"(b)",prompt:"A stone is thrown vertically upwards at 15 m/s. Calculate the maximum height reached and the time taken to reach it.",marks:6,scheme:["At maximum height, v = 0 (1).","h = u² / 2g = 225 / 20 (3).","h = 11.25 m (1).","t = u / g = 1.5 s (1)."],answer:"Maximum height = 11.25 m; time = 1.5 s."},
+  {label:"(c)",prompt:"A 1,200 kg car moving at 20 m/s brakes and comes to rest in 8 seconds. (i) Calculate the deceleration. (ii) Calculate the braking force. (iii) State the change in momentum of the car.",marks:8,scheme:["(i) a = (v − u) / t (2).","(i) a = 2.5 m/s² (1).","(ii) F = ma (2).","(ii) F = 3,000 N (1).","(iii) Change in momentum = 0 − 1,200 × 20 = −24,000 kg m/s (2)."],answer:"(i) 2.5 m/s²; (ii) 3,000 N; (iii) −24,000 kg m/s."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"A 5 kg box is lifted at constant speed through 4 m. (i) Calculate the work done against gravity. (ii) State the force needed to lift it at constant speed.",marks:6,scheme:["(i) W = mgh (2).","(i) W = 5 × 10 × 4 = 200 J (2).","(ii) Force = weight = mg = 50 N (2)."],answer:"(i) 200 J; (ii) 50 N."},
+  {label:"(b)",prompt:"A machine has an efficiency of 60%. It receives 500 J of energy. Calculate the useful energy output and the energy wasted.",marks:6,scheme:["Efficiency = useful output / input (2).","Useful output = 0.6 × 500 = 300 J (2).","Energy wasted = 500 − 300 = 200 J (2)."],answer:"Useful output = 300 J; wasted = 200 J."},
+  {label:"(c)",prompt:"(a) State the principle of conservation of momentum. (b) A 2 kg trolley moving at 3 m/s collides with a stationary 1 kg trolley and they stick together. Calculate their common velocity.",marks:8,scheme:["(a) In a closed system, the total momentum before a collision equals the total momentum after it (2).","(b) Momentum before = 2 × 3 = 6 kg m/s (2).","(b) Total mass after collision = 3 kg (2).","(b) Common velocity = 6 / 3 = 2 m/s (2)."],answer:"(a) Momentum is conserved; (b) 2 m/s."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"A 4 Ω resistor and a 12 Ω resistor are connected in parallel across a 6 V supply. Calculate the combined resistance and the total current.",marks:6,scheme:["1/R = 1/4 + 1/12 (2).","R = 3 Ω (2).","I = V / R = 6 / 3 = 2 A (2)."],answer:"R = 3 Ω; I = 2 A."},
+  {label:"(b)",prompt:"An electric cooker operates at 240 V and has a power rating of 4 kW. Calculate the current and the resistance of the cooker.",marks:6,scheme:["I = P / V = 4,000 / 240 (2).","I = 16.7 A (1).","R = V² / P = 240² / 4,000 (2).","R = 14.4 Ω (1)."],answer:"I = 16.7 A; R = 14.4 Ω."},
+  {label:"(c)",prompt:"A kettle is rated at 2.2 kW and 220 V. (a) Explain the function of a fuse. (b) Calculate the current in the kettle and state the suitable fuse rating from 3 A, 5 A and 13 A. (c) Explain why the fuse must be connected in the live wire.",marks:8,scheme:["(a) A fuse melts if the current exceeds its rating (1).","(a) so that the wiring is protected from overheating (1).","(b) I = P / V = 2,200 / 220 = 10 A (2).","(b) Choose a 13 A fuse, just above the normal current (1).","(c) If the fuse blows, the appliance is disconnected from the live supply (2).","(c) so the appliance is safe to touch (1)."],answer:"(a) Protects wiring; (b) 10 A, 13 A fuse; (c) disconnects the live supply."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"A wave has a frequency of 40 Hz and a speed of 320 m/s. Calculate its wavelength.",marks:6,scheme:["λ = v / f (2).","= 320 / 40 (2).","λ = 8 m (2)."],answer:"8 m."},
+  {label:"(b)",prompt:"State the law of reflection, and state two properties of the image formed by a plane mirror.",marks:6,scheme:["The angle of incidence equals the angle of reflection (2).","The image is virtual (2).","The image is the same size as the object and laterally inverted (2)."],answer:"Angle of incidence = angle of reflection; image is virtual, same size, laterally inverted."},
+  {label:"(c)",prompt:"A converging lens of focal length 12 cm forms an image of an object placed 20 cm from the lens. (i) Calculate the image distance. (ii) Calculate the magnification. (iii) State whether the image is real or virtual.",marks:8,scheme:["(i) 1/v = 1/f − 1/u = 1/12 − 1/20 (2).","(i) 1/v = 1/30, so v = 30 cm (1).","(ii) m = v / u = 30 / 20 (2).","(ii) m = 1.5 (1).","(iii) The image is real (2)."],answer:"(i) 30 cm; (ii) magnification = 1.5; (iii) real."}
+ ]}
+]},
+{
+ id:"phy-2023-p2",year:2023,subject:"Physics",paper:"Paper 2",duration:120,totalMarks:80,
+ instructions:["Answer ALL questions.","Show all working and state units clearly.","Take g = 10 m/s² where needed."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"A 0.8 kg block of copper is heated from 20°C to 120°C. The specific heat capacity of copper is 390 J/kg°C. Calculate the energy supplied.",marks:6,scheme:["Change in temperature = 100°C (1).","Q = mcΔθ (2).","Q = 0.8 × 390 × 100 = 31,200 J (3)."],answer:"31,200 J."},
+  {label:"(b)",prompt:"State two assumptions of the kinetic theory of gases and use them to explain why gases are easily compressed.",marks:6,scheme:["Gas particles are far apart and their volume is negligible compared with the container (2).","There are large spaces between the particles (2).","so the particles can be pushed closer together when compressed (2)."],answer:"Particles are far apart with negligible volume, so gases compress easily."},
+  {label:"(c)",prompt:"(a) Define absolute zero. (b) Convert 27°C to kelvin. (c) Explain why a gas exerts pressure on the walls of its container.",marks:8,scheme:["(a) The lowest possible temperature, at which particles have minimum kinetic energy (2).","(b) T = 27 + 273 = 300 K (2).","(c) Gas particles collide with the walls of the container (2).","(c) Each collision exerts a force, and pressure is force per unit area (2)."],answer:"(a) Lowest possible temperature; (b) 300 K; (c) particle collisions with the walls."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"A radioactive sample has an initial count rate of 1,600 counts per second and a half-life of 2 minutes. Calculate the count rate after 6 minutes.",marks:6,scheme:["6 ÷ 2 = 3 half-lives (2).","1,600 ÷ 2³ (2).","= 200 counts per second (2)."],answer:"200 counts per second."},
+  {label:"(b)",prompt:"State what is meant by background radiation and name two of its sources.",marks:6,scheme:["Radiation that is always present in the environment (2).","Cosmic rays from space (2).","Radon gas or radioactive rocks in the ground (2)."],answer:"Always-present radiation; sources: cosmic rays and radon."},
+  {label:"(c)",prompt:"A radium-226 nucleus emits an alpha particle: ²²⁶₈₈Ra → ? + ⁴₂He. (i) Identify the product nucleus. (ii) Explain why a sheet of paper stops alpha particles, and state which type of radiation is most penetrating.",marks:8,scheme:["(i) Mass number = 226 − 4 = 222 (1).","(i) Atomic number = 88 − 2 = 86 (1).","(i) The element is radon, Rn (2).","(ii) Alpha particles have a short range and are stopped by paper (2).","(ii) Gamma radiation is the most penetrating (2)."],answer:"(i) ²²²₈₆Rn; (ii) short range; gamma is most penetrating."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"A coil of 200 turns has a magnetic flux change of 0.05 Wb in 0.5 seconds. Calculate the induced e.m.f.",marks:6,scheme:["e = N × ΔΦ / Δt (2).","= 200 × 0.05 / 0.5 (2).","e = 20 V (2)."],answer:"20 V."},
+  {label:"(b)",prompt:"A straight conductor of length 0.3 m carrying a current of 2.5 A is placed at 30° to a magnetic field of flux density 0.2 T. Calculate the force on the conductor.",marks:6,scheme:["F = BIL sin θ (2).","sin 30° = 0.5 (2).","F = 0.2 × 2.5 × 0.3 × 0.5 = 0.075 N (2)."],answer:"0.075 N."},
+  {label:"(c)",prompt:"(a) State the function of a transformer. (b) State Faraday's law of electromagnetic induction. (c) State two ways of reducing energy losses in a transformer core and explain how each helps.",marks:8,scheme:["(a) It changes the voltage of an alternating supply (2).","(b) The induced e.m.f. is proportional to the rate of change of magnetic flux linkage (3).","(c) Laminating the core reduces eddy currents, since the layers are thin and insulated (2).","(c) Soft iron cores reduce hysteresis losses (1)."],answer:"(a) Changes voltage; (b) e.m.f. ∝ rate of change of flux; (c) laminated, soft iron cores."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"A uniform beam is pivoted at its centre. A 100 N load hangs 1 m to the left of the pivot. Calculate the distance to the right of the pivot where an 80 N weight must be placed to balance the beam.",marks:6,scheme:["Moment of the 100 N load = 100 × 1 = 100 N m (2).","Balance: 80 × d = 100 (2).","d = 1.25 m (2)."],answer:"1.25 m."},
+  {label:"(b)",prompt:"Explain why a knife is sharpened to a thin edge before it is used to cut food.",marks:6,scheme:["A thin edge has a small contact area (2).","For the same force, pressure = F / A is increased (2).","so the knife cuts through the food more easily (2)."],answer:"Small area gives high pressure for the same force."},
+  {label:"(c)",prompt:"A block of metal of mass 2.7 kg has a volume of 1.0 × 10⁻³ m³. (i) Calculate its density. (ii) State whether it sinks in water. (iii) Calculate the weight of water displaced when the block is fully submerged. (Density of water = 1,000 kg/m³.)",marks:8,scheme:["(i) Density = mass / volume (1).","(i) = 2.7 / 0.001 = 2,700 kg/m³ (2).","(ii) 2,700 > 1,000, so it sinks (2).","(iii) Weight of water displaced = ρVg (1).","(iii) = 1,000 × 0.001 × 10 = 10 N (2)."],answer:"(i) 2,700 kg/m³; (ii) it sinks; (iii) 10 N."}
+ ]}
 ]}
 ];
