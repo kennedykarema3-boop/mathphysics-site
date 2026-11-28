@@ -135,4 +135,101 @@
       grid.appendChild(section);
     });
   }
+
+  // Replace the five-question prototype sets with full KCSE-format practice papers.
+  const makeQuestion=(number,section,marks,prompt,scheme,answer,diagram)=>({
+    number,section,marks,required:section!=="II",optional:section==="II",
+    parts:[{label:"",prompt,marks,scheme,answer,diagram:diagram||null}]
+  });
+  function makeMathPaper(old,paperNo,n){
+    const k=n+paperNo*3, a=2+k%7, b=3+k%5, price=40+5*(k%9), qty=24+2*(k%8);
+    const short=[
+      "Simplify "+(12+k)+"/"+(18+k%4)+".",
+      "Divide KSh "+(840+20*k)+" in the ratio "+(2+k%3)+":"+(3+k%4)+". Find the larger share.",
+      "Evaluate "+(2+k%4)+"² × "+(2+k%3)+"³ ÷ "+(2+k%3)+"².",
+      "Find the HCF of "+(36+2*k)+" and "+(60+2*k)+".",
+      "A shirt marked KSh "+(1200+25*k)+" is discounted by "+(5+k%6)+"%. Find its sale price.",
+      "Find simple interest on KSh "+(3000+100*k)+" at "+(4+k%7)+"% p.a. for "+(2+k%3)+" years.",
+      "Solve "+(2+k%4)+"x + "+(4+k%5)+" = "+(18+2*k)+".",
+      "Expand and simplify (x + "+(2+k%5)+")(x + "+(3+k%4)+").",
+      "Solve x + y = "+(7+k%8)+" and x − y = "+(1+k%4)+".",
+      "Find the 8th term of an arithmetic progression with first term "+(2+k%6)+" and common difference "+(2+k%4)+".",
+      "Find each interior angle of a regular "+(5+k%5)+"-sided polygon.",
+      "A map scale is 1:"+((k%4+1)*10000)+". Find the actual distance represented by "+(3+k%5)+" cm, in metres.",
+      "A rectangle measures "+(8+k%7)+" cm by "+(5+k%6)+" cm. Find its area and perimeter.",
+      "A car covers "+(120+10*k)+" km in "+(2+k%5)+" hours. Find its average speed.",
+      "A bag has "+(3+k%4)+" red and "+(4+k%5)+" blue counters. Find the probability of selecting red.",
+      "The mean of "+(4+k%4)+" numbers is "+(8+k%5)+". Find their total sum."
+    ];
+    const sectionI=short.map((prompt,i)=>makeQuestion(i+1,"I",(i===0||i===7)?4:3,prompt,["State the relevant rule or formula (1 mark).","Show correct substitution or working (1 mark).","Obtain the correct answer (1 mark)."],"Correct numerical or algebraic result."));
+    sectionI[0].parts[0].scheme.push("Present answer in simplest form (1 mark).");
+    sectionI[7].parts[0].scheme.push("Collect like terms correctly (1 mark).");
+    const P=5000+500*(k%10),r=5+k%6,t=2+k%3,amount=P*Math.pow(1+r/100,t),sold=Math.floor(qty*.75),sell=price+15+5*(k%5),cost=qty*price,sales=sold*sell+(qty-sold)*(price-5),profit=sales-cost,rad=6+k%4,height=10+k%5;
+    const topics=paperNo===1?[
+      ["A trader buys "+qty+" items at KSh "+price+" each. "+sold+" are sold at KSh "+sell+" each and the rest at KSh "+(price-5)+". Calculate total cost, total sales and percentage profit/loss.",["Cost = KSh "+cost+" (3).","Sales = KSh "+sales+" (3).","Profit/loss = KSh "+profit+" (2).","Percentage = "+fmt(Math.abs(profit)/cost*100)+"% (2)."],"Cost KSh "+cost+"; sales KSh "+sales+"; percentage "+fmt(Math.abs(profit)/cost*100)+"%."],
+      ["KSh "+P+" is invested at "+r+"% compound interest for "+t+" years. Find amount and interest.",["A=P(1+r/100)^n (2).","Substitute values (3).","Amount KSh "+fmt(amount)+" (3).","Interest KSh "+fmt(amount-P)+" (2)."],"Amount KSh "+fmt(amount)+"; interest KSh "+fmt(amount-P)+"."],
+      ["Solve simultaneously: "+(a+1)+"x + "+b+"y = "+((a+1)*3+b*2)+" and "+b+"x − "+(a+1)+"y = "+(b*3-(a+1)*2)+".",["Eliminate one variable (3).","Obtain x=3 (3).","Obtain y=2 (2).","Verify (2)."],"x=3, y=2."],
+      ["An arithmetic progression has first term "+(2+k%7)+" and common difference "+(2+k%5)+". Find the 10th term and sum of first 10 terms.",["Use Tₙ=a+(n−1)d (3).","Find T₁₀ (2).","Use Sₙ=n/2[2a+(n−1)d] (3).","Find S₁₀ (2)."],"Use arithmetic progression formulae."],
+      ["A cylinder has radius "+rad+" cm and height "+height+" cm. Find its volume and curved surface area using π=22/7.",["V=πr²h (2).","Substitute and evaluate volume (3).","CSA=2πrh (2).","Substitute and evaluate area (3)."],"Use cylinder volume and curved surface area formulae."],
+      ["The points A(2,3) and B("+(5+k%4)+","+(8+k%5)+") lie on a line. Find its gradient and equation.",["Use gradient formula (3).","Calculate gradient (2).","Use point-gradient equation (2).","Obtain line equation (3)."],"Find gradient and substitute a point."],
+      ["A right-angled triangle has perpendicular sides "+(6+k%5)+" cm and "+(8+k%4)+" cm. Find hypotenuse and an acute angle.",["Apply Pythagoras (3).","Calculate hypotenuse (3).","Use trigonometric ratio (2).","Calculate angle (2)."],"Use Pythagoras and trigonometry."],
+      ["A box contains "+(4+k%4)+" red, "+(3+k%4)+" blue and "+(2+k%3)+" green counters. Two are drawn without replacement. Find probability of two red and one red/one blue.",["Total counters (2).","Probability of two red (3).","Red then blue (2).","Blue then red and add (3)."],"Multiply successive probabilities; add the two orders."]
+    ]:[
+      ["Simplify a surd expression involving √"+(4+k%7)+" and state the exact answer.",["Simplify each radical (3).","Collect like surds (3).","Give exact simplest form (4)."],"Exact surd form."],
+      ["KSh "+P+" earns compound interest at "+r+"% for "+t+" years. Find amount and interest.",["State formula (2).","Substitute (3).","Amount (3).","Interest (2)."],"Amount KSh "+fmt(amount)+"; interest KSh "+fmt(amount-P)+"."],
+      ["Given a 2×2 matrix with entries "+a+", 2, "+b+" and "+(b+2)+", find its determinant and inverse where it exists.",["Use ad−bc (3).","Calculate determinant (3).","State inverse condition (2).","Find inverse or state no inverse (2)."],"Determine determinant and inverse."],
+      ["For f(x)=x²−"+(5+k%4)+"x+"+(4+k%5)+", find f(2) and solve f(x)=0.",["Substitute x=2 (2).","Evaluate (2).","Factorise or use quadratic formula (4).","State roots (2)."],"Evaluate and solve quadratic."],
+      ["A circle has centre ("+(2+k%4)+",−"+(1+k%5)+") and radius "+(4+k%3)+". Write its equation and find diameter.",["Use circle equation (4).","Substitute centre/radius (3).","Diameter=2r (3)."],"Circle equation and diameter."],
+      ["Differentiate y=2x³−3x²+5x and find gradient at x=2.",["Apply power rule (4).","Correct derivative (3).","Substitute x=2 (2).","Correct gradient (1)."],"Differentiate and evaluate derivative at x=2."],
+      ["Vectors a=("+a+","+b+") and b=("+b+","+a+") are given. Find a+b and |a|.",["Add components (3).","Correct vector (2).","Use magnitude formula (3).","Correct magnitude (2)."],"Vector sum and magnitude."],
+      ["A population of "+(1200+10*k)+" grows by "+(3+k%5)+"% annually. Estimate population after three years.",["Identify multiplier (2).","Use compound growth (3).","Substitute (2).","Correct rounded population (3)."],"Apply compound growth formula."]
+    ];
+    const sectionII=topics.map((v,i)=>makeQuestion(17+i,"II",10,v[0],v[1],v[2]));
+    Object.assign(old,{questions:sectionI.concat(sectionII),choiceCount:5,totalMarks:100,duration:150,paperNumber:paperNo,sectionInstructions:["SECTION I (50 marks): Answer all 16 compulsory short-answer questions.","SECTION II (50 marks): Answer any FIVE of the eight open-ended questions, Questions 17–24."]});
+  }
+  function diagram(type){
+    const start='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 170" role="img" style="width:100%;max-width:600px;height:auto;background:#fff;border:1px solid #ccd5df;border-radius:8px">';
+    const stop='</svg>';
+    if(type==="lens")return start+'<path d="M20 85H580" stroke="#263b53" stroke-width="2"/><path d="M300 15Q250 85 300 155Q350 85 300 15" fill="#d5efff" stroke="#1769aa" stroke-width="3"/><path d="M85 85V35M76 47L85 34L94 47" stroke="#c33" stroke-width="3" fill="none"/><path d="M85 35L300 35L300 85" stroke="#c33" stroke-dasharray="5 4" fill="none"/><path d="M85 35L300 85L500 135" stroke="#1769aa" fill="none" stroke-width="2"/><text x="60" y="20">Object</text><text x="315" y="20">Convex lens</text><text x="500" y="150">Image</text>'+stop;
+    if(type==="wave")return start+'<path d="M20 85H580" stroke="#263b53"/><path d="M20 85Q60 5 100 85T180 85T260 85T340 85T420 85T500 85T580 85" fill="none" stroke="#1769aa" stroke-width="3"/><text x="35" y="20">Crest</text><text x="240" y="160">Trough</text><text x="410" y="20">Wavelength</text>'+stop;
+    if(type==="circuit")return start+'<path d="M80 40H250M300 40H510V135H80V40" fill="none" stroke="#263b53" stroke-width="3"/><path d="M250 20V60M265 30V50" stroke="#1769aa" stroke-width="3"/><path d="M300 40L320 20L340 60L360 20L380 60L400 40" fill="none" stroke="#c33" stroke-width="3"/><text x="225" y="15">Cell</text><text x="330" y="15">Resistor</text><circle cx="120" cy="135" r="11" fill="white" stroke="#1769aa" stroke-width="2"/><text x="115" y="140">A</text>'+stop;
+    if(type==="field")return start+'<rect x="55" y="30" width="115" height="110" fill="#f5dada" stroke="#a44"/><rect x="430" y="30" width="115" height="110" fill="#dceaff" stroke="#357"/><text x="95" y="95" font-size="24">N</text><text x="470" y="95" font-size="24">S</text><path d="M170 50Q300 0 430 50M170 85H430M170 120Q300 170 430 120" stroke="#1769aa" fill="none" stroke-width="2"/><text x="225" y="20">Magnetic field</text>'+stop;
+    return start+'<rect x="45" y="30" width="175" height="110" fill="#f5f7fa" stroke="#263b53" stroke-width="2"/><rect x="380" y="30" width="175" height="110" fill="#f5f7fa" stroke="#263b53" stroke-width="2"/><path d="M220 85H380" stroke="#1769aa" stroke-width="3"/><text x="80" y="90">Primary coil</text><text x="415" y="90">Secondary coil</text><text x="260" y="70">Flux</text><text x="90" y="160">Np turns</text><text x="430" y="160">Ns turns</text>'+stop;
+  }
+  function makePhysicsPaper(old,paperNo,n){
+    const k=n+paperNo*4,R=3+k%6,I=2+k%4,V=R*I,f=2+k%5,wl=.5+.25*(k%5),m=2+k%5,u=3+k%4,v=u+4+k%5,t=2+k%3;
+    const short=paperNo===1?[
+      ["Define density and state its SI unit.",["Mass per unit volume (3).","kg m⁻³ (2)."],"Density is mass per unit volume."],
+      ["Distinguish distance from displacement.",["Distance is scalar path length (3).","Displacement is directed change in position (2)."],"Distance is scalar; displacement is vector."],
+      ["State Newton's second law and its equation for constant mass.",["Rate of change of momentum is proportional to resultant force (3).","F=ma (2)."],"F=ma."],
+      ["Define specific heat capacity.",["Heat needed to raise 1 kg by 1 K (5)."],"Heat required to raise 1 kg by 1 K."],
+      ["State the principle of conservation of energy.",["Energy cannot be created or destroyed (3).","Total energy remains constant in an isolated system (2)."],"Energy is conserved."]
+    ]:[
+      ["Define electric current and state its SI unit.",["Rate of flow of charge (3).","Ampere (2)."],"Current is charge flow per unit time."],
+      ["Distinguish transverse and longitudinal waves.",["Transverse vibrations perpendicular to propagation (3).","Longitudinal vibrations parallel to propagation (2)."],"Perpendicular versus parallel vibrations."],
+      ["State the two laws of reflection.",["Angle of incidence equals angle of reflection (3).","Incident ray, reflected ray and normal lie in one plane (2)."],"The laws of reflection."],
+      ["Define electromagnetic induction.",["An e.m.f. is induced in a conductor (3).","Due to changing magnetic flux linkage (2)."],"Induced e.m.f. due to changing flux."],
+      ["State one application of an electron beam.",["Valid application such as oscilloscope display (5)."],"Displaying electrical waveforms."]
+    ];
+    const questions=short.map((v,i)=>makeQuestion(i+1,"A",5,v[0],v[1],v[2]));
+    const structured=paperNo===1?[
+      ["A vehicle of mass "+(m*100)+" kg accelerates from "+u+" m/s to "+v+" m/s in "+t+" s. Find acceleration, distance and resultant force.",["a=(v−u)/t (3).","s=(u+v)t/2 (4).","F=ma (4)."],"Use equations of uniformly accelerated motion."],
+      ["A force of "+(10+2*k%8)+" N moves a load through "+(8+k%9)+" m in "+t+" s. Calculate work and power.",["W=Fs (4).","P=W/t (3).","Correct answers with units (4)."],"Work and power calculated using W=Fs and P=W/t."],
+      ["A "+(m*2)+" kg object falls through "+(4+k%7)+" m. Take g=10 N/kg. Find its GPE and impact speed.",["GPE=mgh (3).","Correct GPE (3).","mgh=½mv² (3).","Correct speed (2)."],"Use conservation of mechanical energy."],
+      ["A "+(.2+.1*(k%4)).toFixed(1)+" kg water sample is heated through "+(10+5*(k%6))+" °C. Take c=4200 J kg⁻¹ K⁻¹. Calculate heat gained.",["Q=mcΔT (3).","Correct substitution (3).","Correct heat in joules (5)."],"Q=mcΔT."],
+      ["A machine receives 800 J and gives 600 J useful output. Find efficiency and two methods of reducing friction.",["Efficiency formula (3).","75% (2).","Lubrication (3).","Ball bearings/smoother surfaces (3)."],"Efficiency 75%; lubricate and use bearings."]
+    ]:[
+      ["An object is placed "+(15+k%8)+" cm from a converging lens of focal length "+(10+k%4)+" cm. Find image distance and state image nature.",["State lens formula/sign convention (3).","Substitute values (3).","Calculate image distance (3).","State image nature (2)."],"Use the lens formula with a consistent sign convention.",diagram("lens")],
+      ["A wave has frequency "+f+" Hz and wavelength "+wl+" m. Find speed, period and distance travelled in 4 s.",["v=fλ (3).","Speed = "+fmt(f*wl)+" m/s (3).","T=1/f (2).","Distance = "+fmt(4*f*wl)+" m (3)."],"Speed "+fmt(f*wl)+" m/s; period "+fmt(1/f)+" s; distance "+fmt(4*f*wl)+" m.",diagram("wave")],
+      ["A "+V+" V supply is connected to a "+R+" Ω resistor. Find current, charge in 20 s and power. State ammeter and voltmeter connections.",["I=V/R = "+I+" A (3).","Q=It = "+I*20+" C (2).","P=VI = "+V*I+" W (3).","Ammeter series; voltmeter parallel (3)."],"Current "+I+" A; charge "+I*20+" C; power "+V*I+" W.",diagram("circuit")],
+      ["Describe the field between unlike magnetic poles and state Lenz's law.",["Field lines run N to S (3).","Line spacing indicates strength (2).","State Lenz's law (3).","Induced current opposes the change producing it (3)."],"Field runs N to S; induced current opposes flux change.",diagram("field")],
+      ["A transformer has 1,200 primary turns and 300 secondary turns. Primary voltage is 240 V. Find secondary voltage, type and one way to reduce energy loss.",["Vs/Vp=Ns/Np (3).","Vs=60 V (3).","Step-down transformer (2).","Laminated core reduces eddy currents (3)."],"Secondary voltage 60 V; step-down transformer.",diagram("transformer")]
+    ];
+    structured.forEach((v,i)=>questions.push(makeQuestion(i+6,"B",11,v[0],v[1],v[2],v[3])));
+    Object.assign(old,{questions,totalMarks:80,duration:120,paperNumber:paperNo,sectionInstructions:["SECTION A (25 marks): Answer all five compulsory short-answer questions.","SECTION B (55 marks): Answer all five compulsory structured questions."]});
+  }
+  window.EXAM_PAPERS.forEach(p=>{
+    if(p.subject==="Mathematics"&&(p.paperNumber===1||p.paperNumber===2))makeMathPaper(p,p.paperNumber,Number((p.id.match(/(\d+)$/)||[])[1]||1));
+    if(p.subject==="Physics"&&(p.paperNumber===1||p.paperNumber===2))makePhysicsPaper(p,p.paperNumber,Number((p.id.match(/(\d+)$/)||[])[1]||1));
+  });
 })();
