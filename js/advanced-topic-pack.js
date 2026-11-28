@@ -1154,7 +1154,7 @@
       ["Best-fit line","A best-fit line should reflect the overall data trend rather than connect every point."]
     ]]
   ];
-  const all = M.map(d=>({subject:"Mathematics",d})).concat(P.map(d=>({subject:"Physics",d})));
+  const all = M.slice(0,30).map(d=>({subject:"Mathematics",d})).concat(P.slice(0,30).map(d=>({subject:"Physics",d})));
   const factPool = all.flatMap(x=>x.d[4].map(f=>({subject:x.subject,text:f[1]})));
   const stems = [
     "Which statement correctly describes {label} in {title}?",
