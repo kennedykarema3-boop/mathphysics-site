@@ -129,13 +129,6 @@ filterButtons.forEach(function (button) {
 searchBox.addEventListener("input", renderTopics);
 
 const backToSubjects = document.getElementById("back-to-subjects");
-/* Refresh the homepage as supplementary topic packs arrive in the background. */
-document.addEventListener("mph:topics-updated", function () {
-  renderStats();
-  renderToday();
-  if (!topicBrowser.hidden) renderTopics();
-});
-
 backToSubjects.addEventListener("click", function () {
   topicBrowser.hidden = true;
   searchBox.value = "";
