@@ -80,6 +80,7 @@ function buildLayout() {
       <a href="index.html" class="logo" aria-label="MathPhysics Hub home"><img src="icons/icon.svg" alt="" width="30" height="30"><span class="logo-text">Math<em>Physics</em> Hub</span></a>
       <div class="header-buttons">
         <button id="install-btn" class="install-btn" type="button" hidden>⬇ Install app</button>
+        <button id="update-check-btn" class="update-check-btn" type="button" title="Check for application updates">↻ Check updates</button>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark mode" title="Switch colour theme">🌙</button>
         <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open site navigation" aria-controls="main-nav" aria-expanded="false">☰</button>
       </div>
@@ -233,29 +234,86 @@ window.addEventListener("online", function () {
   showToast("✅ Back online.");
 });
 
-/* ---------- Temporarily disable offline caching while stabilizing launch ----------
-   A stale or partially cached asset can prevent the dashboard from initializing.
-   Unregister the service worker and clear its old caches; normal network loading
-   remains available. Offline support can be reintroduced after verification.
-   ----------------------------------------------------------------------------- */
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.getRegistrations().then(function (registrations) {
-      return Promise.all(registrations.map(function (registration) {
-        return registration.unregister();
-      }));
-    }).catch(function (error) {
-      console.warn("Could not unregister old service worker:", error);
-    });
-    if ("caches" in window) {
-      caches.keys().then(function (names) {
-        return Promise.all(names.map(function (name) { return caches.delete(name); }));
-      }).catch(function (error) {
-        console.warn("Could not clear old app caches:", error);
-      });
+/* ---------- Controlled application updates ----------
+   A newly downloaded worker stays in the waiting state until the user
+   explicitly chooses "Install update". Opening the app never forces a reload.
+*/
+let appServiceWorkerRegistration = null;
+let updateReloadApproved = false;
+
+function offerWaitingUpdate() {
+  if (!appServiceWorkerRegistration || !appServiceWorkerRegistration.waiting) return;
+  showToast("An update for MathPhysics Hub is ready.", "Install update", function () {
+    const waiting = appServiceWorkerRegistration && appServiceWorkerRegistration.waiting;
+    if (!waiting) {
+      showToast("The update is no longer waiting. Check again while online.");
+      return;
     }
+    updateReloadApproved = true;
+    waiting.postMessage({ type: "SKIP_WAITING" });
   });
 }
+
+async function checkForAppUpdates(manual) {
+  if (!("serviceWorker" in navigator)) {
+    if (manual) showToast("This browser does not support app updates.");
+    return;
+  }
+  if (!navigator.onLine) {
+    if (manual) showToast("You are offline. Connect to the internet to check for updates.");
+    return;
+  }
+  try {
+    if (!appServiceWorkerRegistration) {
+      appServiceWorkerRegistration = await navigator.serviceWorker.register(
+        new URL("sw.js", document.baseURI),
+        { updateViaCache: "none" }
+      );
+      watchAppRegistration(appServiceWorkerRegistration);
+    }
+    await appServiceWorkerRegistration.update();
+    if (appServiceWorkerRegistration.waiting) {
+      offerWaitingUpdate();
+    } else if (manual) {
+      showToast("MathPhysics Hub is up to date.");
+    }
+  } catch (error) {
+    console.warn("App update check failed:", error);
+    if (manual) showToast("Could not check for updates. Please try again when your connection is stable.");
+  }
+}
+
+function watchAppRegistration(registration) {
+  if (registration.waiting && navigator.serviceWorker.controller) offerWaitingUpdate();
+  registration.addEventListener("updatefound", function () {
+    const installing = registration.installing;
+    if (!installing) return;
+    installing.addEventListener("statechange", function () {
+      if (installing.state === "installed" && navigator.serviceWorker.controller) {
+        offerWaitingUpdate();
+      }
+    });
+  });
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (updateReloadApproved) window.location.reload();
+  });
+  window.addEventListener("online", function () {
+    showToast("You are back online. Checking for an available update…");
+    checkForAppUpdates(false);
+  });
+  window.addEventListener("load", function () {
+    // Registration may download an update, but the active version is never
+    // replaced until the user accepts the update notification.
+    checkForAppUpdates(false);
+  });
+}
+
+document.addEventListener("click", function (event) {
+  if (event.target.closest("#update-check-btn")) checkForAppUpdates(true);
+});
 
 buildLayout();
 updateInstallUI();
