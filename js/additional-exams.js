@@ -100,18 +100,19 @@
       "Take g = 10 N/kg unless otherwise stated.","Original KCSE-style practice paper; not an official KNEC paper."
     ]));
   }
-  window.EXAM_PAPERS = (typeof STRUCTURED_PAPERS !== "undefined" ? STRUCTURED_PAPERS : []).concat(added);
+  const basePapers = typeof STRUCTURED_PAPERS !== "undefined" ? STRUCTURED_PAPERS : [];
+  window.EXAM_PAPERS = basePapers.concat(added);
   const grid=document.querySelector(".exam-grid");
   if(grid) {
     grid.innerHTML="";
-    [["Mathematics",added.filter(p=>p.subject==="Mathematics")],["Physics",added.filter(p=>p.subject==="Physics")]].forEach(([subject,papers])=>{
+    [["Mathematics",basePapers.concat(added).filter(p=>p.subject==="Mathematics")],["Physics",basePapers.concat(added).filter(p=>p.subject==="Physics")]].forEach(([subject,papers])=>{
       const section=document.createElement("section");section.className="exam-subject-group";
-      const heading=document.createElement("h3");heading.textContent=subject+" — 30 timed papers";section.appendChild(heading);
+      const heading=document.createElement("h3");heading.textContent=subject+" — "+papers.length+" papers (30 new)";section.appendChild(heading);
       const list=document.createElement("div");list.className="exam-grid exam-grid-expanded";
       papers.forEach(p=>{
         const btn=document.createElement("button");btn.type="button";btn.className="exam-choice";btn.dataset.paper=p.id;
         const title=document.createElement("b");title.textContent=p.paper;
-        const meta=document.createElement("span");meta.textContent=(p.duration/60)+" hours · "+p.totalMarks+" marks · 5 structured questions";
+        const meta=document.createElement("span");meta.textContent=(p.duration/60)+" hours · "+p.totalMarks+" marks · "+p.questions.length+" questions";
         btn.append(title,meta);list.appendChild(btn);
       });
       section.appendChild(list);grid.appendChild(section);
