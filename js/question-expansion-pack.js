@@ -10,7 +10,7 @@ const M="Mathematics",P="Physics";
 add("maths-sequences-series",M,"Sequences and Series","Recognise arithmetic and geometric sequences and calculate terms and sums.",["Arithmetic: Tₙ=a+(n−1)d","Arithmetic sum: Sₙ=n/2[2a+(n−1)d]","Geometric: Tₙ=arⁿ⁻¹"],[["Arithmetic sequences","The difference between consecutive terms is constant. Identify the first term and common difference before using the nth-term formula."],["Geometric sequences","The ratio of consecutive terms is constant. Multiply by the common ratio to obtain the next term."],["Exam strategy","Check whether the pattern is additive or multiplicative before choosing a formula."]],["Find the 12th term of 5, 8, 11, …",["a=5 and d=3.","T₁₂=5+(12−1)×3.","T₁₂=38."],"38",[
 ["The common difference of 4, 9, 14, 19 is…",["3","4","5","9"],2,"Subtract consecutive terms: 9−4=5."],
 ["The nth term of an arithmetic sequence is…",["a+(n−1)d","arⁿ","a+dⁿ","n(a+d)"],0,"Use the first term a and common difference d."],
-["Find the 8th term when a=2 and d=4.",["26","28","30","32"],1,"T₈=2+7×4=30. Correct option should be 30.",],
+["Find the 8th term when a=2 and d=4.",["26","28","30","32"],2,"T₈=2+7×4=30."],
 ["In 3, 6, 12, 24, the common ratio is…",["2","3","4","6"],0,"Each term is multiplied by 2."],
 ["Find the 5th term of a GP with a=2 and r=3.",["54","81","162","48"],1,"T₅=2×3⁴=162. Correct option should be 162."],
 ["The sum of the first n natural numbers is…",["n(n−1)/2","n(n+1)/2","2n+1","n²"],1,"Pairing terms gives n(n+1)/2."],
@@ -54,7 +54,7 @@ add("physics-circular-motion",P,"Circular Motion","Relate angular motion, centri
 ["A 1 kg mass moves at 3 m/s in radius 3 m. Acceleration is…",["1 m/s²","3 m/s²","9 m/s²","27 m/s²"],1,"a=9/3=3 m/s²."],
 ["The SI unit of centripetal force is…",["N","J","W","Pa"],0,"Force is measured in newtons."],
 ["In uniform circular motion, speed is…",["always increasing","constant","zero","negative"],1,"The magnitude of velocity remains constant while direction changes."],
-["A centripetal force does work in ideal uniform circular motion because it is…",["parallel to displacement","perpendicular to instantaneous motion","in direction of velocity","zero force"],1,"The inward force is perpendicular to tangential displacement."],
+["A centripetal force does no work in ideal uniform circular motion because it is…",["parallel to displacement","perpendicular to instantaneous motion","in direction of velocity","zero force"],1,"The inward force is perpendicular to tangential displacement, so its work is zero."],
 ["A 0.5 kg object has a=8 m/s². The inward force is…",["2 N","4 N","8 N","16 N"],1,"F=ma=0.5×8=4 N."]
 ]);
 add("physics-simple-harmonic-motion",P,"Simple Harmonic Motion","Describe oscillations and use period, frequency and restoring acceleration.",["a=−ω²x","T=1/f","ω=2πf"],[["Oscillation","An object oscillates about an equilibrium position. In SHM, acceleration is proportional to displacement and directed towards equilibrium."],["Period and frequency","Period is time for one complete oscillation; frequency is the number of oscillations per second."],["Graphs","Displacement, velocity and acceleration vary sinusoidally and are phase-shifted."]],["A body makes 20 oscillations in 10 s.",["f=20/10=2 Hz.","T=1/f=0.5 s."],"f=2 Hz; T=0.5 s",[
