@@ -5,8 +5,8 @@
   "use strict";
   const fmt = n => Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
   const part = (prompt, marks, scheme, answer) => ({label:"",prompt,marks,scheme,answer});
-  const paper = (id, subject, number, duration, totalMarks, questions, instructions) =>
-    ({id,subject,paper:"Practice Examination "+String(number).padStart(2,"0"),duration,totalMarks,year:"Practice Set",instructions,questions:questions.map((p,i)=>({number:i+1,marks:p.marks,parts:[p]}))});
+  const paper = (id, subject, number, paperNo, duration, totalMarks, questions, instructions) =>
+    ({id,subject,paper:"Paper "+paperNo+" — Practice Set "+String(number).padStart(2,"0"),paperNumber:paperNo,duration,totalMarks,year:"Practice Set",instructions,questions:questions.map((p,i)=>({number:i+1,marks:p.marks,parts:[p]}))});
 
   function mathSet(n) {
     const a=2+(n%7), b=3+(n%5), price=40+5*(n%9), qty=24+2*(n%8), sold=Math.floor(qty*0.75), sell=price+15+(n%5)*5;
@@ -90,14 +90,23 @@
   }
 
   const added=[];
-  for(let n=1;n<=30;n++) {
-    added.push(paper("math-full-"+String(n).padStart(2,"0"),"Mathematics",n,150,100,mathSet(n),[
-      "Answer all five structured questions.","Show all working; unsupported answers may not earn full marks.",
-      "Use π = 22/7 where necessary and give units where appropriate.","Original KCSE-style practice paper; not an official KNEC paper."
+  // Keep the first 30 practice sets and add 30 more per subject.
+  // Even-numbered sets are Paper 2; odd-numbered sets are Paper 1.
+  for(let n=1;n<=60;n++) {
+    const paperNo=n%2===1?1:2;
+    const labelNo=n<=30?n:n-30;
+    const idNo=String(n).padStart(2,"0");
+    added.push(paper("math-full-"+idNo,"Mathematics",labelNo,paperNo,150,100,mathSet(n),[
+      "Mathematics Paper "+paperNo+" — answer all five structured questions.",
+      "Show all working; unsupported answers may not earn full marks.",
+      "Use π = 22/7 where necessary and give units where appropriate.",
+      "Original KCSE-style practice paper; not an official KNEC paper."
     ]));
-    added.push(paper("physics-full-"+String(n).padStart(2,"0"),"Physics",n,120,80,physicsSet(n),[
-      "Answer all five structured questions.","Show formula, substitution, answer and SI unit for each calculation.",
-      "Take g = 10 N/kg unless otherwise stated.","Original KCSE-style practice paper; not an official KNEC paper."
+    added.push(paper("physics-full-"+idNo,"Physics",labelNo,paperNo,120,80,physicsSet(n),[
+      "Physics Paper "+paperNo+" — answer all five structured questions.",
+      "Show formula, substitution, answer and SI unit for each calculation.",
+      "Take g = 10 N/kg unless otherwise stated.",
+      "Original KCSE-style practice paper; not an official KNEC paper."
     ]));
   }
   const basePapers = typeof STRUCTURED_PAPERS !== "undefined" ? STRUCTURED_PAPERS : [];
@@ -105,17 +114,25 @@
   const grid=document.querySelector(".exam-grid");
   if(grid) {
     grid.innerHTML="";
-    [["Mathematics",basePapers.concat(added).filter(p=>p.subject==="Mathematics")],["Physics",basePapers.concat(added).filter(p=>p.subject==="Physics")]].forEach(([subject,papers])=>{
+    ["Mathematics","Physics"].forEach(subject=>{
+      const papers=window.EXAM_PAPERS.filter(p=>p.subject===subject);
       const section=document.createElement("section");section.className="exam-subject-group";
-      const heading=document.createElement("h3");heading.textContent=subject+" — "+papers.length+" papers (30 new)";section.appendChild(heading);
-      const list=document.createElement("div");list.className="exam-grid exam-grid-expanded";
-      papers.forEach(p=>{
-        const btn=document.createElement("button");btn.type="button";btn.className="exam-choice";btn.dataset.paper=p.id;
-        const title=document.createElement("b");title.textContent=p.paper;
-        const meta=document.createElement("span");meta.textContent=(p.duration===150?"2 hours 30 minutes":"2 hours")+" · "+p.totalMarks+" marks · "+p.questions.length+" questions";
-        btn.append(title,meta);list.appendChild(btn);
+      const heading=document.createElement("h3");heading.textContent=subject+" — "+papers.length+" papers";section.appendChild(heading);
+      [1,2,3].forEach(paperNo=>{
+        const group=papers.filter(p=>p.paperNumber===paperNo || (!p.paperNumber && p.paper==="Paper "+paperNo));
+        if(!group.length)return;
+        const sub=document.createElement("div");sub.className="exam-paper-group";
+        const subhead=document.createElement("h4");subhead.textContent="Paper "+paperNo+" ("+group.length+" papers)";sub.appendChild(subhead);
+        const list=document.createElement("div");list.className="exam-grid exam-grid-expanded";
+        group.forEach(p=>{
+          const btn=document.createElement("button");btn.type="button";btn.className="exam-choice";btn.dataset.paper=p.id;
+          const title=document.createElement("b");title.textContent=p.paper;
+          const meta=document.createElement("span");meta.textContent=(p.duration===150?"2 hours 30 minutes":"2 hours")+" · "+p.totalMarks+" marks · "+p.questions.length+" questions";
+          btn.append(title,meta);list.appendChild(btn);
+        });
+        sub.appendChild(list);section.appendChild(sub);
       });
-      section.appendChild(list);grid.appendChild(section);
+      grid.appendChild(section);
     });
   }
 })();
