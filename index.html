@@ -13,14 +13,14 @@
   <h1>MathPhysics Hub</h1>
   <p class="dashboard-tagline">Understand it. Practise it. Master it.</p>
   <p class="dashboard-intro">A complete Mathematics and Physics learning workspace: topic notes, worked examples, question-bank practice, KCSE preparation, timed examinations, formula references and interactive Physics experiments.</p>
-  <div class="hero-stats" id="hero-stats" aria-label="Learning content and subject totals"></div>
+  <div class="hero-stats" id="hero-stats" aria-label="Learning content and subject totals" aria-live="polite" aria-busy="true"><div class="dashboard-metric dashboard-loading"><b>…</b><span>Loading topics</span></div><div class="dashboard-metric dashboard-loading"><b>…</b><span>Loading questions</span></div><div class="dashboard-metric dashboard-loading"><b>…</b><span>Mathematics</span></div><div class="dashboard-metric dashboard-loading"><b>…</b><span>Physics</span></div></div>
   <div class="dashboard-subject-actions">
     <button class="dashboard-subject-link maths-link" type="button" data-open-subject="Mathematics"><span>∑</span><span><b>Mathematics</b><small>Explore lessons and questions</small></span><span class="subject-arrow">→</span></button>
     <button class="dashboard-subject-link physics-link" type="button" data-open-subject="Physics"><span>⚛</span><span><b>Physics</b><small>Explore lessons and questions</small></span><span class="subject-arrow">→</span></button>
   </div>
 </section>
 <section class="install-banner" id="install-banner" hidden><img src="icons/icon-192.png" alt="" width="52" height="52"><div><b>Get the MathPhysics app</b><span>Install it on your phone. It opens from your home screen and works without internet.</span></div><div class="install-banner-actions"><button class="btn install-trigger">Install</button><button class="install-dismiss" aria-label="Hide this message">Not now</button></div></section>
-<section class="today" id="today"></section>
+<section class="today" id="today" aria-live="polite" aria-busy="true"><div class="today-card dashboard-loading"><b>Preparing your learning workspace…</b><span>Your study activity and continue-learning links will appear here.</span></div></section>
 <section class="topic-browser" id="topic-browser" hidden><div class="topic-browser-heading"><div><p class="eyebrow">SUBJECT CONTENT</p><h2 id="selected-subject-heading">Topics</h2></div><button class="btn btn-light" type="button" id="back-to-subjects">← Back to subjects</button></div><div class="toolbar"><input type="search" id="search" class="search" placeholder="Search topics, e.g. motion, triangle…" aria-label="Search topics"><div class="filters" id="filters"><button class="filter" data-subject="All">All</button><button class="filter active" data-subject="Mathematics">Mathematics</button><button class="filter" data-subject="Physics">Physics</button></div></div><section class="topic-grid" id="topic-grid"></section><p class="empty" id="empty" hidden>No topics match your search.</p></section>
 <section class="dashboard-section" aria-labelledby="learn-heading">
   <div class="dashboard-section-heading"><div><p class="eyebrow">LEARN & BUILD FOUNDATIONS</p><h2 id="learn-heading">Learning centre</h2><p>Choose a subject, study a topic, then test your understanding.</p></div><a class="text-link" href="#topic-browser" data-open-subject="All">Browse topics ↓</a></div>
