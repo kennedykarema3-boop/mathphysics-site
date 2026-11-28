@@ -16,7 +16,8 @@ in a browser, or in VS Code right-click `index.html` → "Open with Live Server"
 | `about.html`      | Your story and contact details (edit this!)                     |
 | `quiz.html?id=mixed` | Mixed Practice: 10 random questions from all topics          |
 | `kcse.html` | KCSE-style Mathematics and Physics objective practice: 15 questions per subject |
-| `past-papers.html` | Year-labelled Mathematics and Physics past-paper archives, 2011–2025 |
+| `past-papers.html` | Year-by-year timed past-paper quizzes for Mathematics and Physics, 2010–2025 |
+| `past-quiz.html` | Runs one timed past-paper quiz in the app (opened from `past-papers.html`) |
 | `exam-room.html` | Timed KCSE exam room with countdown, answer booklet, auto-submit and self-marking |
 | `structured-papers.html` | Four timed structured papers with working space and self-marking schemes |
 | `offline.html`    | Shown if a student opens a page offline that was never saved    |
@@ -52,6 +53,8 @@ If you add a new page or JS file, also add it to the `FILES` list in `sw.js`.
 every page ──loads──> js/data.js      (all the content)
            ──loads──> js/progress.js  (saved scores)
 exam-room.html ──loads──> js/past-papers-data.js + js/exam-room.js
+past-papers.html ──loads──> js/past-paper-quizzes.js + js/past-papers.js
+past-quiz.html ──loads──> js/past-paper-quizzes.js + js/structured-exam.js
 structured-papers.html ──loads──> js/structured-papers.js + js/structured-exam.js
            ──loads──> js/layout.js    (shared header, menu, footer, dark mode)
            ──loads──> its own script  (home.js, topic.js, quiz.js, ...)
@@ -71,6 +74,16 @@ structured-papers.html ──loads──> js/structured-papers.js + js/structure
 4. Change the `title`, `formulas`, `notes`, `examples` and `quiz`.
    In each quiz question, `answer` is the position of the correct option counting
    from 0 (first = 0, second = 1, ...). Options are shuffled on screen automatically.
+
+## How to add a past-paper quiz
+
+1. Open `js/past-paper-quizzes.js`.
+2. Copy one whole paper block (from `{` to `}`), paste it above the closing `];`.
+3. Change `id`, `year`, `subject`, `paper`, `duration` (minutes), `totalMarks`, `instructions` and `questions`.
+   In each question, the part marks must add up to the question's marks, and the question marks must add up to `totalMarks`.
+4. Bump `CACHE_NAME` in `sw.js`.
+
+The paper appears on `past-papers.html` under its year and subject, with its timer and self-marking.
 
 ## How to add a new page
 

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KCSE Past-Paper Quizzes — MathPhysics Hub</title>
+<link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79"><link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+</head>
+<body data-page="past-papers">
+<div id="site-header"></div>
+<main class="page wide">
+<nav class="breadcrumb"><a href="past-papers.html">Past Papers</a> › <span>Timed quiz</span></nav>
+<h1 id="quiz-heading">KCSE Past-Paper Quizzes</h1>
+<p class="lead">Sit a timed paper right here in the app. Write your working, submit when you finish, then use the marking scheme to award yourself marks.</p>
+<div class="exam-notice"><b>Important:</b> These are original KCSE-style practice questions, not official KNEC papers. Written answers are self-marked against the model scheme.</div>
+<section class="exam-picker" id="exam-picker">
+<h2 id="picker-title">Choose an examination</h2>
+<div class="exam-grid" id="paper-buttons"></div>
+</section>
+<section id="exam-workspace" hidden>
+<div class="exam-toolbar">
+<div><span class="exam-subject" id="exam-name"></span><p id="exam-meta" class="muted"></p></div>
+<div class="exam-clock" id="exam-clock" role="timer" aria-live="off">00:00:00</div>
+</div>
+<div class="exam-instructions"><b>Instructions</b><ul id="exam-instructions"></ul></div>
+<div id="exam-questions"></div>
+<div class="exam-actions"><button class="btn" id="submit-exam">Submit examination</button><button class="btn btn-light" id="back-papers">Choose another paper</button></div>
+</section>
+<section id="exam-results" hidden></section>
+</main>
+<div id="site-footer"></div>
+<script src="js/progress.js"></script><script src="js/layout.js"></script>
+<script src="js/past-paper-quizzes.js"></script>
+<script>
+/* Build the paper buttons before the timed-exam script attaches its handlers. */
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var year = params.get("year");
+  var subject = params.get("subject");
+  window.EXAM_PAPERS = PAST_PAPER_QUIZZES;
+
+  var list = PAST_PAPER_QUIZZES.filter(function (p) {
+    return (!year || String(p.year) === year) && (!subject || p.subject === subject);
+  });
+
+  var heading = document.getElementById("quiz-heading");
+  var title = document.getElementById("picker-title");
+  if (year && subject) {
+    heading.textContent = "KCSE " + year + " " + subject;
+    title.textContent = "Choose a paper";
+  }
+
+  var grid = document.getElementById("paper-buttons");
+  if (!list.length) {
+    var empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "No quizzes are published for this selection yet.";
+    grid.appendChild(empty);
+    return;
+  }
+
+  list.forEach(function (p) {
+    var button = document.createElement("button");
+    button.className = "exam-choice";
+    button.dataset.paper = p.id;
+    var name = document.createElement("b");
+    name.textContent = p.subject + " " + p.paper + (p.year ? " · " + p.year : "");
+    var meta = document.createElement("span");
+    var hours = Math.floor(p.duration / 60);
+    var mins = p.duration % 60;
+    var time = hours + " hour" + (hours === 1 ? "" : "s") + (mins ? " " + mins + " minutes" : "");
+    meta.textContent = time + " · " + p.totalMarks + " marks";
+    button.append(name, meta);
+    grid.appendChild(button);
+  });
+})();
+</script>
+<script src="js/structured-exam.js"></script>
+<script>
+/* Open a paper straight away when a link supplies its id, e.g. past-quiz.html?id=math-2024-p1 */
+(function () {
+  var id = new URLSearchParams(window.location.search).get("id");
+  if (!id) return;
+  var button = document.querySelector('[data-paper="' + id + '"]');
+  if (button) button.click();
+})();
+</script>
+</body></html>

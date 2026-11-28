@@ -7,10 +7,10 @@
  const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),v=s%60;return [h,m,v].map(n=>String(n).padStart(2,"0")).join(":");};
  function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
  function start(id){
-  stopTimer();paper=STRUCTURED_PAPERS.find(p=>p.id===id);if(!paper)return;
+  stopTimer();paper=(window.EXAM_PAPERS||STRUCTURED_PAPERS).find(p=>p.id===id);if(!paper)return;
   remaining=paper.duration*60;submitted=false;answers={};
   picker.hidden=true;results.hidden=true;workspace.hidden=false;
-  byId("exam-name").textContent=paper.subject+" "+paper.paper;
+  byId("exam-name").textContent=(paper.year?paper.year+" ":"")+paper.subject+" "+paper.paper;
   byId("exam-meta").textContent=paper.questions.length+" questions · "+paper.totalMarks+" marks";
   byId("exam-clock").textContent=fmt(remaining);byId("exam-clock").classList.remove("time-low");
   byId("exam-instructions").innerHTML=paper.instructions.map(x=>"<li>"+esc(x)+"</li>").join("");

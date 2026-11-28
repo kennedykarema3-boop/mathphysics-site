@@ -1,74 +1,78 @@
-/* Render year-by-year archive links and direct timed-exam entry points. */
-(function(){
- const buttons=document.querySelectorAll("#past-paper-subjects .filter");
- const yearSelect=document.getElementById("past-year");
- const grid=document.getElementById("past-paper-grid");
- const archiveLink=document.getElementById("open-full-archive");
- let subject="Mathematics";
- function timedHref(year,paper){
-  return "exam-room.html?subject="+encodeURIComponent(subject)+"&year="+year+"&paper="+paper;
- }
- function render(){
-  const data=KCSE_PAST_PAPER_ARCHIVES[subject];
-  archiveLink.href=data.archive;
-  const items=data.years.filter(item=>yearSelect.value==="all"||String(item.year)===yearSelect.value);
-  grid.innerHTML="";
-  items.forEach(item=>{
-   const article=document.createElement("article");
-   article.className="past-paper-card";
-   const head=document.createElement("div");
-   head.className="past-paper-card-head";
-   const tag=document.createElement("span");
-   tag.className="tag "+(subject==="Physics"?"physics":"math");
-   tag.textContent=subject;
-   const year=document.createElement("strong");
-   year.textContent=String(item.year);
-   head.append(tag,year);
-   const title=document.createElement("h2");
-   title.textContent="KCSE "+item.year+" "+subject;
-   const note=document.createElement("p");
-   note.textContent=item.note;
-   const actions=document.createElement("div");
-   actions.className="past-paper-actions";
-   const p1=document.createElement("a");
-   p1.className="btn";
-   p1.href=timedHref(item.year,1);
-   p1.textContent="Timed Paper 1";
-   const p2=document.createElement("a");
-   p2.className="btn btn-light";
-   p2.href=timedHref(item.year,2);
-   p2.textContent="Timed Paper 2";
-   actions.append(p1,p2);
-   if(subject==="Physics"){
-    const p3=document.createElement("a");
-    p3.className="btn btn-light";
-    p3.href=timedHref(item.year,3);
-    p3.textContent="Timed Paper 3 (practical, where available)";
-    actions.append(p3);
-   }
-   const open=document.createElement("a");
-   open.className="text-link";
-   open.href=item.url;
-   open.target="_blank";
-   open.rel="noopener noreferrer";
-   open.textContent="Open " + item.year + " paper archive ↗";
-   actions.append(open);
-   article.append(head,title,note,actions);
-   grid.appendChild(article);
+/* Year-by-year list of the timed past-paper quizzes stored in js/past-paper-quizzes.js.
+   Each year shows its papers as buttons that open past-quiz.html. */
+(function () {
+  const buttons = document.querySelectorAll("#past-paper-subjects .filter");
+  const yearSelect = document.getElementById("past-year");
+  const grid = document.getElementById("past-paper-grid");
+  let subject = "Mathematics";
+
+  const years = [];
+  for (let year = 2025; year >= 2010; year--) years.push(year);
+
+  years.forEach(function (year) {
+    const option = document.createElement("option");
+    option.value = String(year);
+    option.textContent = String(year);
+    yearSelect.appendChild(option);
   });
- }
- for(let year=2025;year>=2011;year--){
-  const option=document.createElement("option");
-  option.value=String(year);
-  option.textContent=String(year);
-  yearSelect.appendChild(option);
- }
- buttons.forEach(button=>button.addEventListener("click",()=>{
-  subject=button.dataset.subject;
-  buttons.forEach(item=>item.classList.toggle("active",item===button));
-  yearSelect.value="all";
+
+  function render() {
+    const selected = yearSelect.value;
+    grid.innerHTML = "";
+
+    years
+      .filter(function (year) { return selected === "all" || String(year) === selected; })
+      .forEach(function (year) {
+        const papers = PAST_PAPER_QUIZZES.filter(function (p) {
+          return p.year === year && p.subject === subject;
+        });
+
+        const card = document.createElement("article");
+        card.className = "past-paper-card";
+
+        const head = document.createElement("div");
+        head.className = "past-paper-card-head";
+        const tag = document.createElement("span");
+        tag.className = "tag " + (subject === "Physics" ? "physics" : "math");
+        tag.textContent = subject;
+        const yearLabel = document.createElement("strong");
+        yearLabel.textContent = String(year);
+        head.append(tag, yearLabel);
+
+        const title = document.createElement("h2");
+        title.textContent = "KCSE " + year + " " + subject;
+
+        card.append(head, title);
+
+        if (!papers.length) {
+          const note = document.createElement("p");
+          note.textContent = "Coming soon.";
+          card.appendChild(note);
+        } else {
+          const actions = document.createElement("div");
+          actions.className = "past-paper-actions";
+          papers.forEach(function (p, index) {
+            const link = document.createElement("a");
+            link.className = index === 0 ? "btn" : "btn btn-light";
+            link.href = "past-quiz.html?id=" + encodeURIComponent(p.id);
+            link.textContent = "Timed " + p.paper;
+            actions.appendChild(link);
+          });
+          card.appendChild(actions);
+        }
+
+        grid.appendChild(card);
+      });
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      subject = button.dataset.subject;
+      buttons.forEach(function (item) { item.classList.toggle("active", item === button); });
+      yearSelect.value = "all";
+      render();
+    });
+  });
+  yearSelect.addEventListener("change", render);
   render();
- }));
- yearSelect.addEventListener("change",render);
- render();
 })();
