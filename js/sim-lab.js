@@ -13,6 +13,9 @@ const models=[
 {id:"thermal",name:"Thermal Expansion",desc:"Heat a metal rod and calculate its change in length.",formula:"ΔL = αL₀ΔT; L = L₀ + ΔL.",assumptions:"Uniform temperature rise and constant linear expansion coefficient over the stated range.",controls:[["length","Original length",0.5,5,0.1,2,"m"],["coefficient","Expansion coefficient",0.000005,0.00003,0.000001,0.000012,"°C⁻¹"],["temperature","Temperature rise",1,150,1,50,"°C"]],calc:v=>{const d=v.coefficient*v.length*v.temperature;return {metrics:[["Increase in length",(d*1000).toFixed(3)+" mm"],["Final length",(v.length+d).toFixed(6)+" m"],["Temperature rise",v.temperature+" °C"]],formula:"ΔL = αL₀ΔT = "+v.coefficient+" × "+v.length+" × "+v.temperature+" = "+d.toExponential(3)+" m.",draw:"rod",ratio:Math.min(1,d*1000/10)};}},
 {id:"radioactive",name:"Radioactive Decay",desc:"Watch the number of undecayed nuclei decrease as time passes through half-lives.",formula:"N = N₀(½)^(t/T½).",assumptions:"Statistical exponential decay; the half-life remains constant.",controls:[["initial","Initial count",100,10000,100,1600,"nuclei"],["halfLife","Half-life",1,20,1,4,"min"],["time","Elapsed time",0,40,1,8,"min"]],calc:v=>{const n=v.initial*Math.pow(0.5,v.time/v.halfLife);return {metrics:[["Remaining nuclei",Math.round(n).toLocaleString()],["Fraction remaining",(n/v.initial*100).toFixed(2)+"%"],["Half-lives elapsed",(v.time/v.halfLife).toFixed(2)]],formula:"N = "+v.initial+" × (½)^("+v.time+"/"+v.halfLife+") = "+n.toFixed(2)+".",draw:"decay",ratio:n/v.initial};}},
 {id:"density",name:"Density and Upthrust",desc:"Compare weight and upthrust to predict whether an object sinks or floats.",formula:"Density = mass/volume; upthrust = weight of displaced fluid = ρfluid g Vdisplaced.",assumptions:"Object is fully immersed initially; fluid density is uniform; g is constant.",controls:[["mass","Object mass",0.1,10,0.1,2,"kg"],["volume","Object volume",0.0001,0.01,0.0001,0.002,"m³"],["fluidDensity","Fluid density",500,1400,25,1000,"kg/m³"]],calc:v=>{const d=v.mass/v.volume, buoy=v.fluidDensity*10*v.volume,weight=v.mass*10;return {metrics:[["Object density",d.toFixed(0)+" kg/m³"],["Weight",weight.toFixed(2)+" N"],["Maximum upthrust",buoy.toFixed(2)+" N"],["Prediction",d<v.fluidDensity?"Floats":"Sinks"],],formula:"ρobject = m/V = "+d.toFixed(0)+" kg/m³; compare with fluid density "+v.fluidDensity+" kg/m³.",draw:"float",ratio:Math.min(1,d/v.fluidDensity)};}}
+
+,{id:"pendulum",name:"Simple Pendulum Practical",desc:"Change pendulum length and gravitational field strength. Observe the bob swing and compare the period.",formula:"T = 2π√(L/g); T² = 4π²L/g.",assumptions:"Small angular displacement, light inextensible string and negligible air resistance.",controls:[["length","String length",0.1,2,0.05,1,"m"],["gravity","Gravitational field strength",1.6,10,0.1,9.8,"m/s²"],["angle","Initial angle",5,35,1,20,"°"]],calc:v=>{const t=2*Math.PI*Math.sqrt(v.length/v.gravity);return {metrics:[["Period",t.toFixed(3)+" s"],["Frequency",(1/t).toFixed(3)+" Hz"],["Period squared",(t*t).toFixed(3)+" s²"]],formula:"T = 2π√("+v.length+"/"+v.gravity+") = "+t.toFixed(3)+" s.",draw:"pendulum",ratio:v.length/2};}}
+,{id:"hooke",name:"Hooke's Law Spring Practical",desc:"Add load to a spring and watch its extension increase. Compare force with extension.",formula:"F = kx; k = F/x.",assumptions:"Spring remains within its elastic limit and obeys Hooke's law.",controls:[["load","Applied load",0.1,10,0.1,2,"N"],["stiffness","Spring constant",5,100,1,25,"N/m"],["coils","Visible spring coils",5,14,1,9,""]],calc:v=>{const x=v.load/v.stiffness;return {metrics:[["Extension",(x*100).toFixed(2)+" cm"],["Spring constant",v.stiffness+" N/m"],["Elastic potential energy",(0.5*v.stiffness*x*x).toFixed(3)+" J"]],formula:"x = F/k = "+v.load+"/"+v.stiffness+" = "+(x*100).toFixed(2)+" cm.",draw:"spring",ratio:Math.min(1,x*10)};}}
 ];
 let active=models[0],values={};
 function format(v){return Number(v).toLocaleString(undefined,{maximumFractionDigits:6});}
@@ -21,21 +24,95 @@ function select(id){active=models.find(m=>m.id===id)||models[0];values={};active
 function renderControls(){ $("sim-controls").innerHTML=active.controls.map(c=>'<label class="sim-input"><span>'+c[1]+'</span><strong id="value-'+c[0]+'">'+format(values[c[0]])+' '+c[6]+'</strong><input type="range" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+values[c[0]]+'" data-key="'+c[0]+'"></label>').join("");$("sim-controls").querySelectorAll("input").forEach(input=>input.addEventListener("input",()=>{const c=active.controls.find(x=>x[0]===input.dataset.key);values[c[0]]=Number(input.value);$("value-"+c[0]).textContent=format(values[c[0]])+" "+c[6];update();}));}
 function update(){const result=active.calc(values);$("sim-results").innerHTML=result.metrics.map(m=>'<div class="sim-result"><span>'+m[0]+'</span><strong>'+m[1]+'</strong></div>').join("");$("sim-formula").textContent=active.formula+" "+result.formula;draw(result);}
 function line(x1,y1,x2,y2){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
-function draw(r){const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--card");ctx.fillRect(0,0,w,h);ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--muted");ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--text");ctx.lineWidth=3;ctx.font="22px system-ui";const cx=w/2,cy=h/2;
-if(r.draw==="trolley"){line(80,320,820,320);ctx.fillRect(150,250,150,65);ctx.beginPath();ctx.arc(185,325,18,0,7);ctx.arc(265,325,18,0,7);ctx.fill();ctx.strokeStyle="#f2a541";ctx.lineWidth=8;line(310,280,470,280);ctx.fillText("F = "+values.force+" N",490,285);ctx.fillText("m = "+values.mass+" kg",150,210);ctx.fillText("a = "+(values.force/values.mass).toFixed(2)+" m/s²",500,210);}
-if(r.draw==="circuit"||r.draw==="resistors"){ctx.strokeStyle="#d18b22";ctx.lineWidth=5;ctx.strokeRect(250,100,400,220);ctx.fillStyle="none";ctx.strokeRect(420,185,100,50);ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--text");ctx.fillText(r.draw==="circuit"?"Resistor":"R₁ and R₂",430,175);ctx.fillText("DC source",90,210);ctx.fillText(r.draw==="circuit"?"I = "+(values.voltage/values.resistance).toFixed(2)+" A":"Series / parallel comparison",280,375);}
-if(r.draw==="wave"){ctx.strokeStyle="#2878b9";ctx.lineWidth=4;ctx.beginPath();for(let x=0;x<=w;x+=3){const y=cy-Math.sin(x/w*values.frequency*2*Math.PI)*90;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--text");ctx.fillText("λ = "+values.wavelength+" m",40,55);ctx.fillText("f = "+values.frequency+" Hz",40,90);}
-if(r.draw==="ray"){ctx.strokeStyle="#999";ctx.lineWidth=3;line(0,cy,w,cy);line(cx,30,cx,h-30);ctx.strokeStyle="#d18b22";ctx.lineWidth=5;const i=values.incidence*Math.PI/180,rr=Math.asin(Math.sin(i)/values.index);line(cx-220*Math.sin(i),cy-220*Math.cos(i),cx,cy);line(cx,cy,cx+220*Math.sin(rr),cy+220*Math.cos(rr));ctx.fillText("Air",cx+25,80);ctx.fillText("Material",cx+25,cy+55);ctx.fillText("i = "+values.incidence+"°",90,90);ctx.fillText("r = "+(rr*180/Math.PI).toFixed(1)+"°",cx+90,cy+180);}
-if(r.draw==="beam"){ctx.strokeStyle="#b27b35";ctx.lineWidth=14;line(150,cy,750,cy);ctx.fillStyle="#777";ctx.beginPath();ctx.moveTo(cx,cy+10);ctx.lineTo(cx-55,cy+100);ctx.lineTo(cx+55,cy+100);ctx.closePath();ctx.fill();ctx.fillStyle="#d18b22";ctx.fillRect(210,cy-80,45,80);ctx.fillText(values.leftForce+" N",190,cy-100);ctx.fillText("Pivot",cx-25,cy+135);ctx.fillText("Balance force = "+(values.leftForce*values.leftArm/values.rightArm).toFixed(2)+" N",500,100);}
-if(r.draw==="tank"){ctx.strokeStyle="#4389c5";ctx.lineWidth=5;ctx.strokeRect(300,40,300,330);ctx.fillStyle="rgba(55,145,205,.25)";ctx.fillRect(305,45,290,Math.min(320,values.depth/10*320));ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--text");ctx.fillText("Liquid depth: "+values.depth+" m",330,395);ctx.fillText("P = "+(values.density*values.gravity*values.depth).toFixed(0)+" Pa",630,200);}
-if(r.draw==="rod"){ctx.strokeStyle="#c47b2a";ctx.lineWidth=30;line(140,cy,760,cy);ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--text");ctx.fillText("Original length: "+values.length+" m",140,cy-60);ctx.fillText("Expansion: "+(values.coefficient*values.length*values.temperature*1000).toFixed(3)+" mm",140,cy+85);}
-if(r.draw==="decay"){ctx.strokeStyle="#4389c5";ctx.lineWidth=4;ctx.beginPath();for(let x=0;x<=w;x+=3){const y=h-60-(h-110)*Math.pow(.5,(x/w*values.time/values.halfLife));if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();ctx.fillText("Initial nuclei: "+values.initial,40,50);ctx.fillText("Remaining: "+Math.round(values.initial*Math.pow(.5,values.time/values.halfLife)),40,85);}
-if(r.draw==="float"){ctx.strokeStyle="#4389c5";ctx.fillStyle="rgba(55,145,205,.2)";ctx.fillRect(80,cy,740,170);ctx.strokeRect(80,cy,740,170);ctx.fillStyle="#d18b22";ctx.fillRect(cx-70,cy-70,140,140);ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--text");ctx.fillText("Object density: "+(values.mass/values.volume).toFixed(0)+" kg/m³",100,70);ctx.fillText((values.mass/values.volume)<values.fluidDensity?"Floating condition":"Sinking condition",cx+110,cy+25);}
+let animationPhase=0, animationFrame=0;
+function draw(r){
+ const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+ const bg=getComputedStyle(document.documentElement).getPropertyValue("--card").trim()||"#fff";
+ const ink=getComputedStyle(document.documentElement).getPropertyValue("--text").trim()||"#1d2430";
+ const muted=getComputedStyle(document.documentElement).getPropertyValue("--muted").trim()||"#8290a0";
+ const accent="#e89b32",blue="#4b9bd1",green="#4a9b78";
+ ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ // Perspective workbench: ground plane and soft horizon make the objects read as 3D.
+ const project=(x,y,z)=>({x:w*.5+(x-z*.48)*Math.min(w/900,1),y:h*.55+(y+z*.28)*Math.min(w/900,1)});
+ function path3(points,fill,stroke=fill){ctx.beginPath();points.forEach((v,i)=>{const q=project(...v);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y)});ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}
+ function line3(a,b,color=ink,width=4){const A=project(...a),B=project(...b);ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap="round";ctx.stroke();}
+ function cube(x,y,z,sx,sy,sz,color=blue){
+  const c=(hex,f)=>{let n=parseInt(hex.slice(1),16);let r=Math.min(255,Math.round((n>>16)*f)),g=Math.min(255,Math.round(((n>>8)&255)*f)),b=Math.min(255,Math.round((n&255)*f));return "rgb("+r+","+g+","+b+")"};
+  const p0=[x,y,z],p1=[x+sx,y,z],p2=[x+sx,y+sy,z],p3=[x,y+sy,z],p4=[x,y,z+sz],p5=[x+sx,y,z+sz],p6=[x+sx,y+sy,z+sz],p7=[x,y+sy,z+sz];
+  path3([p0,p1,p2,p3],c(color,.75));path3([p0,p1,p5,p4],c(color,1.12));path3([p1,p2,p6,p5],c(color,.88));path3([p4,p5,p6,p7],c(color,.68));
+ }
+ function sphere(x,y,z,r,color=accent){
+  const q=project(x,y,z),scale=Math.min(w/900,1),rr=r*scale;
+  const g=ctx.createRadialGradient(q.x-rr*.35,q.y-rr*.4,rr*.08,q.x,q.y,rr);
+  g.addColorStop(0,"#ffffff");g.addColorStop(.25,color);g.addColorStop(1,"#34495e");
+  ctx.beginPath();ctx.arc(q.x,q.y,rr,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="rgba(20,35,50,.35)";ctx.stroke();
+ }
+ function label(t,x,y,size=20){const q=project(x,y,0);ctx.fillStyle=ink;ctx.font="600 "+size+"px system-ui";ctx.fillText(t,q.x,q.y);}
+ function arrow(a,b,color=accent){line3(a,b,color,7);const A=project(...a),B=project(...b),ang=Math.atan2(B.y-A.y,B.x-A.x);ctx.beginPath();ctx.moveTo(B.x,B.y);ctx.lineTo(B.x-17*Math.cos(ang-.5),B.y-17*Math.sin(ang-.5));ctx.lineTo(B.x-17*Math.cos(ang+.5),B.y-17*Math.sin(ang+.5));ctx.closePath();ctx.fillStyle=color;ctx.fill();}
+ // Bench/grid in perspective
+ for(let z=-220;z<=220;z+=55)line3([-390,150,z],[390,150,z],"rgba(120,140,160,.18)",1);
+ for(let x=-390;x<=390;x+=65)line3([x,150,-220],[x,150,220],"rgba(120,140,160,.14)",1);
+ const t=animationPhase;
+ if(r.draw==="trolley"){
+  cube(-150,35,-55,190,75,95,"#3f8fbf");[-110,25].forEach(x=>{const q=project(x,115,0);ctx.beginPath();ctx.arc(q.x,q.y,22,0,7);ctx.fillStyle="#263746";ctx.fill();ctx.beginPath();ctx.arc(q.x,q.y,9,0,7);ctx.fillStyle="#aab8c5";ctx.fill();});
+  arrow([60,20,0],[200,20,0]);label("Resultant force "+values.force+" N",85,-15);label("Mass "+values.mass+" kg",-150,0);
+  const dx=45*Math.sin(t*1.5);sphere(200+dx,15,0,10,green);label("Acceleration "+(values.force/values.mass).toFixed(2)+" m/s²",-155,120);
+ }else if(r.draw==="circuit"||r.draw==="resistors"){
+  // raised copper circuit board, battery and cylindrical resistor
+  cube(-220,95,-85,440,14,170,"#287e68");
+  line3([-180,85,-55],[180,85,-55],accent,7);line3([-180,85,55],[180,85,55],accent,7);
+  cube(-185,5,-25,45,80,50,"#cf6b43");label("DC source",-220,-15);
+  cube(55,28,-28,100,48,56,"#c88a39");label(r.draw==="circuit"?"Resistor":"R1",-5,0);
+  cube(55,28,45,100,48,40,"#b87937");label("R2",85,5);
+  for(let i=0;i<5;i++){const x=-120+((t*35+i*72)%300);sphere(x,78,-55,5,"#fff0a0");}
+  label("Current "+(values.voltage/(values.resistance||1)).toFixed(2)+" A",-190,145);
+ }else if(r.draw==="wave"){
+  for(let z=-65;z<=65;z+=65){ctx.beginPath();for(let x=-350;x<=350;x+=4){const y=30-Math.sin((x+ t*45)/700*values.frequency*2*Math.PI)*75;const q=project(x,y,z);if(x===-350)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);}ctx.strokeStyle=z===0?blue:"#8b75bc";ctx.lineWidth=5;ctx.stroke();}
+  label("Wavelength "+values.wavelength+" m",-330,-110);label("Frequency "+values.frequency+" Hz",-330,140);
+ }else if(r.draw==="ray"){
+  cube(-190,15,-80,380,130,160,"#78b7d0");ctx.globalAlpha=.5;
+  line3([-350,-100,0],[0,15,0], "#f4b52e",8);line3([0,15,0],[250,100,0],"#fff0a0",8);ctx.globalAlpha=1;
+  line3([0,-180,0],[0,190,0],muted,2);label("Air",-340,-135);label("Glass / transparent block",45,160);label("i "+values.incidence+"°",-300,5);label("r "+(Math.asin(Math.sin(values.incidence*Math.PI/180)/values.index)*180/Math.PI).toFixed(1)+"°",100,90);
+ }else if(r.draw==="beam"){
+  cube(-310,30,-35,620,28,70,"#b77b37");path3([[-35,58,0],[35,58,0],[0,145,0]],"#647b8d");
+  cube(-240,-35,-25,65,65,50,"#d59a42");arrow([-210,-50,0],[-210,-135,0]);arrow([230,-30,0],[230,-120,0]);
+  label("Pivot",10,170);label("Load "+values.leftForce+" N",-300,-70);label("Balancing force "+(values.leftForce*values.leftArm/values.rightArm).toFixed(1)+" N",95,-145);
+ }else if(r.draw==="tank"){
+  // translucent aquarium with a visible water surface and side faces
+  cube(-175,-5,-75,350,8,150,"#8fc9e2");
+  path3([[-175,-5,-75],[175,-5,-75],[175,145,-75],[-175,145,-75]],"rgba(65,150,205,.30)","#5b9dbf");
+  path3([[175,-5,-75],[175,-5,75],[175,145,75],[175,145,-75]],"rgba(50,125,180,.22)","#5b9dbf");
+  for(let i=0;i<6;i++){const y=15+i*22;line3([-155,y,-76],[-155,y,76],"rgba(255,255,255,.5)",1);}
+  label("Depth "+values.depth+" m",-155,180);label("Pressure "+(values.density*values.gravity*values.depth).toFixed(0)+" Pa",30,180);
+ }else if(r.draw==="rod"){
+  // metallic rod with warm highlight
+  cube(-260,35,-30,520,42,60,"#aab5c2");line3([-245,35,-31],[245,35,-31],"#ffffff",5);
+  label("Original length "+values.length+" m",-245,-30);label("Thermal expansion "+(values.coefficient*values.length*values.temperature*1000).toFixed(2)+" mm",-245,145);
+  for(let i=0;i<8;i++)sphere(-210+i*60,5+Math.sin(t*2+i)*6,55,7,"#f08a39");
+ }else if(r.draw==="decay"){
+  for(let i=0;i<Math.min(70,Math.round(values.initial/100));i++){const angle=i*2.399+t*.25,rad=25+(i%6)*17;sphere(Math.cos(angle)*rad,Math.sin(angle)*rad,Math.sin(i*1.3)*28,7,i%2?"#d96b64":"#4b9bd1");}
+  label("Radioactive sample",-145,-110);label("Remaining nuclei "+Math.round(values.initial*Math.pow(.5,values.time/values.halfLife)),-145,150);
+ }else if(r.draw==="float"){
+  // tank cross-section in 3D, block bobs according to relative density
+  cube(-240,80,-75,480,8,150,"#5aa5ce");cube(-240,80,-75,10,150,10,"#72b4d2");cube(230,80,-75,10,150,10,"#72b4d2");
+  const floating=values.mass/values.volume<values.fluidDensity,yy=floating?20+Math.sin(t*2)*4:85+Math.sin(t*1.4)*3;
+  cube(-55,yy,-35,110,85,70,"#d9a04d");label(floating?"Floating object":"Sinking object",75,yy+35);label("Object density "+(values.mass/values.volume).toFixed(0)+" kg/m³",-240,180);
+ }else if(r.draw==="pendulum"){
+  const theta=values.angle*Math.PI/180*Math.sin(t*2*Math.PI/(2*Math.PI*Math.sqrt(values.length/values.gravity)));
+  const L=values.length*145;line3([0,-155,0],[Math.sin(theta)*L,-155+Math.cos(theta)*L,0],"#778899",5);sphere(Math.sin(theta)*L,-155+Math.cos(theta)*L,0,27,"#d58b39");cube(-55,-175,-30,110,20,60,"#8395a7");label("Length "+values.length+" m",-230,150);label("Period "+(2*Math.PI*Math.sqrt(values.length/values.gravity)).toFixed(2)+" s",45,150);
+ }else if(r.draw==="spring"){
+  const ext=values.load/values.stiffness,top=-155,bottom=20+Math.min(120,ext*1200);line3([-5,top,0],[-5,top+20,0],"#778899",5);
+  ctx.beginPath();for(let i=0;i<=100;i++){const y=top+20+(bottom-top-20)*i/100;const x=Math.sin(i/100*values.coils*2*Math.PI)*28;const q=project(x,y,0);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);}ctx.strokeStyle="#d18b39";ctx.lineWidth=7;ctx.stroke();
+  cube(-50,bottom,-35,100,45,70,"#4d91bd");arrow([90,bottom+10,0],[90,bottom+100,0]);label("Load "+values.load+" N",115,bottom+110);label("Extension "+(ext*100).toFixed(2)+" cm",-200,150);
+ }
+ ctx.fillStyle=muted;ctx.font="14px system-ui";ctx.fillText("3D perspective model • drag values to change the experiment",18,h-18);
 }
+function animate(){animationPhase+=0.035;draw(active.calc(values));animationFrame=requestAnimationFrame(animate);}
+
 function reset(){values={};active.controls.forEach(c=>values[c[0]]=c[5]);renderControls();update();}
 $("sim-reset").addEventListener("click",reset);
 $("sim-random").addEventListener("click",()=>{active.controls.forEach(c=>{const steps=Math.round((c[3]-c[2])/c[4]);values[c[0]]=Number((c[2]+Math.floor(Math.random()*(steps+1))*c[4]).toFixed(6));});renderControls();update();});
 $("theme-toggle").addEventListener("click",()=>setTimeout(()=>update(),0));
 window.addEventListener("resize",()=>update());
-renderList();select("newton");
+renderList();select("newton");animate();
 })();
