@@ -38,7 +38,6 @@ const M={steel:mat(0x9eabb5,.28,.82),dark:mat(0x263746,.4,.55),blue:mat(0x347da8
 const root=new THREE.Group();scene.add(root);
 const rulerGroup=new THREE.Group();scene.add(rulerGroup);rulerGroup.visible=false;
 const probeGroup=new THREE.Group();scene.add(probeGroup);probeGroup.visible=false;
-rod;
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0xd5dfe6,.9));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
 const grid=new THREE.GridHelper(30,60,0x9baebc,0xc5d1da);grid.position.y=-.025;scene.add(grid);
 const bench=new THREE.Mesh(new THREE.BoxGeometry(9,.35,5),mat(0x596b78,.48,.2));bench.position.set(0,.85,0);bench.castShadow=true;bench.receiveShadow=true;scene.add(bench);
@@ -113,6 +112,7 @@ function updateScene(){
  const active=document.querySelector(".sim-list-button.active");const id=active?.dataset.id||"newton";const v=readValues();
  if(id!==currentId){currentId=id;build(id,v);}else if(Object.keys(measurements).length===0)build(id,v);
  const t=phase;
+ if(measurements.trolley){const acceleration=(v.force||20)/(v.mass||5);const displacement=Math.min(1.1,.5*acceleration*Math.pow((t%2)*.45,2));measurements.trolley.position.x=-1+displacement;}
  if(measurements.bob){const L=Math.max(.5,Math.min(2.8,v.length||1));const a=(v.angle||20)*Math.PI/180*Math.sin(t*2.2);measurements.bob.position.set(-.3+Math.sin(a)*L*1.3,4.1-Math.cos(a)*L*1.3,0);}
  if(measurements.load){measurements.load.position.y=2.6-Math.min(1.1,(v.load||2)/(v.stiffness||25)*2.8);}
  if(measurements.floatingObject){const density=(v.mass||2)/(v.volume||.002);measurements.floatingObject.position.y=density<(v.fluidDensity||1000)?2.15+Math.sin(t*2)*.05:1.45;}
