@@ -149,17 +149,17 @@
       ["Percentage points","A change from 5% to 7% is an increase of 2 percentage points, not 2%."],
       ["Reasonableness","Growth should increase the balance for a positive rate; depreciation should reduce it."]
     ]],
-    ["linear-programming","Linear Programming","Formulate constraints, draw feasible regions and optimise a linear objective function.",["Objective: maximise/minimise P=ax+by","Constraints: linear inequalities"],[
-      ["Decision variables","Define the unknown quantities as variables, commonly x and y."],
-      ["Objective function","The objective function is the linear expression to be maximised or minimised."],
-      ["Constraints","Each limitation is represented by a linear inequality."],
-      ["Non-negativity","Production or allocation variables are often constrained by x≥0 and y≥0."],
-      ["Boundary line","Draw each constraint boundary by replacing the inequality sign with equality."],
-      ["Feasible region","The feasible region is the intersection of all constraint half-planes."],
-      ["Test point","Use a test point not on the boundary to identify the correct side of an inequality."],
-      ["Corner-point principle","For a bounded linear-programming problem, an optimum occurs at a vertex of the feasible region."],
-      ["Objective evaluation","Substitute each feasible vertex into the objective function and compare values."],
-      ["Interpretation","Check that the selected optimum satisfies every original constraint and makes practical sense."]
+    ["rational-inequalities","Rational Inequalities","Solve inequalities involving algebraic fractions while tracking critical values and excluded denominator roots.",["Critical values: numerator=0 or denominator=0"],[
+      ["Domain restriction","Values that make the denominator zero are excluded from the domain."],
+      ["Critical values","Zeros of the numerator and denominator divide the number line into intervals."],
+      ["Sign chart","Determine the sign of each factor on every interval between critical values."],
+      ["Numerator zero","A numerator zero may be included when the inequality is non-strict and the expression is defined."],
+      ["Denominator zero","A denominator zero is never included in the solution set."],
+      ["Strict inequality","For < or >, points where the expression equals zero are excluded."],
+      ["Non-strict inequality","For ≤ or ≥, valid numerator roots may be included."],
+      ["Test interval","Choose one test value from each interval to establish the sign."],
+      ["Factorisation","Factorise numerator and denominator before constructing the sign chart where possible."],
+      ["Final set","Write the solution as intervals or a clear inequality, respecting excluded points."]
     ]],
     ["integration-applications","Applications of Integration","Use definite integrals to calculate areas and accumulated quantities from functions.",["∫x^n dx=x^(n+1)/(n+1)+C, n≠−1","Area=∫[a,b] y dx"],[
       ["Antiderivative","An indefinite integral represents a family of antiderivatives and includes a constant of integration."],
@@ -271,17 +271,17 @@
     ]]
   ];
   const P = [
-    ["electrostatic-fields","Electrostatic Fields","Describe electric fields, field strength and potential around point charges and between charged plates.",["E=F/Q","E=V/d for a uniform field"],[
-      ["Electric charge","Electric charge is measured in coulombs and can be positive or negative."],
-      ["Field direction","The electric field direction is the direction of force on a positive test charge."],
-      ["Field lines","Field lines point away from positive charges and towards negative charges."],
-      ["Field strength","Electric field strength is force per unit positive test charge."],
-      ["Uniform field","Between large oppositely charged parallel plates, the field is approximately uniform away from the edges."],
-      ["Potential difference","Potential difference is energy transferred per unit charge."],
-      ["Inverse-square law","For a point charge, electric field strength varies inversely with the square of distance in a uniform medium."],
-      ["Superposition","The resultant field is the vector sum of the fields due to individual charges."],
-      ["Insulators","In an insulator, charges are not free to move throughout the material."],
-      ["Earthing","Earthing provides a conducting path for charge to flow to or from Earth."]
+    ["electric-potential-energy","Electric Potential and Potential Energy","Relate electric potential, potential difference and the energy transferred when charges move in an electric field.",["V=W/Q","ΔU=QΔV"],[
+      ["Electric potential","Electric potential at a point is the work done per unit positive charge in bringing it from a reference point."],
+      ["Potential difference","Potential difference is the energy transferred per unit charge between two points."],
+      ["Electron volt","One electron volt is the energy gained by an electron moving through a potential difference of one volt."],
+      ["Charge movement","A charge moving through a potential difference transfers energy between electrical and other forms."],
+      ["Uniform field","In a uniform electric field, potential changes at a constant rate with distance along the field direction."],
+      ["Equipotential surface","An equipotential surface has the same electric potential at every point."],
+      ["Field relation","Electric field direction is towards decreasing potential for a positive test charge."],
+      ["Work","Work done moving charge Q through potential difference V has magnitude QV."],
+      ["Reference level","Electric potential is defined relative to a chosen reference, often infinity or Earth."],
+      ["Energy conservation","The change in electrical potential energy is balanced by changes in kinetic energy and other energy transfers."]
     ]],
     ["capacitors-capacitance","Capacitors and Capacitance","Explain charge storage, capacitance, series and parallel combinations and energy in a capacitor.",["C=Q/V","E=½CV²"],[
       ["Capacitance","Capacitance is the charge stored per unit potential difference."],
@@ -367,17 +367,17 @@
       ["Boolean expression","Boolean algebra represents logical operations symbolically."],
       ["Universal gates","NAND and NOR gates are universal because either type can construct any Boolean function."]
     ]],
-    ["photoelectric-effect","Photoelectric Effect and Photon Energy","Explain electron emission by light, threshold frequency and the relationship between photon energy and frequency.",["E=hf","K(max)=hf−φ"],[
-      ["Photon","Electromagnetic radiation can be described as packets of energy called photons."],
-      ["Photon energy","The energy of a photon is proportional to its frequency: E=hf."],
-      ["Work function","The work function is the minimum energy needed to release an electron from a material surface."],
-      ["Threshold frequency","Below the threshold frequency, photoemission does not occur regardless of intensity in the simple model."],
-      ["Maximum kinetic energy","Above threshold, maximum electron kinetic energy increases with frequency."],
-      ["Intensity","Increasing intensity at a frequency above threshold increases the number of emitted electrons, not their maximum kinetic energy."],
-      ["Stopping potential","The stopping potential measures the maximum kinetic energy per unit charge of emitted electrons."],
-      ["Immediate emission","The photon model explains why emission can occur without a measurable time delay."],
-      ["Graph","A graph of maximum kinetic energy against frequency has gradient h."],
-      ["Evidence","The photoelectric effect supports the quantised energy model of light."]
+    ["x-ray-production","X-ray Production and Applications","Explain how X-rays are produced in an X-ray tube, their properties and their uses in medicine and industry.",["Photon energy E=hf","Minimum wavelength λmin=hc/eV"],[
+      ["Production","X-rays are produced when high-speed electrons strike a metal target and rapidly decelerate."],
+      ["Cathode","A heated cathode emits electrons by thermionic emission."],
+      ["Anode target","A high potential difference accelerates electrons towards a heavy metal anode target."],
+      ["Bremsstrahlung","Deceleration of electrons at the target produces a continuous X-ray spectrum."],
+      ["Characteristic lines","Inner-shell electron transitions in target atoms can produce characteristic X-ray lines."],
+      ["Penetration","X-rays penetrate soft tissue more readily than dense bone, creating contrast in radiographs."],
+      ["Diffraction","X-ray wavelengths are comparable to atomic spacings, allowing crystal structure studies."],
+      ["Shielding","Lead shielding and controlled exposure reduce unnecessary X-ray dose."],
+      ["Minimum wavelength","The minimum wavelength is associated with the maximum photon energy when an electron's kinetic energy is converted to one photon."],
+      ["Safety","X-rays are ionising radiation and exposure should follow appropriate protection procedures."]
     ]],
     ["atomic-structure-spectra","Atomic Structure and Line Spectra","Relate electron energy levels to absorption, emission and characteristic spectral lines.",["ΔE=hf"],[
       ["Energy levels","Electrons in atoms occupy allowed discrete energy levels."],
