@@ -894,3 +894,15 @@ a.today-card:hover { outline: 2px solid var(--primary); }
   .hero-stats .subject-stat{min-width:0}
 }
 @media(min-width:761px){.nav-icon{display:none}}
+
+/* Static dashboard shell: remains visible even if page scripts fail */
+.static-nav .site-header{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.static-nav .logo{margin:0;font-size:1.35rem;min-height:42px}
+.static-nav #main-nav{display:flex;flex-wrap:wrap;gap:6px}
+.static-nav #main-nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px}
+.static-nav .nav-icon{display:inline-flex;width:22px;justify-content:center}
+@media(max-width:760px){
+ .static-nav .site-header{padding:16px;gap:12px}
+ .static-nav #main-nav{display:flex!important;flex-direction:column;align-items:stretch;width:100%;gap:4px}
+ .static-nav #main-nav a{width:100%;min-height:44px;padding:9px 12px}
+}
