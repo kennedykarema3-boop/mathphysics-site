@@ -112,7 +112,7 @@
       papers.forEach(p=>{
         const btn=document.createElement("button");btn.type="button";btn.className="exam-choice";btn.dataset.paper=p.id;
         const title=document.createElement("b");title.textContent=p.paper;
-        const meta=document.createElement("span");meta.textContent=(p.duration/60)+" hours · "+p.totalMarks+" marks · "+p.questions.length+" questions";
+        const meta=document.createElement("span");meta.textContent=(p.duration===150?"2 hours 30 minutes":"2 hours")+" · "+p.totalMarks+" marks · "+p.questions.length+" questions";
         btn.append(title,meta);list.appendChild(btn);
       });
       section.appendChild(list);grid.appendChild(section);
