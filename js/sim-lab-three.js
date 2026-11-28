@@ -173,6 +173,11 @@ const instrumentLabel={ruler:"Metre rule",vernier:"Vernier calipers",micrometer:
 let recordedTrials=[],latestReading=null;
 const el=id=>document.getElementById(id);
 function currentExperiment(){return document.querySelector(".sim-list-button.active")?.dataset.id||"newton";}
+function populateAnalysisSelectors(){
+ const target=el("sim-measure-target"),axis=el("sim-graph-x");
+ if(target){const old=target.value;target.replaceChildren(new Option("Choose result quantity",""));document.querySelectorAll("#sim-results .sim-result").forEach((node,i)=>{const label=node.querySelector("span")?.textContent||("Result "+(i+1));target.add(new Option(label,String(i)));});if([...target.options].some(o=>o.value===old))target.value=old;else if(target.options.length>1)target.selectedIndex=1;}
+ if(axis){const old=axis.value;axis.replaceChildren(new Option("Choose independent variable",""));document.querySelectorAll("#sim-controls input[data-key]").forEach(input=>{const label=input.closest("label")?.querySelector("span")?.textContent||input.dataset.key;axis.add(new Option(label,input.dataset.key));});if([...axis.options].some(o=>o.value===old))axis.value=old;else if(axis.options.length>1)axis.selectedIndex=1;}
+}
 function refreshProcedure(){
  const list=el("sim-procedure-list");if(!list)return;
  list.replaceChildren(...(practicalSteps[currentExperiment()]||practicalSteps.newton).map(s=>{const li=document.createElement("li");li.textContent=s;return li;}));
@@ -203,13 +208,14 @@ function takeInstrumentReading(){
 }
 el("sim-instrument")?.addEventListener("change",e=>{el("sim-least-count").value=instrumentLeastCount[e.target.value];takeInstrumentReading();});
 el("sim-take-reading")?.addEventListener("click",takeInstrumentReading);
-el("sim-record-row")?.addEventListener("click",()=>{if(!latestReading)takeInstrumentReading();if(!latestReading)return;const settings=[...document.querySelectorAll("#sim-controls input[data-key]")].map(x=>x.dataset.key+"="+x.value).join("; ");recordedTrials.push({...latestReading,settings});renderTrials();});
+el("sim-record-row")?.addEventListener("click",()=>{if(!latestReading)takeInstrumentReading();if(!latestReading)return;const settings=[...document.querySelectorAll("#sim-controls input[data-key]")].map(x=>x.dataset.key+"="+x.value).join("; ");const axis=el("sim-graph-x"),key=axis?.value,input=[...document.querySelectorAll("#sim-controls input[data-key]")].find(x=>x.dataset.key===key);
+ recordedTrials.push({...latestReading,xValue:input?Number(input.value):recordedTrials.length+1,xLabel:input?(axis.selectedOptions[0]?.textContent||key):"Trial",settings});renderTrials();});
 el("sim-clear-data")?.addEventListener("click",()=>{recordedTrials=[];latestReading=null;renderTrials();});
 el("sim-export-data")?.addEventListener("click",()=>{const rows=[["Trial","Instrument","Indicated","Corrected","Least count","Zero error","Settings"],...recordedTrials.map((r,i)=>[i+1,r.instrument,r.observed,r.corrected,r.leastCount,r.zeroError,r.settings])];const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="physics-practical-readings.csv";a.click();URL.revokeObjectURL(a.href);});
 el("sim-download-graph")?.addEventListener("click",()=>{const a=document.createElement("a");a.download="physics-practical-graph.png";a.href=el("sim-data-graph").toDataURL("image/png");a.click();});
-const procedureObserver=new MutationObserver(()=>{refreshProcedure();recordedTrials=[];latestReading=null;renderTrials();});if(el("sim-title"))procedureObserver.observe(el("sim-title"),{childList:true,characterData:true,subtree:true});
-el("sim-controls")?.addEventListener("input",()=>{latestReading=null;});
-refreshProcedure();renderTrials();
+const procedureObserver=new MutationObserver(()=>{refreshProcedure();populateAnalysisSelectors();recordedTrials=[];latestReading=null;renderTrials();});if(el("sim-title"))procedureObserver.observe(el("sim-title"),{childList:true,characterData:true,subtree:true});
+el("sim-controls")?.addEventListener("input",()=>{latestReading=null;populateAnalysisSelectors();});\nel("sim-measure-target")?.addEventListener("change",()=>{latestReading=null;});
+refreshProcedure();populateAnalysisSelectors();renderTrials();
 
 // Drag apparatus across the laboratory bench; orbit when no apparatus is selected.
 const dragRay=new THREE.Raycaster(),dragPointer=new THREE.Vector2(),dragPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-1.15);let draggedObject=null,dragOffset=new THREE.Vector3(),dragHit=new THREE.Vector3();
