@@ -184,13 +184,15 @@ function refreshProcedure(){
  const safety=el("sim-safety-note");if(safety)safety.textContent="Safety: This model is for learning, not a replacement for a supervised physical practical. Follow school laboratory rules and wear appropriate PPE.";
 }
 function graph(){
- const c=el("sim-data-graph");if(!c)return;const g=c.getContext("2d"),w=c.width,h=c.height,p={l:78,r:25,t:25,b:55};g.clearRect(0,0,w,h);g.fillStyle="#f8fafc";g.fillRect(0,0,w,h);g.font="14px system-ui";g.fillStyle="#334155";
- for(let i=0;i<=5;i++){const y=p.t+(h-p.t-p.b)*i/5;g.strokeStyle="#d7e0e7";g.beginPath();g.moveTo(p.l,y);g.lineTo(w-p.r,y);g.stroke();g.fillText(String(5-i),42,y+5);}
- g.strokeStyle="#526575";g.beginPath();g.moveTo(p.l,p.t);g.lineTo(p.l,h-p.b);g.lineTo(w-p.r,h-p.b);g.stroke();g.fillText("Trial number",w/2-38,h-14);g.save();g.translate(18,h/2+30);g.rotate(-Math.PI/2);g.fillText("Corrected reading",0,0);g.restore();
- if(!recordedTrials.length){g.fillStyle="#64748b";g.fillText("Record trials to generate a graph",p.l+20,h/2);return;}
- const min=Math.min(0,...recordedTrials.map(r=>r.corrected)),max=Math.max(1e-9,...recordedTrials.map(r=>r.corrected)),span=Math.max(1e-9,max-min);
- recordedTrials.forEach((r,i)=>{const x=recordedTrials.length===1?(p.l+w-p.r)/2:p.l+i*(w-p.l-p.r)/(recordedTrials.length-1),y=p.t+(h-p.t-p.b)*(1-(r.corrected-min)/span);if(i){const prev=recordedTrials[i-1],px=p.l+(i-1)*(w-p.l-p.r)/(recordedTrials.length-1),py=p.t+(h-p.t-p.b)*(1-(prev.corrected-min)/span);g.strokeStyle="#1976b8";g.lineWidth=2;g.beginPath();g.moveTo(px,py);g.lineTo(x,y);g.stroke();}g.fillStyle="#1976b8";g.beginPath();g.arc(x,y,6,0,Math.PI*2);g.fill();});
- const cap=el("sim-graph-caption");if(cap)cap.textContent=recordedTrials.length+" trial(s). Corrected reading plotted against trial number; use experiment-specific axes for formal analysis.";
+ const canvas=el("sim-data-graph");if(!canvas)return;const g=canvas.getContext("2d"),w=canvas.width,h=canvas.height,p={l:82,r:25,t:25,b:58};
+ g.clearRect(0,0,w,h);g.fillStyle="#f8fafc";g.fillRect(0,0,w,h);g.font="13px system-ui";g.fillStyle="#334155";
+ if(!recordedTrials.length){g.fillText("Record trials to generate a graph",p.l+20,h/2);return;}
+ const xs=recordedTrials.map(r=>r.xValue),ys=recordedTrials.map(r=>r.corrected),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(0,...ys),ymax=Math.max(...ys),xspan=Math.max(1e-9,xmax-xmin),yspan=Math.max(1e-9,ymax-ymin);
+ for(let i=0;i<=5;i++){const y=p.t+(h-p.t-p.b)*i/5,val=ymax-yspan*i/5;g.strokeStyle="#d7e0e7";g.beginPath();g.moveTo(p.l,y);g.lineTo(w-p.r,y);g.stroke();g.fillText(val.toPrecision(3),12,y+4);}
+ g.strokeStyle="#526575";g.beginPath();g.moveTo(p.l,p.t);g.lineTo(p.l,h-p.b);g.lineTo(w-p.r,h-p.b);g.stroke();
+ const xLabel=recordedTrials[0].xLabel||"Trial";g.fillText(xLabel,w/2-35,h-14);g.save();g.translate(18,h/2+30);g.rotate(-Math.PI/2);g.fillText(recordedTrials[0].quantity||"Corrected reading",0,0);g.restore();
+ recordedTrials.forEach((r,i)=>{const x=p.l+(r.xValue-xmin)/xspan*(w-p.l-p.r),y=p.t+(1-(r.corrected-ymin)/yspan)*(h-p.t-p.b);if(i){const q=recordedTrials[i-1],px=p.l+(q.xValue-xmin)/xspan*(w-p.l-p.r),py=p.t+(1-(q.corrected-ymin)/yspan)*(h-p.t-p.b);g.strokeStyle="#1976b8";g.lineWidth=2;g.beginPath();g.moveTo(px,py);g.lineTo(x,y);g.stroke();}g.fillStyle="#1976b8";g.beginPath();g.arc(x,y,6,0,Math.PI*2);g.fill();});
+ const cap=el("sim-graph-caption");if(cap)cap.textContent=recordedTrials.length+" trial(s). X-axis: "+xLabel+". Y-axis: corrected "+(recordedTrials[0].quantity||"reading")+". Check units and vary one independent variable at a time.";
 }
 function renderTrials(){
  const body=el("sim-data-body");if(!body)return;body.replaceChildren();
@@ -198,13 +200,15 @@ function renderTrials(){
  recordedTrials.forEach((r,i)=>{const tr=document.createElement("tr");[i+1,r.instrument,r.observed.toFixed(5),r.corrected.toFixed(5),r.leastCount,r.settings].forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});body.append(tr);});graph();
 }
 function getModelReading(){
- const text=el("sim-results")?.querySelector(".sim-result")?.innerText||"",m=text.replace(/,/g,"").match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/i);return m?Number(m[0]):null;
+ const index=Number(el("sim-measure-target")?.value||0),node=el("sim-results")?.querySelectorAll(".sim-result")[index];
+ const text=node?.querySelector("strong")?.textContent||"",m=text.replace(/,/g,"").match(/-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?/i);return m?Number(m[0]):null;
 }
 function takeInstrumentReading(){
- const raw=getModelReading(),out=el("sim-instrument-reading");if(raw===null){out.textContent="No numerical result is available.";return;}
+ const raw=getModelReading(),out=el("sim-instrument-reading");if(raw===null){out.textContent="Choose a result quantity with a numerical value.";return;}
  const lc=Math.max(.000001,Number(el("sim-least-count").value)||.001),zero=Number(el("sim-zero-error").value)||0,observed=Math.round(raw/lc)*lc,corrected=observed-zero;
- latestReading={raw,observed,corrected,leastCount:lc,zeroError:zero,instrument:instrumentLabel[el("sim-instrument").value]};
- out.textContent="Simulated indication: "+observed.toFixed(5)+"; zero correction: "+(-zero).toFixed(5)+"; corrected reading: "+corrected.toFixed(5)+". Resolution: "+lc+". Derived from model output, not a physical sensor.";
+ const quantity=el("sim-measure-target")?.selectedOptions[0]?.textContent||"Selected result";
+ latestReading={raw,observed,corrected,leastCount:lc,zeroError:zero,instrument:instrumentLabel[el("sim-instrument").value],quantity};
+ out.textContent=quantity+" · simulated indication: "+observed.toFixed(5)+"; zero correction: "+(-zero).toFixed(5)+"; corrected reading: "+corrected.toFixed(5)+". Resolution: "+lc+". This is a quantised model output, not a physical sensor reading. Ensure the instrument and units suit the selected quantity.";
 }
 el("sim-instrument")?.addEventListener("change",e=>{el("sim-least-count").value=instrumentLeastCount[e.target.value];takeInstrumentReading();});
 el("sim-take-reading")?.addEventListener("click",takeInstrumentReading);
