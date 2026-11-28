@@ -7,6 +7,8 @@ const grid = document.getElementById("topic-grid");
 const emptyMsg = document.getElementById("empty");
 const searchBox = document.getElementById("search");
 const filterButtons = document.querySelectorAll(".filter");
+const topicBrowser = document.getElementById("topic-browser");
+const subjectHeading = document.getElementById("selected-subject-heading");
 
 let activeSubject = "All";
 
@@ -49,23 +51,34 @@ function renderTopics() {
 }
 
 function renderStats() {
-  const progress = loadProgress();
   const subjects = ["Mathematics", "Physics"];
   document.getElementById("hero-stats").innerHTML = subjects.map(function (subject) {
     const topics = TOPICS.filter(function (t) { return t.subject === subject; });
     const questionCount = topics.reduce(function (sum, topic) { return sum + (topic.quiz || []).length; }, 0);
-    const attempted = topics.filter(function (topic) { return progress[topic.id]; }).length;
     const subjectClassName = subject === "Mathematics" ? "maths" : "physics";
     return `
-      <section class="subject-stat ${subjectClassName}">
+      <button type="button" class="subject-stat ${subjectClassName}" data-open-subject="${subject}">
         <h2>${subject}</h2>
         <div class="subject-stat-values">
-          <div><b>${topics.length}</b><span>Topics</span></div>
           <div><b>${questionCount.toLocaleString()}</b><span>Questions</span></div>
         </div>
-        <small>${attempted} of ${topics.length} topics attempted</small>
-      </section>`;
+        <span class="subject-open-label">View topics →</span>
+      </button>`;
   }).join("");
+
+  document.querySelectorAll("[data-open-subject]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      activeSubject = button.dataset.openSubject;
+      filterButtons.forEach(function (filter) {
+        const selected = filter.dataset.subject === activeSubject;
+        filter.classList.toggle("active", selected);
+      });
+      subjectHeading.textContent = activeSubject + " topics";
+      topicBrowser.hidden = false;
+      renderTopics();
+      topicBrowser.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 }
 
 /* "Today" panel: study streak, this week, continue, quick practice */
@@ -115,6 +128,15 @@ filterButtons.forEach(function (button) {
 
 searchBox.addEventListener("input", renderTopics);
 
+const backToSubjects = document.getElementById("back-to-subjects");
+backToSubjects.addEventListener("click", function () {
+  topicBrowser.hidden = true;
+  searchBox.value = "";
+  activeSubject = "All";
+  filterButtons.forEach(function (filter) { filter.classList.toggle("active", filter.dataset.subject === "All"); });
+  renderTopics();
+});
+
 renderStats();
 renderToday();
-renderTopics();
+topicBrowser.hidden = true;
