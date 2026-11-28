@@ -63,21 +63,29 @@
     "js/advanced-topic-pack.js"
   ];
   var index = 0;
+  function whenIdle(callback) {
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(callback, { timeout: 12000 });
+    } else {
+      window.setTimeout(callback, 1800);
+    }
+  }
   function loadNext() {
     if (index >= packs.length) return;
     var script = document.createElement("script");
     script.src = packs[index++];
     script.onload = function () {
       document.dispatchEvent(new CustomEvent("mph:topics-updated"));
-      window.setTimeout(loadNext, 80);
+      whenIdle(loadNext);
     };
     script.onerror = function () {
       console.error("Could not load supplementary content:", script.src);
-      window.setTimeout(loadNext, 80);
+      whenIdle(loadNext);
     };
     document.body.appendChild(script);
   }
-  window.setTimeout(loadNext, 0);
+  /* Give the browser time to paint and accept clicks before parsing large packs. */
+  whenIdle(loadNext);
 })();
 </script>
 </body></html>
