@@ -458,5 +458,115 @@ const PAST_PAPER_QUIZZES = [
   {label:"(b)",prompt:"Explain why a knife is sharpened to a thin edge before it is used to cut food.",marks:6,scheme:["A thin edge has a small contact area (2).","For the same force, pressure = F / A is increased (2).","so the knife cuts through the food more easily (2)."],answer:"Small area gives high pressure for the same force."},
   {label:"(c)",prompt:"A block of metal of mass 2.7 kg has a volume of 1.0 × 10⁻³ m³. (i) Calculate its density. (ii) State whether it sinks in water. (iii) Calculate the weight of water displaced when the block is fully submerged. (Density of water = 1,000 kg/m³.)",marks:8,scheme:["(i) Density = mass / volume (1).","(i) = 2.7 / 0.001 = 2,700 kg/m³ (2).","(ii) 2,700 > 1,000, so it sinks (2).","(iii) Weight of water displaced = ρVg (1).","(iii) = 1,000 × 0.001 × 10 = 10 N (2)."],answer:"(i) 2,700 kg/m³; (ii) it sinks; (iii) 10 N."}
  ]}
+]},
+{
+ id:"math-2022-p1",year:2022,subject:"Mathematics",paper:"Paper 1",duration:150,totalMarks:100,
+ instructions:["Answer ALL questions.","Show all working clearly. Unsupported answers may not earn full marks.","Give fractions in their lowest terms unless told otherwise."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"Evaluate (2/3 + 1/4) × 3 3/5 ÷ 1 1/2, giving your answer as a fraction in its lowest terms.",marks:8,scheme:["2/3 + 1/4 = 11/12 (2).","3 3/5 = 18/5 (2).","11/12 × 18/5 = 33/10 (2).","33/10 ÷ 3/2 = 33/10 × 2/3 = 11/5 (2)."],answer:"11/5."},
+  {label:"(b)",prompt:"A trader buys 250 kg of potatoes at KSh 40 per kg. He loses 12% of them through spoilage and sells the rest at KSh 55 per kg. Calculate his profit.",marks:6,scheme:["Cost price = 250 × 40 = KSh 10,000 (2).","Spoilage = 12% of 250 = 30 kg, so 220 kg is sold (2).","Profit = 220 × 55 − 10,000 = KSh 2,100 (2)."],answer:"KSh 2,100."},
+  {label:"(c)",prompt:"Without using a calculator, evaluate 5⁻¹ × 25^(3/2).",marks:6,scheme:["5⁻¹ = 1/5 (2).","25^(3/2) = 5³ = 125 (2).","1/5 × 125 = 25 (2)."],answer:"25."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"Solve the simultaneous equations 2x + y = 11 and 3x − 2y = 6.",marks:8,scheme:["y = 11 − 2x (2).","3x − 2(11 − 2x) = 6 (2).","7x = 28, so x = 4 (2).","y = 3 (2)."],answer:"x = 4, y = 3."},
+  {label:"(b)",prompt:"Solve the inequality (2x − 1)/3 ≥ (x + 4)/2.",marks:6,scheme:["Multiply every term by 6: 2(2x − 1) ≥ 3(x + 4) (2).","4x − 2 ≥ 3x + 12 (2).","x ≥ 14 (2)."],answer:"x ≥ 14."},
+  {label:"(c)",prompt:"Factorise completely 6x² + 7x − 3.",marks:6,scheme:["Find two numbers with product −18 and sum 7: 9 and −2 (2).","Split the middle term: 6x² + 9x − 2x − 3 (2).","(3x − 1)(2x + 3) (2)."],answer:"(3x − 1)(2x + 3)."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"A rectangular field measures 45 m by 28 m. Calculate its area in hectares. (1 hectare = 10,000 m².)",marks:6,scheme:["Area = 45 × 28 = 1,260 m² (2).","1 hectare = 10,000 m² (2).","Area = 0.126 hectares (2)."],answer:"0.126 hectares."},
+  {label:"(b)",prompt:"Two sides of a triangle are 8 cm and 11 cm, and the angle between them is 40°. Calculate the area of the triangle, correct to 1 decimal place.",marks:7,scheme:["Area = ½ab sin C (2).","= ½ × 8 × 11 × sin 40° (3).","= 28.3 cm² (2)."],answer:"28.3 cm²."},
+  {label:"(c)",prompt:"A cone has a perpendicular height of 12 cm and a base radius of 5 cm. Calculate its volume. Use π = 22/7.",marks:7,scheme:["Volume = 1/3 πr²h (2).","= 1/3 × 22/7 × 5² × 12 (3).","= 314.3 cm³ (2)."],answer:"314.3 cm³."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"A box contains 4 white balls and 6 black balls. A ball is drawn, its colour noted, and replaced, then a second ball is drawn. Find the probability that the two balls are different colours.",marks:7,scheme:["P(white then black) = 0.4 × 0.6 (2).","P(black then white) = 0.6 × 0.4 (2).","Total = 0.48 = 12/25 (3)."],answer:"12/25."},
+  {label:"(b)",prompt:"The masses, in kg, of six bags of maize are 52, 48, 55, 50, 53 and 48. Calculate the mean and the median, and state the range.",marks:7,scheme:["Sum = 306, so mean = 306 ÷ 6 = 51 kg (2).","Ordered: 48, 48, 50, 52, 53, 55, so median = (50 + 52) ÷ 2 = 51 kg (2).","Range = 55 − 48 = 7 kg (1)."],answer:"Mean = 51 kg; median = 51 kg; range = 7 kg."},
+  {label:"(c)",prompt:"In a pie chart representing 60 pupils, the sector for football has an angle of 120°. Calculate the number of pupils who chose football.",marks:6,scheme:["Fraction = 120/360 (2).","Number = 120/360 × 60 (2).","= 20 pupils (2)."],answer:"20 pupils."}
+ ]},
+ {number:5,marks:20,parts:[
+  {label:"(a)",prompt:"Find the gradient of the line through A(−3, 5) and B(1, −3), and state whether the line is increasing or decreasing.",marks:6,scheme:["Gradient = (−3 − 5) / (1 + 3) (2).","= −8 / 4 = −2 (2).","The gradient is negative, so the line is decreasing (2)."],answer:"Gradient = −2; decreasing."},
+  {label:"(b)",prompt:"Solve x² − 4x − 7 = 0, giving your answers correct to 2 decimal places.",marks:7,scheme:["Use x = (−b ± √(b² − 4ac)) / 2a (2).","√(16 + 28) = √44 = 6.63 (2).","x = (4 ± 6.63) / 2 (2).","x = 5.32 or x = −1.32 (1)."],answer:"x = 5.32 or x = −1.32."},
+  {label:"(c)",prompt:"P = {1, 2, 3, 4, 5, 6} and Q = {2, 4, 6, 8}. Find (i) P ∩ Q, (ii) P ∪ Q and (iii) n(P ∪ Q).",marks:7,scheme:["P ∩ Q = {2, 4, 6} (2).","P ∪ Q = {1, 2, 3, 4, 5, 6, 8} (3).","n(P ∪ Q) = 7 (2)."],answer:"P ∩ Q = {2, 4, 6}; P ∪ Q = {1, 2, 3, 4, 5, 6, 8}; n = 7."}
+ ]}
+]},
+{
+ id:"math-2022-p2",year:2022,subject:"Mathematics",paper:"Paper 2",duration:150,totalMarks:100,
+ instructions:["Answer ALL questions.","Show all working clearly. Give exact answers where appropriate.","Diagrams are not drawn to scale."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"Differentiate y = 7x² − 4x³ + 3x − 2 with respect to x.",marks:4,scheme:["14x (1).","−12x² (1).","+3 (1).","The constant term becomes 0 (1)."],answer:"dy/dx = 14x − 12x² + 3."},
+  {label:"(b)",prompt:"Find the equation of the tangent to the curve y = x³ − 2x² + 4 at the point where x = 2.",marks:8,scheme:["dy/dx = 3x² − 4x (2).","At x = 2, the gradient is 4 (2).","At x = 2, y = 4 (2).","Tangent: y − 4 = 4(x − 2), so y = 4x − 4 (2)."],answer:"y = 4x − 4."},
+  {label:"(c)",prompt:"A rectangular garden has an area of 64 m². Find its minimum possible perimeter.",marks:8,scheme:["Let the length be L, so the width is 64 / L (2).","Perimeter P = 2L + 128 / L (2).","dP/dL = 2 − 128 / L² = 0, so L = 8 (2).","Minimum perimeter = 32 m (2)."],answer:"32 m."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"Solve 2cos²θ − cosθ − 1 = 0 for 0° ≤ θ ≤ 360°.",marks:6,scheme:["Factorise: (2cosθ + 1)(cosθ − 1) = 0 (2).","cosθ = −1/2 gives θ = 120° and 240° (2).","cosθ = 1 gives θ = 0° and 360° (2)."],answer:"θ = 0°, 120°, 240°, 360°."},
+  {label:"(b)",prompt:"The angle of depression of a boat from the top of a 40 m cliff is 28°. Calculate the horizontal distance from the foot of the cliff to the boat, correct to 1 decimal place.",marks:7,scheme:["The angle of elevation from the boat is also 28° (1).","tan 28° = 40 / d (3).","d = 75.2 m (3)."],answer:"75.2 m."},
+  {label:"(c)",prompt:"In triangle ABC, CA = 8 cm, CB = 5 cm and angle ACB = 60°. Calculate the length of AB.",marks:7,scheme:["AB² = 8² + 5² − 2 × 8 × 5 × cos 60° (2).","= 64 + 25 − 40 (2).","= 49 (1).","AB = 7 cm (2)."],answer:"7 cm."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"Vectors a = (1, 4) and b = (3, −2). Find the scalar product a · b.",marks:6,scheme:["a · b = 1 × 3 + 4 × (−2) (3).","a · b = −5 (3)."],answer:"−5."},
+  {label:"(b)",prompt:"Matrices M = [[2, 3], [1, 4]] and N = [[1, 0], [2, −1]] are given. Find the product MN.",marks:6,scheme:["First row: (2 × 1 + 3 × 2), (2 × 0 + 3 × (−1)) (3).","Second row: (1 × 1 + 4 × 2), (1 × 0 + 4 × (−1)) (3)."],answer:"MN = [[8, −3], [9, −4]]."},
+  {label:"(c)",prompt:"The matrix T = [[0, −1], [1, 0]] transforms points. (i) Find the image of P(3, 2). (ii) Describe the transformation fully.",marks:8,scheme:["Image = T(3, 2) = (0 × 3 − 1 × 2, 1 × 3 + 0 × 2) (4).","Image of P is (−2, 3) (2).","Transformation: rotation through 90° anticlockwise about the origin (2)."],answer:"(i) (−2, 3); (ii) rotation of 90° anticlockwise about the origin."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"Given log 2 = 0.3010 and log 7 = 0.8451, find log 14 and log 28.",marks:6,scheme:["log 14 = log 2 + log 7 (2).","= 1.1461 (1).","log 28 = 2 log 2 + log 7 (2).","= 1.4471 (1)."],answer:"log 14 = 1.1461; log 28 = 1.4471."},
+  {label:"(b)",prompt:"Solve 3^(2x − 1) = 27.",marks:7,scheme:["27 = 3³ (3).","Equate the indices: 2x − 1 = 3 (2).","x = 2 (2)."],answer:"x = 2."},
+  {label:"(c)",prompt:"The third term of an arithmetic sequence is 11 and the seventh term is 27. Find the first term and the common difference.",marks:7,scheme:["a + 2d = 11 (2).","a + 6d = 27 (2).","4d = 16, so d = 4 (2).","a = 3 (1)."],answer:"a = 3; d = 4."}
+ ]},
+ {number:5,marks:20,parts:[
+  {label:"(a)",prompt:"A deposit of KSh 60,000 earns 9% per annum compound interest. Calculate the amount after 2 years, to the nearest shilling.",marks:8,scheme:["A = P(1 + r/100)ⁿ (2).","1.09² = 1.1881 (2).","A = 60,000 × 1.1881 (2).","A = KSh 71,286 (2)."],answer:"KSh 71,286."},
+  {label:"(b)",prompt:"An item is sold for KSh 6,900 at a profit of 15%. Find its cost price.",marks:6,scheme:["Selling price = 115% of cost price (2).","Cost price = 6,900 ÷ 1.15 (2).","= KSh 6,000 (2)."],answer:"KSh 6,000."},
+  {label:"(c)",prompt:"A train travels 240 km at 80 km/h and then 150 km at 100 km/h. Calculate its average speed for the whole journey, correct to 1 decimal place.",marks:6,scheme:["Total time = 240 / 80 + 150 / 100 = 3 + 1.5 = 4.5 hours (2).","Total distance = 390 km (2).","Average speed = 390 ÷ 4.5 = 86.7 km/h (2)."],answer:"86.7 km/h."}
+ ]}
+]},
+{
+ id:"phy-2022-p1",year:2022,subject:"Physics",paper:"Paper 1",duration:120,totalMarks:80,
+ instructions:["Answer ALL questions.","Show all working and state units clearly.","Take g = 10 m/s² where needed."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"A van of mass 800 kg accelerates uniformly from rest at 1.5 m/s². Calculate the resultant force on the van and the distance it travels in 4 seconds.",marks:6,scheme:["F = ma (2).","F = 800 × 1.5 = 1,200 N (1).","s = ½at² (2).","s = 12 m (1)."],answer:"F = 1,200 N; s = 12 m."},
+  {label:"(b)",prompt:"A 0.5 kg ball is dropped from rest from a height of 5 m. Calculate its speed just before it hits the ground and its kinetic energy at that moment.",marks:6,scheme:["v² = 2gh (2).","v = 10 m/s (1).","KE = ½mv² (2).","KE = 25 J (1)."],answer:"v = 10 m/s; KE = 25 J."},
+  {label:"(c)",prompt:"(i) A 2 kg block moving at 5 m/s strikes a stationary 3 kg block. Calculate the momentum before the collision. (ii) The blocks stick together after the collision. Calculate their common velocity. (iii) Name the principle used to find the velocity.",marks:8,scheme:["(i) Momentum = 2 × 5 = 10 kg m/s (2).","(ii) Total mass = 5 kg (1).","(ii) v = 10 / 5 (2).","(ii) v = 2 m/s (1).","(iii) The principle of conservation of momentum (2)."],answer:"(i) 10 kg m/s; (ii) 2 m/s; (iii) conservation of momentum."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"A spring obeys Hooke's law. A force of 15 N extends it by 6 cm. Calculate the spring constant, and the energy stored when a force of 25 N is applied.",marks:6,scheme:["k = F / x (2).","k = 250 N/m (1).","E = ½Fx (2).","E = 1.25 J (1)."],answer:"k = 250 N/m; E = 1.25 J."},
+  {label:"(b)",prompt:"A heater of power 1,500 W operates for 4 hours. Calculate the energy used in kWh and in joules.",marks:6,scheme:["E = P × t (2).","E = 1.5 × 4 = 6 kWh (2).","6 × 3.6 × 10⁶ = 2.16 × 10⁷ J (2)."],answer:"6 kWh; 2.16 × 10⁷ J."},
+  {label:"(c)",prompt:"(a) Define power. (b) A crane lifts a 500 kg load through 12 m in 20 seconds. Calculate the work done and the power output. (c) The crane's input power is 4,000 W. Calculate its efficiency.",marks:8,scheme:["(a) Power is the rate of doing work, or of transferring energy (2).","(b) Work done = mgh = 500 × 10 × 12 = 60,000 J (2).","(b) Power output = 60,000 / 20 = 3,000 W (2).","(c) Efficiency = 3,000 / 4,000 × 100 = 75% (2)."],answer:"(a) Rate of doing work; (b) 60,000 J and 3,000 W; (c) 75%."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"Resistors of 6 Ω, 3 Ω and 2 Ω are connected in series across a 22 V supply. Calculate the total resistance and the current.",marks:6,scheme:["R = 6 + 3 + 2 = 11 Ω (3).","I = V / R = 22 / 11 (2).","I = 2 A (1)."],answer:"R = 11 Ω; I = 2 A."},
+  {label:"(b)",prompt:"Two identical 10 Ω resistors are connected (i) in series and (ii) in parallel across a 12 V supply. Calculate the total current in each case.",marks:6,scheme:["(i) Series: R = 20 Ω, I = 12 / 20 = 0.6 A (3).","(ii) Parallel: R = 5 Ω, I = 12 / 5 = 2.4 A (3)."],answer:"(i) 0.6 A; (ii) 2.4 A."},
+  {label:"(c)",prompt:"(a) State Ohm's law. (b) Explain why the resistance of a metal wire increases when it is heated. (c) State two factors that affect the resistance of a wire and how each affects it.",marks:8,scheme:["(a) At constant temperature, current is directly proportional to voltage (2).","(b) Heating makes the metal ions vibrate more (1).","(b) Electrons collide with the ions more often (1).","(b) so the resistance increases (1).","(c) Length: resistance increases with length (1).","(c) Cross-sectional area: resistance decreases as the area increases (1)."],answer:"(a) I ∝ V at constant temperature; (b) more collisions; (c) length and area."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"A sound wave travels at 330 m/s and has a wavelength of 0.5 m. Calculate its frequency.",marks:6,scheme:["v = fλ (2).","f = v / λ = 330 / 0.5 (2).","f = 660 Hz (2)."],answer:"660 Hz."},
+  {label:"(b)",prompt:"State two differences between sound waves and light waves.",marks:6,scheme:["Sound is a longitudinal wave; light is a transverse wave (2).","Sound needs a medium to travel; light can travel through a vacuum (2).","Light travels much faster than sound (2)."],answer:"Sound is longitudinal and needs a medium; light is transverse and travels through a vacuum."},
+  {label:"(c)",prompt:"A ray of light travels from water into air. The refractive index of water is 1.33. (i) Calculate the critical angle. (ii) State whether total internal reflection occurs when the angle of incidence in water is 30°.",marks:8,scheme:["(i) sin c = 1 / n (2).","(i) sin c = 1 / 1.33 = 0.752 (1).","(i) c = 48.8° (1).","(ii) 30° is less than the critical angle (2).","(ii) so the light refracts into the air and total internal reflection does not occur (2)."],answer:"(i) 48.8°; (ii) no total internal reflection at 30°."}
+ ]}
+]},
+{
+ id:"phy-2022-p2",year:2022,subject:"Physics",paper:"Paper 2",duration:120,totalMarks:80,
+ instructions:["Answer ALL questions.","Show all working and state units clearly.","Take g = 10 m/s² where needed."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"A 4 kg block of iron cools from 100°C to 40°C. The specific heat capacity of iron is 460 J/kg°C. Calculate the energy released.",marks:6,scheme:["Change in temperature = 60°C (1).","Q = mcΔθ (2).","Q = 4 × 460 × 60 = 110,400 J (3)."],answer:"110,400 J."},
+  {label:"(b)",prompt:"Calculate the energy needed to melt 0.25 kg of ice at 0°C. The specific latent heat of fusion of ice is 3.3 × 10⁵ J/kg.",marks:6,scheme:["Q = mL (3).","Q = 0.25 × 3.3 × 10⁵ (2).","Q = 82,500 J (1)."],answer:"82,500 J."},
+  {label:"(c)",prompt:"(a) Define thermal equilibrium. (b) Explain why a metal spoon feels colder than a wooden spoon at the same temperature. (c) Describe how energy is transferred through a fluid by convection.",marks:8,scheme:["(a) Two bodies at the same temperature, so there is no net flow of heat between them (2).","(b) Metal is a better conductor of heat than wood (1).","(b) so it takes heat from the hand faster (1).","(b) which makes it feel colder (1).","(c) Warm fluid expands and becomes less dense (1).","(c) It rises, and cooler, denser fluid sinks to take its place (2)."],answer:"(a) No net heat flow; (b) metal conducts heat away faster; (c) warm fluid rises and cooler fluid sinks."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"A radioactive isotope has a half-life of 5 days. A sample initially has a mass of 640 g. Calculate the mass remaining after 15 days.",marks:6,scheme:["15 ÷ 5 = 3 half-lives (2).","640 ÷ 2³ (2).","= 80 g (2)."],answer:"80 g."},
+  {label:"(b)",prompt:"Explain what is meant by ionisation, and why alpha particles are highly ionising.",marks:6,scheme:["Ionisation is the removal of electrons from atoms (2).","Alpha particles are heavy and highly charged, so they collide often with atoms (2).","so they produce many ion pairs along their path (2)."],answer:"Ionisation removes electrons; alpha particles are heavy and highly charged, so they ionise strongly."},
+  {label:"(c)",prompt:"Polonium-210 undergoes alpha decay: ²¹⁰₈₄Po → ? + ⁴₂He. (i) Calculate the mass number and atomic number of the product and name it. (ii) State what an alpha particle is. (iii) Explain why gamma emission does not change the mass number.",marks:8,scheme:["(i) Mass number = 210 − 4 = 206 (2).","(i) Atomic number = 84 − 2 = 82, which is lead, Pb (2).","(ii) An alpha particle is a helium-4 nucleus, with 2 protons and 2 neutrons (2).","(iii) Gamma rays have no mass or charge, so the nucleon and proton numbers are unchanged (2)."],answer:"(i) ²⁰⁶₈₂Pb; (ii) helium nucleus; (iii) gamma has no mass or charge."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"A straight conductor 0.4 m long carries a current of 3 A at right angles to a magnetic field of flux density 0.25 T. Calculate the force on the conductor and state the rule used to find its direction.",marks:6,scheme:["F = BIL (2).","F = 0.25 × 3 × 0.4 = 0.3 N (2).","Direction is found using Fleming's left-hand rule (2)."],answer:"0.3 N; Fleming's left-hand rule."},
+  {label:"(b)",prompt:"A transformer has 300 turns on the primary coil and 60 turns on the secondary coil. The primary voltage is 240 V and the primary current is 1.5 A. Assuming 100% efficiency, calculate the secondary voltage and current.",marks:6,scheme:["Vs = 240 × 60 / 300 (2).","Vs = 48 V (1).","Power conserved: 240 × 1.5 = 48 × Is (2).","Is = 7.5 A (1)."],answer:"48 V; 7.5 A."},
+  {label:"(c)",prompt:"(a) Explain how the split-ring commutator keeps a DC motor turning in one direction. (b) State two ways of increasing the turning effect of a motor. (c) State the role of the soft iron core in the motor.",marks:8,scheme:["(a) The commutator reverses the current direction every half turn (2).","(a) so the turning force keeps the coil rotating in the same direction (1).","(b) Increase the current (1).","(b) Increase the number of turns or the strength of the magnetic field (1).","(c) The soft iron concentrates the magnetic field (1).","(c) and increases the force on the coil; it loses its magnetism when the current stops (2)."],answer:"(a) Commutator reverses current; (b) more current or turns; (c) concentrates the field."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"A rectangular block 0.5 m by 0.2 m by 0.1 m has a mass of 15 kg. Calculate its density, and the greatest pressure it can exert on a horizontal surface.",marks:6,scheme:["Volume = 0.5 × 0.2 × 0.1 = 0.01 m³ (1).","Density = 15 / 0.01 = 1,500 kg/m³ (2).","Smallest face = 0.2 × 0.1 = 0.02 m² (1).","P = 150 / 0.02 = 7,500 Pa (2)."],answer:"1,500 kg/m³; 7,500 Pa."},
+  {label:"(b)",prompt:"Explain why a steel boat floats on water even though steel is denser than water.",marks:6,scheme:["The boat displaces a volume of water whose weight equals the boat's weight (2).","The upthrust balances the weight of the boat (2).","The average density of the boat, including the air inside, is less than that of water (2)."],answer:"The boat's average density is less than water, and upthrust balances its weight."},
+  {label:"(c)",prompt:"A 20 N load is placed 0.3 m from a fulcrum on a lever. (i) Calculate the moment of the load. (ii) Calculate the effort needed at 1.2 m from the fulcrum on the other side. (iii) State the principle of moments.",marks:8,scheme:["(i) Moment = F × d = 20 × 0.3 = 6 N m (2).","(ii) Effort × 1.2 = 6 (2).","(ii) Effort = 5 N (2).","(iii) For equilibrium, the total clockwise moment equals the total anticlockwise moment (2)."],answer:"(i) 6 N m; (ii) 5 N; (iii) principle of moments."}
+ ]}
 ]}
 ];
