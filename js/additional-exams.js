@@ -1,6 +1,6 @@
-/* 60 additional original KCSE-style timed papers: 30 Mathematics + 30 Physics.
-   Five structured questions per paper, detailed model marking points and answers.
-   These are original practice papers, not official KNEC examinations. */
+/* KCSE-format timed practice papers. Mathematics: 16 compulsory + 5 of 8 optional.
+   Physics: five Section A short-answer + five Section B structured questions.
+   Physics Paper 2 includes labelled schematic diagrams. These are original practice papers, not official KNEC exams. */
 (function () {
   "use strict";
   const fmt = n => Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
