@@ -2,7 +2,7 @@
    432 distinct numeric scenarios; generated deterministically for offline use. */
 (function(){
 "use strict";
-if(!window.TOPICS) return;
+if(typeof TOPICS==="undefined") return;
 const M="Mathematics",P="Physics";
 const fmt=n=>Number(n.toFixed(3)).toString();
 function q(stem,answer,unit,explain){
