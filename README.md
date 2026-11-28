@@ -16,7 +16,7 @@ in a browser, or in VS Code right-click `index.html` → "Open with Live Server"
 | `about.html`      | Your story and contact details (edit this!)                     |
 | `quiz.html?id=mixed` | Mixed Practice: 10 random questions from all topics          |
 | `kcse.html` | KCSE-style Mathematics and Physics objective practice: 15 questions per subject |
-| `past-papers.html` | Year-by-year timed past-paper quizzes for Mathematics and Physics, 2010–2025 |
+| `past-papers.html` | Year-by-year timed past-paper quizzes for Mathematics and Physics, 2009–2026 |
 | `past-quiz.html` | Runs one timed past-paper quiz in the app (opened from `past-papers.html`) |
 | `exam-room.html` | Timed KCSE exam room with countdown, answer booklet, auto-submit and self-marking |
 | `structured-papers.html` | Four timed structured papers with working space and self-marking schemes |

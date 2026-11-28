@@ -128,5 +128,115 @@ const PAST_PAPER_QUIZZES = [
   {label:"(c)",prompt:"Calculate the pressure at the base of a water tank that is 3 m deep. (Density of water = 1,000 kg/m³, g = 10 m/s².)",marks:3,scheme:["P = hρg (1).","= 3 × 1,000 × 10 (1).","= 30,000 Pa (1)."],answer:"30,000 Pa."},
   {label:"(d)",prompt:"A block of wood of volume 0.002 m³ has a mass of 1.2 kg. (i) Calculate its density. (ii) State and explain whether the block floats in water. (iii) Calculate the volume of water displaced when the block floats. (Density of water = 1,000 kg/m³, g = 10 m/s².)",marks:8,scheme:["(i) Density = mass / volume = 1.2 / 0.002 = 600 kg/m³ (3).","(ii) Its density is less than 1,000 kg/m³, so it floats (2).","(iii) Weight = 12 N = upthrust = ρgV (2).","(iii) V displaced = 12 / (1,000 × 10) = 0.0012 m³ (1)."],answer:"(i) 600 kg/m³; (ii) it floats; (iii) 0.0012 m³."}
  ]}
+]},
+{
+ id:"math-2026-p1",year:2026,subject:"Mathematics",paper:"Paper 1",duration:150,totalMarks:100,
+ instructions:["Answer ALL questions.","Show all working clearly. Unsupported answers may not earn full marks.","Give fractions in their lowest terms unless told otherwise."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"Simplify (2/5 + 3/10) × 4 ÷ 1.4, giving your answer as a whole number.",marks:8,scheme:["2/5 = 4/10, so 4/10 + 3/10 = 7/10 (2).","7/10 × 4 = 28/10 = 2.8 (3).","2.8 ÷ 1.4 = 2 (3)."],answer:"2."},
+  {label:"(b)",prompt:"A shopkeeper buys 40 exercise books at KSh 35 each. He sells 34 of them at KSh 50 each and cannot sell the other 6. Calculate his profit.",marks:6,scheme:["Cost price = 40 × 35 = KSh 1,400 (2).","Sales = 34 × 50 = KSh 1,700 (2).","Profit = 1,700 − 1,400 = KSh 300 (2)."],answer:"KSh 300."},
+  {label:"(c)",prompt:"Without using a calculator, evaluate (5³ × 25²) ÷ 125.",marks:6,scheme:["Write 25² as 5⁴, so the expression is 5³ × 5⁴ ÷ 5³ (2).","= 5⁴ (2).","= 625 (2)."],answer:"625."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"Solve the simultaneous equations 3x + 2y = 13 and x − y = 1.",marks:8,scheme:["x = y + 1 (2).","3(y + 1) + 2y = 13 (2).","5y = 10, so y = 2 (2).","x = 3 (2)."],answer:"x = 3, y = 2."},
+  {label:"(b)",prompt:"Solve the inequality 3(x + 2) ≥ 2x + 9.",marks:6,scheme:["Expand: 3x + 6 ≥ 2x + 9 (2).","Collect terms: x ≥ 3 (2).","Answer x ≥ 3 (2)."],answer:"x ≥ 3."},
+  {label:"(c)",prompt:"Make y the subject of the formula 2y/3 − x = 5.",marks:6,scheme:["Add x to both sides: 2y/3 = x + 5 (2).","Multiply by 3: 2y = 3x + 15 (2).","y = (3x + 15) / 2 (2)."],answer:"y = (3x + 15) / 2."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"A rectangular tank is 1.2 m long, 0.8 m wide and 0.5 m deep. Calculate its volume in litres when full. (1 m³ = 1,000 litres.)",marks:6,scheme:["Volume = l × w × h (2).","1.2 × 0.8 × 0.5 = 0.48 m³ (2).","= 480 litres (2)."],answer:"480 litres."},
+  {label:"(b)",prompt:"Triangle PQR has PQ = 9 cm, QR = 12 cm and PR = 15 cm. Show that angle PQR = 90°.",marks:7,scheme:["9² + 12² = 81 + 144 = 225 (3).","15² = 225, so the triangle satisfies Pythagoras' theorem (2).","Therefore angle PQR = 90° (2)."],answer:"Angle PQR = 90°."},
+  {label:"(c)",prompt:"The interior angle of a regular polygon is 150°. Find (i) the number of sides and (ii) the sum of all its interior angles.",marks:7,scheme:["Exterior angle = 180° − 150° = 30° (2).","Number of sides n = 360° / 30° = 12 (2).","Sum of interior angles = (12 − 2) × 180° = 1,800° (3)."],answer:"(i) 12 sides; (ii) 1,800°."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"A fair die is rolled once. Find the probability of getting (i) a prime number and (ii) a number greater than 4.",marks:7,scheme:["Prime numbers on a die: 2, 3 and 5 (2).","P(prime) = 3/6 = 1/2 (2).","P(greater than 4) = 2/6 = 1/3 (3)."],answer:"(i) 1/2; (ii) 1/3."},
+  {label:"(b)",prompt:"The number of pupils absent over five days was: Monday 4, Tuesday 6, Wednesday 3, Thursday 5 and Friday 2. Calculate the mean and the median.",marks:7,scheme:["Total = 4 + 6 + 3 + 5 + 2 = 20 (2).","Mean = 20 ÷ 5 = 4 (2).","Ordered: 2, 3, 4, 5, 6, so the median = 4 (3)."],answer:"Mean = 4; median = 4."},
+  {label:"(c)",prompt:"A pie chart shows the favourite fruits of 360 pupils. The sector for mango has an angle of 75°. Calculate the number of pupils who chose mango.",marks:6,scheme:["Fraction of pupils = 75/360 (2).","Number = 75/360 × 360 (2).","= 75 pupils (2)."],answer:"75 pupils."}
+ ]},
+ {number:5,marks:20,parts:[
+  {label:"(a)",prompt:"Points A(1, 2) and B(4, 6) lie on a straight line. (i) Find the gradient of AB. (ii) Find the equation of the line AB.",marks:6,scheme:["Gradient = (6 − 2) / (4 − 1) = 4/3 (2).","y − 2 = 4/3(x − 1) (2).","y = 4/3 x + 2/3, or 3y − 4x − 2 = 0 (2)."],answer:"(i) 4/3; (ii) y = 4/3 x + 2/3."},
+  {label:"(b)",prompt:"Given the matrix M = [[3, 1], [2, 4]], find the inverse of M.",marks:6,scheme:["Determinant = 3 × 4 − 1 × 2 = 10 (2).","Swap the leading diagonal and change the signs of the other two entries (2).","M⁻¹ = (1/10) [[4, −1], [−2, 3]] (2)."],answer:"M⁻¹ = (1/10) [[4, −1], [−2, 3]]."},
+  {label:"(c)",prompt:"Rationalise the denominator of 5 / (2 + √3) and simplify.",marks:8,scheme:["Multiply top and bottom by the conjugate 2 − √3 (2).","Denominator = 4 − 3 = 1 (3).","Answer = 10 − 5√3 (3)."],answer:"10 − 5√3."}
+ ]}
+]},
+{
+ id:"math-2026-p2",year:2026,subject:"Mathematics",paper:"Paper 2",duration:150,totalMarks:100,
+ instructions:["Answer ALL questions.","Show all working clearly. Give exact answers where appropriate.","Diagrams are not drawn to scale."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"Differentiate y = 3x⁴ − 2x³ + x − 5 with respect to x.",marks:4,scheme:["3x⁴ differentiates to 12x³ (1).","−2x³ differentiates to −6x² (1).","x differentiates to 1 (1).","The constant term becomes 0 (1)."],answer:"dy/dx = 12x³ − 6x² + 1."},
+  {label:"(b)",prompt:"A curve has equation y = x³ − 6x² + 9x + 1. Find the coordinates of its stationary points and determine the nature of each.",marks:8,scheme:["dy/dx = 3x² − 12x + 9 (2).","3(x − 1)(x − 3) = 0, so x = 1 or x = 3 (2).","At x = 1, y = 5; at x = 3, y = 1 (2).","d²y/dx² = 6x − 12: at (1, 5) it is −6 < 0, a maximum (1); at (3, 1) it is 6 > 0, a minimum (1)."],answer:"Maximum at (1, 5); minimum at (3, 1)."},
+  {label:"(c)",prompt:"A rectangle has a perimeter of 40 cm. Find the maximum possible area of the rectangle.",marks:8,scheme:["Let the length be x, so the width is 20 − x (1).","Area A = x(20 − x) = 20x − x² (2).","dA/dx = 20 − 2x = 0, so x = 10 (2).","Maximum area = 10 × 10 = 100 cm², when the rectangle is a square (3)."],answer:"100 cm²."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"Solve cos θ = −0.5 for 0° ≤ θ ≤ 360°.",marks:6,scheme:["cos⁻¹(0.5) = 60° (2).","θ = 180° − 60° = 120° (2).","θ = 180° + 60° = 240° (2)."],answer:"θ = 120° or 240°."},
+  {label:"(b)",prompt:"In triangle XYZ, XY = 8 cm, angle X = 40° and angle Y = 75°. Calculate the length of YZ, correct to 2 decimal places.",marks:7,scheme:["Angle Z = 180° − 40° − 75° = 65° (1).","Sine rule: YZ / sin 40° = XY / sin 65° (2).","YZ = 8 × sin 40° / sin 65° (2).","YZ = 5.67 cm (2)."],answer:"5.67 cm."},
+  {label:"(c)",prompt:"A ladder 6.5 m long leans against a vertical wall with its foot 2.5 m from the wall. Calculate the angle the ladder makes with the ground, correct to 1 decimal place.",marks:7,scheme:["cos θ = 2.5 / 6.5 (3).","θ = cos⁻¹(0.3846) (2).","θ = 67.4° (2)."],answer:"67.4°."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"Vectors p = (4, −2) and q = (1, 5). Find 3p + 2q.",marks:6,scheme:["3p = (12, −6) (2).","2q = (2, 10) (2).","3p + 2q = (14, 4) (2)."],answer:"(14, 4)."},
+  {label:"(b)",prompt:"Using the vectors p and q in part (a), find the magnitude of p − q in surd form.",marks:6,scheme:["p − q = (3, −7) (2).","|p − q|² = 3² + (−7)² = 58 (2).","|p − q| = √58 (2)."],answer:"√58."},
+  {label:"(c)",prompt:"Points A(2, 1), B(8, 5) and C(5, 9) are given. M is the midpoint of AB. (i) Find the coordinates of M. (ii) Find the length of CM.",marks:8,scheme:["(i) x-coordinate = (2 + 8) / 2 = 5 and y-coordinate = (1 + 5) / 2 = 3 (2).","(i) M(5, 3) (1).","(ii) CM = (5 − 5, 3 − 9) = (0, −6) (2).","(ii) |CM| = √(0² + 6²) = 6 (3)."],answer:"(i) M(5, 3); (ii) CM = 6."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"Evaluate 27^(2/3) × 9^(−1/2) without using a calculator.",marks:6,scheme:["27^(2/3) = (27^(1/3))² = 3² = 9 (3).","9^(−1/2) = 1/3 (2).","Product = 9 × 1/3 = 3 (1)."],answer:"3."},
+  {label:"(b)",prompt:"Solve log₃ x + log₃ (x − 2) = 1.",marks:7,scheme:["Combine: log₃ [x(x − 2)] = 1 (2).","x(x − 2) = 3, so x² − 2x − 3 = 0 (2).","(x − 3)(x + 1) = 0 (1).","x = 3; x = −1 is rejected because x − 2 must be positive (2)."],answer:"x = 3."},
+  {label:"(c)",prompt:"The first term of an arithmetic sequence is 7 and the common difference is 4. The sum of the first n terms is 348. Find n.",marks:7,scheme:["Sₙ = n/2 [2a + (n − 1)d] (2).","348 = n/2 (14 + 4n − 4), so 2n² + 5n = 348 (2).","2n² + 5n − 348 = (n − 12)(2n + 29) = 0 (2).","n = 12; n = −14.5 is rejected (1)."],answer:"n = 12."}
+ ]},
+ {number:5,marks:20,parts:[
+  {label:"(a)",prompt:"A loan of KSh 80,000 is repaid after 2 years with simple interest at 12% per annum. Calculate the total amount repaid.",marks:8,scheme:["Interest = PRT / 100 (2).","Interest = 80,000 × 12 × 2 / 100 (3).","Total repaid = 80,000 + 19,200 = KSh 99,200 (3)."],answer:"KSh 99,200."},
+  {label:"(b)",prompt:"KSh 50,000 is invested for 3 years at 8% per annum, compounded annually. Calculate its value after 3 years, to the nearest shilling.",marks:6,scheme:["A = P(1 + r/100)ⁿ (2).","1.08³ = 1.259712 (2).","A = 50,000 × 1.259712 = KSh 62,986 (2)."],answer:"KSh 62,986."},
+  {label:"(c)",prompt:"A dealer sells a television for KSh 27,500 at a loss of 12%. Find the cost price.",marks:6,scheme:["88% of the cost price = 27,500 (2).","Cost price = 27,500 ÷ 0.88 (2).","= KSh 31,250 (2)."],answer:"KSh 31,250."}
+ ]}
+]},
+{
+ id:"phy-2026-p1",year:2026,subject:"Physics",paper:"Paper 1",duration:120,totalMarks:80,
+ instructions:["Answer ALL questions.","Show all working and state units clearly.","Take g = 10 m/s² where needed."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"A 1,500 kg bus accelerates from rest at 2 m/s² on a level road. Calculate the resultant force on the bus and its speed after 5 seconds.",marks:6,scheme:["F = ma (2).","F = 1,500 × 2 = 3,000 N (1).","v = u + at = 0 + 2 × 5 (2).","v = 10 m/s (1)."],answer:"F = 3,000 N; v = 10 m/s."},
+  {label:"(b)",prompt:"A constant force of 12 N acts on a trolley for 4 seconds. Calculate the impulse of the force and the change in momentum of the trolley.",marks:6,scheme:["Impulse = F × t = 12 × 4 (3).","= 48 N s (1).","Change in momentum equals the impulse = 48 kg m/s (2)."],answer:"Impulse = 48 N s; change in momentum = 48 kg m/s."},
+  {label:"(c)",prompt:"A 5 kg block is pulled along a rough horizontal floor by a 30 N force. The frictional force is 8 N. (i) Calculate the resultant force. (ii) Calculate the acceleration. (iii) State the direction of the frictional force.",marks:8,scheme:["Resultant force = 30 − 8 = 22 N (3).","a = F / m = 22 / 5 (2).","a = 4.4 m/s² (1).","Friction acts opposite to the direction of motion (2)."],answer:"(i) 22 N; (ii) 4.4 m/s²; (iii) opposite to the motion."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"A 5 kg box is pushed 6 m along a horizontal floor by a 40 N force acting in the direction of motion. Calculate the work done.",marks:6,scheme:["Work done = F × d (2).","= 40 × 6 (2).","= 240 J (2)."],answer:"240 J."},
+  {label:"(b)",prompt:"A pump raises 600 kg of water through a height of 10 m in 60 seconds. Calculate (i) the work done and (ii) the power output of the pump.",marks:6,scheme:["(i) W = mgh (2).","(i) W = 600 × 10 × 10 = 60,000 J (1).","(ii) P = W / t (2).","(ii) P = 60,000 / 60 = 1,000 W (1)."],answer:"(i) 60,000 J; (ii) 1,000 W."},
+  {label:"(c)",prompt:"A pendulum bob of mass 0.2 kg is released from a height of 0.5 m above its lowest point. Assuming no energy is lost, calculate (i) its potential energy at the release point and (ii) its speed at the lowest point.",marks:8,scheme:["(i) PE = mgh = 0.2 × 10 × 0.5 (2).","(i) PE = 1 J (1).","(ii) All the potential energy becomes kinetic energy, so ½mv² = 1 J (2).","(ii) v² = 10, so v = 3.16 m/s (3)."],answer:"(i) 1 J; (ii) 3.16 m/s."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"Three resistors of 4 Ω, 6 Ω and 12 Ω are connected in parallel across a 12 V battery. Calculate the total resistance and the total current from the battery.",marks:6,scheme:["1/R = 1/4 + 1/6 + 1/12 (2).","R = 2 Ω (2).","I = V / R = 12 / 2 = 6 A (2)."],answer:"R = 2 Ω; I = 6 A."},
+  {label:"(b)",prompt:"A current of 0.5 A flows through a lamp for 2 minutes. Calculate the charge that flows and the number of electrons that pass. (e = 1.6 × 10⁻¹⁹ C.)",marks:6,scheme:["Q = It (2).","Q = 0.5 × 120 = 60 C (1).","n = Q / e (2).","n = 60 / 1.6 × 10⁻¹⁹ = 3.75 × 10²⁰ electrons (1)."],answer:"60 C; 3.75 × 10²⁰ electrons."},
+  {label:"(c)",prompt:"(a) State two factors that increase the e.m.f. induced in a coil. (b) A 0.2 m wire moves at 5 m/s at right angles to a magnetic field of flux density 0.4 T. Calculate the e.m.f. induced across the wire. (c) State Lenz's law.",marks:8,scheme:["(a) More turns on the coil (1).","(a) A stronger magnetic field or faster relative motion (1).","(b) e = Blv (2).","(b) e = 0.4 × 0.2 × 5 (1).","(b) e = 0.4 V (1).","(c) The induced current flows in a direction that opposes the change producing it (2)."],answer:"(a) more turns; stronger field or faster motion; (b) 0.4 V; (c) induced current opposes the change."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"A sound wave has a frequency of 340 Hz and travels at 340 m/s in air. Calculate its wavelength.",marks:6,scheme:["λ = v / f (2).","λ = 340 / 340 (2).","λ = 1 m (2)."],answer:"1 m."},
+  {label:"(b)",prompt:"State two differences between transverse and longitudinal waves, and give one example of each.",marks:6,scheme:["Transverse: particles vibrate perpendicular to the direction of energy transfer (1).","Longitudinal: particles vibrate parallel to the direction of energy transfer (1).","Example of a transverse wave: light or water waves (2).","Example of a longitudinal wave: sound (2)."],answer:"Transverse waves vibrate at right angles to travel; longitudinal waves vibrate along it. Examples: light (transverse), sound (longitudinal)."},
+  {label:"(c)",prompt:"An object is placed 20 cm in front of a plane mirror. (i) State the distance of the image from the mirror. (ii) Give two characteristics of the image. (iii) Explain why the image is described as virtual.",marks:8,scheme:["(i) The image is 20 cm behind the mirror (2).","(ii) Upright, virtual, same size and laterally inverted: any two (4).","(iii) Light rays appear to come from the image but do not actually pass through it (2)."],answer:"(i) 20 cm behind the mirror; (ii) upright, virtual, same size, laterally inverted; (iii) rays only appear to come from it."}
+ ]}
+]},
+{
+ id:"phy-2026-p2",year:2026,subject:"Physics",paper:"Paper 2",duration:120,totalMarks:80,
+ instructions:["Answer ALL questions.","Show all working and state units clearly.","Take g = 10 m/s² where needed."],
+ questions:[
+ {number:1,marks:20,parts:[
+  {label:"(a)",prompt:"A 2 kg block of aluminium is heated from 20°C to 80°C. The specific heat capacity of aluminium is 900 J/kg°C. Calculate the energy supplied.",marks:6,scheme:["Change in temperature = 80 − 20 = 60°C (1).","Q = mcΔθ (2).","Q = 2 × 900 × 60 = 108,000 J (3)."],answer:"108,000 J."},
+  {label:"(b)",prompt:"Calculate the energy needed to change 0.5 kg of water at 100°C into steam at 100°C. The specific latent heat of vaporisation of water is 2.26 × 10⁶ J/kg.",marks:6,scheme:["Q = mL (3).","Q = 0.5 × 2.26 × 10⁶ = 1.13 × 10⁶ J (3)."],answer:"1.13 × 10⁶ J."},
+  {label:"(c)",prompt:"(a) Define specific heat capacity. (b) Explain why a sea breeze blows during the day, referring to specific heat capacity. (c) Name the energy transfer process by which hot air rises.",marks:8,scheme:["(a) The energy needed to raise the temperature of 1 kg of a substance by 1°C (2).","(b) Land has a lower specific heat capacity than water (1).","(b) so land heats up faster during the day (1).","(b) Air above the land becomes warmer and rises, and cooler air from the sea moves in (2).","(c) Convection (2)."],answer:"(a) energy to raise 1 kg by 1°C; (b) land heats faster than water, so air rises over land; (c) convection."}
+ ]},
+ {number:2,marks:20,parts:[
+  {label:"(a)",prompt:"A radioactive source has a half-life of 4 hours. Calculate the fraction of the sample remaining after 12 hours.",marks:6,scheme:["Number of half-lives = 12 ÷ 4 = 3 (2).","Fraction remaining = (1/2)³ (2).","= 1/8 (2)."],answer:"1/8."},
+  {label:"(b)",prompt:"State the nature of each of the following: alpha radiation, beta radiation and gamma radiation.",marks:6,scheme:["Alpha: a helium nucleus, which is positively charged (2).","Beta: a fast-moving electron emitted from the nucleus (2).","Gamma: electromagnetic radiation with no charge and no mass (2)."],answer:"Alpha: helium nucleus; beta: fast electron; gamma: electromagnetic wave."},
+  {label:"(c)",prompt:"(i) Complete the nuclear equation for the beta decay of carbon-14: ¹⁴₆C → ? + ⁰₋₁e. (ii) Explain why beta particles are less ionising than alpha particles but more penetrating.",marks:8,scheme:["(i) The mass number stays 14 (1).","(i) The atomic number increases from 6 to 7 (2).","(i) The element with atomic number 7 is nitrogen, N (1).","(ii) Beta particles are smaller and carry a smaller charge (1).","(ii) so they ionise less (1).","(ii) They travel further through matter, so they are more penetrating (2)."],answer:"(i) ¹⁴₇N; (ii) smaller charge means less ionisation but greater penetration."}
+ ]},
+ {number:3,marks:20,parts:[
+  {label:"(a)",prompt:"A step-down transformer has 2,000 turns on its primary coil and 100 turns on its secondary coil. The primary voltage is 4,000 V. Calculate the secondary voltage.",marks:6,scheme:["Vs / Vp = Ns / Np (2).","Vs = 4,000 × 100 / 2,000 (2).","Vs = 200 V (2)."],answer:"200 V."},
+  {label:"(b)",prompt:"Explain why high voltages are used to transmit electricity over long distances.",marks:6,scheme:["For the same power, a high voltage gives a low current (2).","Power lost in the cables is I²R, so it is reduced (2).","Less energy is wasted as heat in the cables (2)."],answer:"High voltage means low current, which reduces power lost as heat."},
+  {label:"(c)",prompt:"A 1.5 kW electric iron is used for 2 hours each day. (i) Calculate the energy used per day in kWh. (ii) Calculate the cost per day at KSh 20 per kWh. (iii) State the unit in which the electricity meter records energy.",marks:8,scheme:["(i) E = P × t (2).","(i) E = 1.5 × 2 = 3 kWh (1).","(ii) Cost = 3 × 20 (2).","(ii) Cost = KSh 60 (1).","(iii) The kilowatt-hour, kWh (2)."],answer:"(i) 3 kWh; (ii) KSh 60; (iii) kWh."}
+ ]},
+ {number:4,marks:20,parts:[
+  {label:"(a)",prompt:"A 500 N load is placed 0.4 m from a pivot. How far from the pivot, on the other side, must a 200 N weight be placed to balance the beam?",marks:6,scheme:["Anticlockwise moment = 500 × 0.4 = 200 N m (2).","Clockwise moment = 200 × d (2).","d = 200 / 200 = 1 m (2)."],answer:"1 m."},
+  {label:"(b)",prompt:"(i) Define pressure and state its SI unit. (ii) Calculate the pressure exerted by a force of 240 N acting on an area of 0.8 m².",marks:6,scheme:["(i) Pressure is force per unit area (1).","(i) Its SI unit is the pascal, Pa, or N/m² (1).","(ii) P = F / A (2).","(ii) P = 240 / 0.8 = 300 Pa (2)."],answer:"(i) Force per unit area, pascal; (ii) 300 Pa."},
+  {label:"(c)",prompt:"A stone of mass 2 kg is whirled in a horizontal circle of radius 0.5 m at a speed of 4 m/s. (i) Calculate the centripetal force. (ii) State what provides this force.",marks:8,scheme:["(i) F = mv² / r (2).","(i) F = 2 × 4² / 0.5 (2).","(i) F = 64 N (2).","(ii) The tension in the string (2)."],answer:"(i) 64 N; (ii) tension in the string."}
+ ]}
 ]}
 ];
