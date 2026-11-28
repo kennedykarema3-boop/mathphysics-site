@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timed Question Bank Exam — MathPhysics Hub</title>
+<meta name="description" content="Build a timed Mathematics or Physics practice test from the full topic question bank.">
+<link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+</head>
+<body data-page="question-exam">
+<div id="site-header"></div>
+<main class="page wide question-exam-main">
+<nav class="breadcrumb"><a href="index.html">Topics</a> › <span>Timed Question Bank Exam</span></nav>
+<section id="qe-setup" class="qe-panel">
+<p class="exam-kicker">PERSONALISED PRACTICE TEST</p>
+<h1>Build your own timed exam</h1>
+<p class="lead">Questions are randomly selected from the complete Mathematics and Physics topic bank. Each attempt uses a fresh selection and shuffled answer options.</p>
+<div class="qe-grid">
+<label>Subject<select id="qe-subject"><option value="All">Mathematics + Physics</option><option value="Mathematics">Mathematics only</option><option value="Physics">Physics only</option></select></label>
+<label>Number of questions<select id="qe-count"><option>20</option><option>40</option><option>60</option><option>100</option></select></label>
+<label>Time allowed<select id="qe-minutes"><option value="20">20 minutes</option><option value="40">40 minutes</option><option value="60" selected>60 minutes</option><option value="90">90 minutes</option><option value="120">2 hours</option></select></label>
+</div>
+<div id="qe-bank-info" class="qe-note">Preparing question bank…</div>
+<p class="muted small">Difficulty levels are not yet consistently tagged across the existing question bank. This exam therefore draws from all available questions rather than pretending to offer reliable Foundation, Standard and Challenge filters.</p>
+<label class="qe-confirm"><input type="checkbox" id="qe-ready"> I am ready to start. I understand the timer cannot be paused.</label>
+<button class="btn" id="qe-start" disabled>Start timed exam</button>
+</section>
+<section id="qe-active" class="qe-panel" hidden>
+<div class="qe-live-head"><div><p class="exam-kicker">EXAM IN PROGRESS</p><h1 id="qe-title">Timed practice</h1><p id="qe-subtitle" class="muted"></p></div><div class="qe-clock"><span>TIME REMAINING</span><strong id="qe-clock" role="timer">60:00</strong></div></div>
+<div class="exam-progress-track"><div id="qe-progress"></div></div>
+<div class="qe-question-meta"><span id="qe-position">Question 1 of 20</span><span id="qe-score">Answered: 0</span></div>
+<div id="qe-question" class="quiz-card"></div>
+<div class="qe-nav"><button class="btn btn-light" id="qe-prev" disabled>← Previous</button><button class="btn btn-light" id="qe-next">Next →</button><button class="btn btn-danger" id="qe-submit">Submit exam</button></div>
+<div id="qe-palette" class="qe-palette" aria-label="Question navigation"></div>
+</section>
+<section id="qe-results" class="qe-panel" hidden>
+<p class="exam-kicker">EXAM REPORT</p><h1>Your practice result</h1>
+<div id="qe-stats" class="exam-finish-stats"></div>
+<p id="qe-message" class="lead"></p>
+<h2>Topic performance</h2><div id="qe-topics" class="qe-topic-results"></div>
+<h2>Answer review</h2><div id="qe-review"></div>
+<div class="exam-finish-actions"><button class="btn" id="qe-again">Build another exam</button><a class="btn btn-light" href="progress.html">View study progress</a></div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script><script src="js/extra-topics.js"></script><script src="js/new-topics.js"></script><script src="js/topic-pack-2026.js"></script><script src="js/form4-topic-pack.js"></script><script src="js/extension-topic-pack.js"></script>
+<script src="js/progress.js"></script><script src="js/layout.js"></script><script src="js/question-bank-exam.js"></script>
+</body></html>
