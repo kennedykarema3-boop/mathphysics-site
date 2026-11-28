@@ -6,7 +6,8 @@ const NAV_LINKS = [
   { href: "exam-room.html", label: "Exam Room", page: "exam-room" },
   { href: "structured-papers.html", label: "Timed Exams", page: "kcse" },
   { href: "formulas.html", label: "Formula Sheet", page: "formulas" },
-  { href: "simulation.html", label: "Simulation", page: "simulation" },
+  { href: "simulation.html", label: "Projectile", page: "simulation" },
+  { href: "sim-lab.html", label: "Simulation Lab", page: "simulation" },
   { href: "progress.html", label: "My Progress", page: "progress" },
   { href: "about.html", label: "About", page: "about" }
 ];
