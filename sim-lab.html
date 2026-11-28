@@ -11,7 +11,7 @@
 <main class="page wide sim-lab">
 <nav class="breadcrumb"><a href="index.html">Topics</a> › <span>Simulation Lab</span></nav>
 <h1>Interactive Physics Simulation Lab</h1>
-<p class="lead">Explore 12 animated, perspective-rendered 3D models. Adjust experimental variables and watch the apparatus, motion, waves, rays and particles respond. Models are simplified; compare them with real laboratory measurements and safety procedures.</p>
+<p class="lead">Explore 12 animated 3D practical models. Rotate the camera, zoom in, and adjust experimental variables to inspect apparatus, motion, waves, rays and particles from different angles. Models are simplified; compare them with real laboratory measurements and safety procedures.</p>
 <div class="sim-lab-layout">
   <aside class="sim-picker-panel">
     <h2>Choose a 3D practical</h2>
@@ -20,7 +20,7 @@
   <section class="sim-workspace">
     <div class="sim-heading"><div><span class="tag physics">Physics</span><h2 id="sim-title">Newton's Second Law</h2><p id="sim-description" class="muted"></p></div></div>
     <div id="sim-controls" class="sim-control-grid"></div>
-    <div class="sim-visual-panel"><canvas id="sim-canvas" width="900" height="420" aria-label="Physics simulation visualisation"></canvas></div>
+    <div class="sim-visual-toolbar"><span><b>3D VIEW CONTROLS</b><small>Drag to rotate · scroll to zoom</small></span><div><button type="button" id="sim-view-left" aria-label="Rotate left">↶</button><button type="button" id="sim-view-right" aria-label="Rotate right">↷</button><button type="button" id="sim-view-zoom-out" aria-label="Zoom out">−</button><button type="button" id="sim-view-zoom-in" aria-label="Zoom in">+</button><button type="button" id="sim-view-reset">Reset view</button></div></div><div class="sim-visual-panel"><canvas id="sim-canvas" width="900" height="420" aria-label="Rotatable perspective 3D physics simulation. Drag to orbit and scroll to zoom."></canvas></div>
     <div id="sim-results" class="sim-result-grid" aria-live="polite"></div>
     <div class="note"><h3>Model and assumptions</h3><p id="sim-formula"></p><p id="sim-assumptions" class="muted"></p></div>
     <div class="sim-lab-actions"><button class="btn" id="sim-reset">Reset values</button><button class="btn btn-light" id="sim-random">Try a new set of values</button></div>
