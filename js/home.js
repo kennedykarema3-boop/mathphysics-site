@@ -51,22 +51,21 @@ function renderTopics() {
 }
 
 function renderStats() {
-  const subjects = ["Mathematics", "Physics"];
   const totalTopics = TOPICS.length;
   const totalQuestions = TOPICS.reduce(function (sum, topic) {
     return sum + (Array.isArray(topic.quiz) ? topic.quiz.length : 0);
   }, 0);
   const mathsTopics = TOPICS.filter(function (t) { return t.subject === "Mathematics"; });
   const physicsTopics = TOPICS.filter(function (t) { return t.subject === "Physics"; });
-  const mathsQuestions = mathsTopics.reduce(function (sum, t) { return sum + (t.quiz || []).length; }, 0);
-  const physicsQuestions = physicsTopics.reduce(function (sum, t) { return sum + (t.quiz || []).length; }, 0);
 
-  document.getElementById("hero-stats").innerHTML = `
+  const stats = document.getElementById("hero-stats");
+  stats.innerHTML = `
     <div class="dashboard-metric"><b>${totalTopics.toLocaleString()}</b><span>Available topics</span></div>
     <div class="dashboard-metric"><b>${totalQuestions.toLocaleString()}</b><span>Topic quiz questions</span></div>
-    <div class="dashboard-metric"><b>2</b><span>Core subjects</span></div>
-    <div class="dashboard-metric"><b>16</b><span>3D Physics practicals</span></div>
+    <div class="dashboard-metric"><b>${mathsTopics.length.toLocaleString()}</b><span>Mathematics topics</span></div>
+    <div class="dashboard-metric"><b>${physicsTopics.length.toLocaleString()}</b><span>Physics topics</span></div>
   `;
+  stats.setAttribute("aria-busy", "false");
 
   document.querySelectorAll("[data-open-subject]").forEach(function (button) {
     if (button.dataset.boundSubject === "1") return;
