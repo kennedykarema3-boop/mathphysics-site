@@ -65,6 +65,8 @@ structured-papers.html ──loads──> js/structured-papers.js + js/structure
 - **Content:** edit `js/data.js` and `js/extra-topics.js` and `js/new-topics.js` for lesson content; edit `js/past-papers-data.js` for year-labelled external archives; `js/exam-room.js` controls official-time timed sittings and `js/kcse-data.js` for the objective practice bank and `js/structured-papers.js` for timed structured papers. The home page, topic pages, quizzes,
   formula sheet and progress page all update automatically.
 - **Colours:** edit `:root` (light) and `[data-theme="dark"]` at the top of `css/style.css`.
+- **Dashboard and 3D lab styling:** `css/visual-upgrade.css` (loaded after `style.css` on the home and progress pages). Its colours follow the same palette variables.
+- **3D physics lab:** `js/sim-lab-three.js` (Three.js scene; loads Three.js r180 from jsDelivr). The 2D maths and readings for each practical are in `js/sim-lab.js`. Camera framing for each practical is in the `FRAMES` table of `js/sim-lab-three.js`.
 
 ## How to add a new topic
 
