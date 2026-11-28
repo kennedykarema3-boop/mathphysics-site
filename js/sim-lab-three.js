@@ -148,3 +148,72 @@ document.getElementById("sim-view-zoom-out")?.addEventListener("click",()=>{came
 const observer=new MutationObserver(()=>updateScene());observer.observe(document.getElementById("sim-title"),{childList:true,characterData:true,subtree:true});observer.observe(document.getElementById("sim-controls"),{childList:true,subtree:true});observer.observe(document.getElementById("sim-results"),{childList:true,subtree:true});
 const resize=()=>{const w=Math.max(320,host.clientWidth),h=Math.max(260,host.clientHeight||420);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(host);resize();updateScene();if(loading)loading.remove();
 function animate(){requestAnimationFrame(animate);if(playing)phase+=.016*speed;updateScene();orbit.update();renderer.render(scene,camera);}animate();
+
+// Practical procedures, calibrated simulated readings and data analysis.
+const practicalSteps={
+newton:["Level the runway and check that the trolley moves freely.","Measure trolley mass with a balance.","Apply a known resultant force and measure it.","Release from rest; time travel over a fixed distance.","Repeat while varying force but keeping mass constant.","Calculate acceleration and compare with F=ma."],
+ohm:["Connect the ammeter in series and voltmeter in parallel.","Check polarity and meter ranges before switching on.","Vary supply voltage and record current for each setting.","Allow the resistor to cool between readings if it warms.","Plot current against voltage; gradient is 1/R.","Switch off before changing circuit connections."],
+series:["Measure each resistor with the supply disconnected.","Connect in series and measure total resistance/current.","Reconnect in parallel and repeat at the same voltage.","Measure branch currents if possible.","Compare measured and calculated equivalent resistance.","Never change wiring while the supply is on."],
+wave:["Set up a steady wave source in the same medium.","Measure several wavelengths and divide by their number.","Measure frequency with a timer or source setting.","Repeat at different frequencies.","Calculate wave speed using v=fλ.","Keep electrical equipment dry near a ripple tank."],
+refraction:["Trace the transparent block on paper.","Draw a normal at the point of incidence.","Direct a narrow ray at a measured incidence angle.","Mark the incident and emergent rays.","Measure angles from the normal and calculate n=sin(i)/sin(r).","Never look directly into the ray box."],
+moments:["Balance the metre rule on a pivot.","Place a known load at a measured distance from pivot.","Add a second load until the rule is horizontal.","Measure perpendicular distances from the pivot.","Compare clockwise and anticlockwise moments.","Secure loads and do not overload the rule."],
+liquid:["Fill a transparent vessel with liquid of known density.","Measure depth below the free surface.","Measure pressure at each depth with a sensor/manometer.","Repeat at several depths with density unchanged.","Plot pressure against depth; gradient is ρg.","Read liquid levels at eye height and clean spills."],
+thermal:["Measure initial rod length and room temperature.","Set up the expansion apparatus and dial gauge.","Heat the rod uniformly by a measured temperature rise.","Wait for temperature to stabilise and record expansion.","Calculate α=ΔL/(L₀ΔT).","Use heat protection; do not touch hot metal."],
+radioactive:["Use simulated counts only; do not handle real sources.","Record initial and background count rates separately.","Take readings at equal time intervals.","Subtract background count rate.","Plot corrected count rate against time and find half-life.","Real sources require licensed supervision and shielding."],
+density:["Measure object mass using a balance.","Find volume by dimensions or water displacement.","Calculate density=m/V in consistent SI units.","Measure displaced liquid volume if required.","Compare object and fluid densities.","Keep water away from electrical balances."],
+pendulum:["Measure length from pivot to centre of bob.","Displace by a small angle and release without pushing.","Time 10–20 complete oscillations.","Repeat and calculate mean period.","Plot T² against L to test the pendulum relation.","Keep the stand stable and swing angle small."],
+hooke:["Measure spring's original length without a load.","Add known loads gradually and let spring settle.","Measure extension, not total length.","Repeat readings and find mean extension.","Plot load against extension to find spring constant.","Do not exceed elastic limit."],
+projectile:["Measure launch height and set angle with a protractor.","Set the initial speed.","Launch without changing height or angle.","Measure horizontal range to first impact.","Repeat at several angles and compare with theory.","Keep the landing area clear."],
+shm:["Measure oscillating mass and equilibrium position.","Displace a small distance and release.","Time several complete oscillations.","Repeat for different masses or spring constants.","Plot T² against mass where appropriate.","Secure support and keep spring within elastic limit."],
+calorimetry:["Measure water mass and initial temperature.","Measure heated sample mass and temperature.","Transfer sample quickly into insulated calorimeter.","Stir gently and record final stable temperature.","Apply heat lost=heat gained.","Use protection when handling hot water or metal."],
+"gas-law":["Trap a fixed mass of gas in a sealed syringe.","Record initial volume and pressure at stable temperature.","Change volume in steps and wait for pressure to stabilise.","Record pressure and volume for each setting.","Plot P against 1/V to test Boyle's law.","Do not over-pressurise the apparatus."]
+};
+const instrumentLeastCount={ruler:.001,vernier:.0001,micrometer:.00001,stopwatch:.01,ammeter:.01,voltmeter:.01,thermometer:.5,newton:.1};
+const instrumentLabel={ruler:"Metre rule",vernier:"Vernier calipers",micrometer:"Micrometer screw gauge",stopwatch:"Stopwatch",ammeter:"Ammeter",voltmeter:"Voltmeter",thermometer:"Thermometer",newton:"Newton meter"};
+let recordedTrials=[],latestReading=null;
+const el=id=>document.getElementById(id);
+function currentExperiment(){return document.querySelector(".sim-list-button.active")?.dataset.id||"newton";}
+function refreshProcedure(){
+ const list=el("sim-procedure-list");if(!list)return;
+ list.replaceChildren(...(practicalSteps[currentExperiment()]||practicalSteps.newton).map(s=>{const li=document.createElement("li");li.textContent=s;return li;}));
+ const safety=el("sim-safety-note");if(safety)safety.textContent="Safety: This model is for learning, not a replacement for a supervised physical practical. Follow school laboratory rules and wear appropriate PPE.";
+}
+function graph(){
+ const c=el("sim-data-graph");if(!c)return;const g=c.getContext("2d"),w=c.width,h=c.height,p={l:78,r:25,t:25,b:55};g.clearRect(0,0,w,h);g.fillStyle="#f8fafc";g.fillRect(0,0,w,h);g.font="14px system-ui";g.fillStyle="#334155";
+ for(let i=0;i<=5;i++){const y=p.t+(h-p.t-p.b)*i/5;g.strokeStyle="#d7e0e7";g.beginPath();g.moveTo(p.l,y);g.lineTo(w-p.r,y);g.stroke();g.fillText(String(5-i),42,y+5);}
+ g.strokeStyle="#526575";g.beginPath();g.moveTo(p.l,p.t);g.lineTo(p.l,h-p.b);g.lineTo(w-p.r,h-p.b);g.stroke();g.fillText("Trial number",w/2-38,h-14);g.save();g.translate(18,h/2+30);g.rotate(-Math.PI/2);g.fillText("Corrected reading",0,0);g.restore();
+ if(!recordedTrials.length){g.fillStyle="#64748b";g.fillText("Record trials to generate a graph",p.l+20,h/2);return;}
+ const min=Math.min(0,...recordedTrials.map(r=>r.corrected)),max=Math.max(1e-9,...recordedTrials.map(r=>r.corrected)),span=Math.max(1e-9,max-min);
+ recordedTrials.forEach((r,i)=>{const x=recordedTrials.length===1?(p.l+w-p.r)/2:p.l+i*(w-p.l-p.r)/(recordedTrials.length-1),y=p.t+(h-p.t-p.b)*(1-(r.corrected-min)/span);if(i){const prev=recordedTrials[i-1],px=p.l+(i-1)*(w-p.l-p.r)/(recordedTrials.length-1),py=p.t+(h-p.t-p.b)*(1-(prev.corrected-min)/span);g.strokeStyle="#1976b8";g.lineWidth=2;g.beginPath();g.moveTo(px,py);g.lineTo(x,y);g.stroke();}g.fillStyle="#1976b8";g.beginPath();g.arc(x,y,6,0,Math.PI*2);g.fill();});
+ const cap=el("sim-graph-caption");if(cap)cap.textContent=recordedTrials.length+" trial(s). Corrected reading plotted against trial number; use experiment-specific axes for formal analysis.";
+}
+function renderTrials(){
+ const body=el("sim-data-body");if(!body)return;body.replaceChildren();
+ if(!recordedTrials.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="No readings recorded yet.";tr.append(td);body.append(tr);graph();return;}
+ recordedTrials.forEach((r,i)=>{const tr=document.createElement("tr");[i+1,r.instrument,r.observed.toFixed(5),r.corrected.toFixed(5),r.leastCount,r.settings].forEach(v=>{const td=document.createElement("td");td.textContent=String(v);tr.append(td);});body.append(tr);});graph();
+}
+function getModelReading(){
+ const text=el("sim-results")?.querySelector(".sim-result")?.innerText||"",m=text.replace(/,/g,"").match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/i);return m?Number(m[0]):null;
+}
+function takeInstrumentReading(){
+ const raw=getModelReading(),out=el("sim-instrument-reading");if(raw===null){out.textContent="No numerical result is available.";return;}
+ const lc=Math.max(.000001,Number(el("sim-least-count").value)||.001),zero=Number(el("sim-zero-error").value)||0,observed=Math.round(raw/lc)*lc,corrected=observed-zero;
+ latestReading={raw,observed,corrected,leastCount:lc,zeroError:zero,instrument:instrumentLabel[el("sim-instrument").value]};
+ out.textContent="Simulated indication: "+observed.toFixed(5)+"; zero correction: "+(-zero).toFixed(5)+"; corrected reading: "+corrected.toFixed(5)+". Resolution: "+lc+". Derived from model output, not a physical sensor.";
+}
+el("sim-instrument")?.addEventListener("change",e=>{el("sim-least-count").value=instrumentLeastCount[e.target.value];takeInstrumentReading();});
+el("sim-take-reading")?.addEventListener("click",takeInstrumentReading);
+el("sim-record-row")?.addEventListener("click",()=>{if(!latestReading)takeInstrumentReading();if(!latestReading)return;const settings=[...document.querySelectorAll("#sim-controls input[data-key]")].map(x=>x.dataset.key+"="+x.value).join("; ");recordedTrials.push({...latestReading,settings});renderTrials();});
+el("sim-clear-data")?.addEventListener("click",()=>{recordedTrials=[];latestReading=null;renderTrials();});
+el("sim-export-data")?.addEventListener("click",()=>{const rows=[["Trial","Instrument","Indicated","Corrected","Least count","Zero error","Settings"],...recordedTrials.map((r,i)=>[i+1,r.instrument,r.observed,r.corrected,r.leastCount,r.zeroError,r.settings])];const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="physics-practical-readings.csv";a.click();URL.revokeObjectURL(a.href);});
+el("sim-download-graph")?.addEventListener("click",()=>{const a=document.createElement("a");a.download="physics-practical-graph.png";a.href=el("sim-data-graph").toDataURL("image/png");a.click();});
+const procedureObserver=new MutationObserver(()=>{refreshProcedure();recordedTrials=[];latestReading=null;renderTrials();});if(el("sim-title"))procedureObserver.observe(el("sim-title"),{childList:true,characterData:true,subtree:true});
+el("sim-controls")?.addEventListener("input",()=>{latestReading=null;});
+refreshProcedure();renderTrials();
+
+// Drag apparatus across the laboratory bench; orbit when no apparatus is selected.
+const dragRay=new THREE.Raycaster(),dragPointer=new THREE.Vector2(),dragPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-1.15);let draggedObject=null,dragOffset=new THREE.Vector3(),dragHit=new THREE.Vector3();
+renderer.domElement.addEventListener("pointerdown",e=>{const r=renderer.domElement.getBoundingClientRect();dragPointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);dragRay.setFromCamera(dragPointer,camera);const hits=dragRay.intersectObjects(root.children,true).filter(h=>!h.object.userData.billboard);if(!hits.length)return;draggedObject=hits[0].object;while(draggedObject.parent&&draggedObject.parent!==root)draggedObject=draggedObject.parent;if(!dragRay.ray.intersectPlane(dragPlane,dragHit)){draggedObject=null;return;}dragOffset.copy(draggedObject.position).sub(dragHit);orbit.enabled=false;renderer.domElement.setPointerCapture(e.pointerId);});
+renderer.domElement.addEventListener("pointermove",e=>{if(!draggedObject)return;const r=renderer.domElement.getBoundingClientRect();dragPointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);dragRay.setFromCamera(dragPointer,camera);if(dragRay.ray.intersectPlane(dragPlane,dragHit)){draggedObject.position.x=THREE.MathUtils.clamp(dragHit.x+dragOffset.x,-4,4);draggedObject.position.z=THREE.MathUtils.clamp(dragHit.z+dragOffset.z,-2,2);}});
+function stopDragging(){draggedObject=null;orbit.enabled=true;}
+renderer.domElement.addEventListener("pointerup",stopDragging);renderer.domElement.addEventListener("pointercancel",stopDragging);
