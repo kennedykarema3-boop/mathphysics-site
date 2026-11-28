@@ -8,7 +8,7 @@
    phones to download the new files.
    ========================================================= */
 
-const CACHE_NAME = "mathphysics-v12";
+const CACHE_NAME = "mathphysics-v13";
 
 // Every file the app needs to work offline
 const FILES = [
@@ -23,6 +23,7 @@ const FILES = [
   "structured-papers.html",
   "formulas.html",
   "simulation.html",
+  "sim-lab.html",
   "progress.html",
   "about.html",
   "offline.html",
@@ -31,8 +32,10 @@ const FILES = [
   "js/extra-topics.js",
   "js/new-topics.js",
   "js/topic-pack-2026.js",
+  "js/form4-topic-pack.js",
   "js/past-papers-data.js",
   "js/past-paper-quizzes.js",
+  "js/archive-practice-papers.js",
   "js/past-papers.js",
   "js/exam-room.js",
   "js/kcse-data.js",
@@ -46,6 +49,7 @@ const FILES = [
   "js/quiz.js",
   "js/formulas.js",
   "js/simulation.js",
+  "js/sim-lab.js",
   "js/progress-page.js",
   "manifest.webmanifest",
   "icons/icon.svg",
