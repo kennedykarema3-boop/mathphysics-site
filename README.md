@@ -35,8 +35,8 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v35`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v35` → `mathphysics-shell-v36`).
+The current cache is `mathphysics-shell-v40`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v40` → `mathphysics-shell-v41`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
@@ -115,6 +115,9 @@ The structured examination page loads an additional pack of 20 original practice
 
 ### Timed examination workflow updates
 
-The structured examination workflow includes per-question navigation, live answer progress, session-based draft recovery, a deadline-based countdown that continues across reloads, self-assessed exam results recorded through the existing browser progress store, and print styling that isolates the marking scheme. The KCSE 2025-reference paper pack uses 25-mark Physics Section A allocations in both Physics papers and validated regular-polygon exterior angles in Mathematics. The service-worker shell cache is currently `mathphysics-shell-v39`; increment this version when changing cached shell assets.
+The structured examination workflow includes per-question navigation, live answer progress, session-based draft recovery, a deadline-based countdown that continues across reloads, self-assessed exam results recorded through the existing browser progress store, and print styling that isolates the marking scheme. The KCSE 2025-reference paper pack uses 25-mark Physics Section A allocations in both Physics papers and validated regular-polygon exterior angles in Mathematics. The service-worker shell cache is currently `mathphysics-shell-v40`; increment this version when changing cached shell assets.
 
-The progress page and timed-exam history dashboard are also included in the offline shell cache (v39), so students can review saved exam attempts when offline after the app shell has been installed/cached.
+The progress page and timed-exam history dashboard are also included in the offline shell cache (v40), so students can review saved exam attempts when offline after the app shell has been installed/cached.
+
+
+The timed examination library now provides search plus subject and paper-number filters for the full paper collection. The latest v40 service-worker cache includes the corrected KCSE 2025-reference Physics diagrams, Mathematics Paper 2 quadratic questions, and the searchable exam-library script and styles.
