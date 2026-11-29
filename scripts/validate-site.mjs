@@ -83,6 +83,8 @@ const papers = vm.runInContext("window.EXAM_PAPERS", context) || [];
 if (!papers.some((paper) => paper.subject === "Physics" && paper.paperNumber === 3)) failures.push("The existing Physics practical paper is missing from the examination library.");
 const examPage = fs.readFileSync(path.join(root, "structured-papers.html"), "utf8");
 if (!examPage.includes("exam-library-search") || !examPage.includes("js/exam-library-filters.js")) failures.push("The timed examination page is missing its search/filter controls.");
+const examRenderer = fs.readFileSync(path.join(root, "js/structured-exam.js"), "utf8");
+if (!examRenderer.includes("q.prompt")) failures.push("The structured examination renderer does not display question scenarios.");
 const added = papers.filter((paper) => String(paper.id).startsWith("kcse25-"));
 if (added.length !== 20) failures.push("Expected 20 KCSE 2025-reference papers; found " + added.length + ".");
 for (const subject of ["Mathematics", "Physics"]) {
@@ -97,7 +99,8 @@ for (const subject of ["Mathematics", "Physics"]) {
         const marksII = sectionII.reduce((sum, q) => sum + q.marks, 0);
         if (sectionI.length !== 16 || sectionII.length !== 8 || marksI !== 50 || marksII !== 80 || paper.choiceCount !== 5 || paper.totalMarks !== 100) failures.push(paper.id + " has an invalid Mathematics structure or mark allocation.");
         if (sectionII.some((q) => q.parts.map((part) => part.label).join(",") !== "(a),(b),(c),(d)")) failures.push(paper.id + " has an incomplete Mathematics structured question.");
-        const quadraticPrompt = sectionII[1]?.parts?.[0]?.prompt || "";
+        if (sectionII.some((q) => !q.prompt)) failures.push(paper.id + " is missing a structured-question scenario.");
+        const quadraticPrompt = sectionII[1]?.prompt || "";
         const quadratic = quadraticPrompt.match(/x²−(\d+)x\+(\d+)/);
         if (!quadratic || !Number.isInteger(Math.sqrt(Number(quadratic[1]) ** 2 - 4 * Number(quadratic[2])))) failures.push(paper.id + " has a Mathematics quadratic that does not factorise cleanly.");
       } else {
@@ -107,6 +110,7 @@ for (const subject of ["Mathematics", "Physics"]) {
         const marksB = sectionB.reduce((sum, q) => sum + q.marks, 0);
         if (sectionA.length !== 14 || sectionB.length !== 5 || marksA !== 25 || marksB !== 55 || paper.totalMarks !== 80) failures.push(paper.id + " has an invalid Physics structure or mark allocation.");
         if (sectionB.some((q) => q.parts.map((part) => part.label).join(",") !== "(a),(b),(c),(d)")) failures.push(paper.id + " has an incomplete Physics Section B question.");
+        if (sectionB.some((q) => !q.prompt)) failures.push(paper.id + " is missing a Physics Section B question heading or scenario.");
         if (paperNo === 2 && sectionB.some((q) => !q.parts.some((part) => part.diagram))) failures.push(paper.id + " is missing a required Physics Paper 2 diagram.");
       }
       for (const q of paper.questions) {
