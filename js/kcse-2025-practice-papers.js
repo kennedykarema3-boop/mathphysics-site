@@ -136,7 +136,11 @@ function physicsA(seed,paperNo,index){
   ["State one factor that affects the resistance of a wire.",1,["Length / cross-sectional area / material / temperature (1)."],"Length, area, material or temperature."],
   ["Name the rule used to determine the direction of force on a current-carrying conductor in a magnetic field.",1,["Fleming's left-hand rule (1)."],"Fleming's left-hand rule."],
   ["State one use of a step-up transformer.",2,["Increases alternating voltage (1).","Valid use e.g. power transmission (1)."],"Raises voltage for efficient transmission."],
-  ["What is meant by the half-life of a radioactive substance?",2,["Time taken for half the radioactive nuclei/activity to decay (2)."],"Time for activity or undecayed nuclei to halve."]
+  ["What is meant by the half-life of a radioactive substance?",2,["Time taken for half the radioactive nuclei/activity to decay (2)."],"Time for activity or undecayed nuclei to halve."],
+  ["State one advantage of using a fuse with the correct current rating in an electrical appliance.",1,["It melts and breaks the circuit when excessive current flows (1)."],"It interrupts an over-current fault."],
+  ["State the function of a lubricant in a machine.",1,["Reduces friction and wear between moving surfaces (1)."],"Reduces friction and wear."],
+  ["State one difference between evaporation and boiling.",1,["Evaporation occurs at the surface at any temperature; boiling occurs throughout at a fixed boiling point (1)."],"Evaporation is a surface process; boiling occurs throughout the liquid."],
+  ["State the energy change in a falling object when air resistance is negligible.",1,["Gravitational potential energy changes to kinetic energy (1)."],"GPE to KE."]
  ];
  const [prompt,marks,scheme,answer]= (paperNo===1?mechanics:optics)[index% (paperNo===1?mechanics.length:optics.length)];
  return q(index+1,"A",[part("",prompt,marks,scheme,answer)],false);
@@ -214,7 +218,7 @@ function makePhysics(seed,paperNo){
  const questions=[];
  for(let i=0;i<14;i++){
   const qi=physicsA(seed+i,paperNo,i);
-  qi.number=i+1;qi.parts[0].marks=shortMarks[i];
+  qi.number=i+1;qi.parts[0].marks=shortMarks[i];qi.marks=shortMarks[i];
   questions.push(qi);
  }
  for(let i=0;i<5;i++)questions.push(physicsB(seed,paperNo,i));
