@@ -68,6 +68,7 @@ else {
     if (!fs.existsSync(path.join(root, target))) failures.push("Missing service-worker shell asset: " + item);
   }
   if (!shellPaths.includes("./js/kcse-2025-practice-papers.js")) failures.push("The KCSE 2025 practice pack is not in the offline shell.");
+  if (!shellPaths.includes("./js/exam-library-filters.js")) failures.push("The exam library filters are not in the offline shell.");
 }
 
 const context = vm.createContext({
@@ -79,6 +80,9 @@ for (const file of ["js/structured-papers.js", "js/additional-exams.js", "js/kcs
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
 }
 const papers = vm.runInContext("window.EXAM_PAPERS", context) || [];
+if (!papers.some((paper) => paper.subject === "Physics" && paper.paperNumber === 3)) failures.push("The existing Physics practical paper is missing from the examination library.");
+const examPage = fs.readFileSync(path.join(root, "structured-papers.html"), "utf8");
+if (!examPage.includes("exam-library-search") || !examPage.includes("js/exam-library-filters.js")) failures.push("The timed examination page is missing its search/filter controls.");
 const added = papers.filter((paper) => String(paper.id).startsWith("kcse25-"));
 if (added.length !== 20) failures.push("Expected 20 KCSE 2025-reference papers; found " + added.length + ".");
 for (const subject of ["Mathematics", "Physics"]) {
