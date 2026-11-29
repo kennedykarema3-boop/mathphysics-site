@@ -35,8 +35,8 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v44`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v44` → `mathphysics-shell-v45`).
+The current cache is `mathphysics-shell-v55`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v55` → `mathphysics-shell-v56`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
@@ -50,6 +50,8 @@ quiz, structured-paper and exam-room pages and their data/runner scripts.
 - **Mixed Practice** with "topics to revise" based on wrong answers.
 - **Share my score** button (phone share menu, or WhatsApp on computers).
 - Dark mode follows the phone's setting until the student picks one.
+- **Optional cloud sync (Supabase):** progress is always saved on the device. A learner who signs in on `account.html` (one-time email link, no password) also has it copied to the `learner_progress` table whenever they are online. The device and cloud copies are merged, so nothing is lost. The publishable key in `js/cloud-sync.js` is safe to publish; row-level security limits each learner to their own row. Never put the service-role key in the site.
+  - Supabase setup: run `supabase/schema.sql` in the project's SQL editor. Add the site's `account.html` address to the project's allowed redirect URLs under Authentication → URL Configuration, or sign-in links will not return to the site.
 
 ## How the files are connected
 

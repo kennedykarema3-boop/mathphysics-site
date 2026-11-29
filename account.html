@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account and sync — MathPhysics Hub</title>
+<meta name="description" content="Sign in with your email to keep your MathPhysics Hub progress across devices. Signing in is optional.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+  #account-form { display: grid; gap: 8px; max-width: 420px; margin-top: 10px; }
+  #account-form input { padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
+  #account-signed-in .btn, #account-signed-in .btn-light { margin-right: 8px; margin-top: 8px; }
+</style>
+</head>
+<body data-page="account">
+<div id="site-header"></div>
+<main class="page">
+<nav class="breadcrumb"><a href="index.html">Home</a> › <span>Account and sync</span></nav>
+<h1>Account and sync</h1>
+<p class="lead">Your progress is always saved on this device. Sign in with your email to also keep it when you use another device. Signing in is optional.</p>
+
+<section class="note" id="account-signed-out">
+<h2>Sign in with your email</h2>
+<p>We email you a one-time sign-in link. There is no password. If you are under 18, please ask a parent or guardian before signing in.</p>
+<form id="account-form" novalidate>
+<label for="account-email">Email address</label>
+<input id="account-email" type="email" autocomplete="email" required>
+<button class="btn" type="submit">Send sign-in link</button>
+</form>
+</section>
+
+<section class="note" id="account-signed-in" hidden>
+<h2>You are signed in</h2>
+<p>Signed in as <strong id="account-email-shown"></strong>.</p>
+<p id="sync-status" role="status" aria-live="polite">Waiting to sync.</p>
+<button class="btn" id="sync-now" type="button">Sync now</button>
+<button class="btn btn-light" id="sign-out" type="button">Sign out</button>
+</section>
+
+<p id="account-message" role="status" aria-live="polite"></p>
+
+<section class="note">
+<h2>What syncs</h2>
+<p>When you are signed in, quiz scores, completed topics, study streaks and recent activity are copied to your account while you are online. Practice-exam drafts, timers and the candidate details you enter stay on the device only.</p>
+</section>
+</main>
+<div id="site-footer"></div>
+<script defer src="js/data.js"></script>
+<script defer src="js/progress.js"></script>
+<script defer src="js/cloud-sync.js"></script>
+<script defer src="js/account.js"></script>
+<script defer src="js/layout.js"></script>
+</body>
+</html>

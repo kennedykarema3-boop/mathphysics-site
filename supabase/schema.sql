@@ -136,3 +136,31 @@ drop policy if exists "admin deletes files" on storage.objects;
 create policy "admin deletes files" on storage.objects
   for delete to authenticated
   using (bucket_id = 'materials' and public.is_admin());
+
+-- ---------- Learner progress (signed-in learners only) ----------
+-- One row per signed-in learner. Progress is always kept on the device too;
+-- this copy lets it follow the learner to other devices when they are online.
+create table if not exists public.learner_progress (
+  user_id    uuid primary key references auth.users(id) on delete cascade,
+  progress   jsonb not null default '{}'::jsonb check (octet_length(progress::text) <= 262144),
+  activity   jsonb not null default '{}'::jsonb check (octet_length(activity::text) <= 65536),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.learner_progress enable row level security;
+
+drop policy if exists "learners read own progress" on public.learner_progress;
+create policy "learners read own progress" on public.learner_progress
+  for select to authenticated
+  using (user_id = auth.uid());
+
+drop policy if exists "learners insert own progress" on public.learner_progress;
+create policy "learners insert own progress" on public.learner_progress
+  for insert to authenticated
+  with check (user_id = auth.uid());
+
+drop policy if exists "learners update own progress" on public.learner_progress;
+create policy "learners update own progress" on public.learner_progress
+  for update to authenticated
+  using (user_id = auth.uid())
+  with check (user_id = auth.uid());

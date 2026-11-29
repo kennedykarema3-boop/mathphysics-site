@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { href: "simulation.html", label: "Projectile Simulation", icon: "➤", page: "simulation", group: "Tools" },
   { href: "sim-lab.html", label: "Simulation Lab", icon: "⚗", page: "sim-lab", group: "Tools" },
   { href: "progress.html", label: "My Progress", icon: "▥", page: "progress", group: "Tools" },
+  { href: "account.html", label: "Account & Sync", icon: "☁", page: "account", group: "Tools" },
   { href: "about.html", label: "About", icon: "ⓘ", page: "about", group: "Tools" }
 ];
 
@@ -510,3 +511,15 @@ buildLayout();
 updateInstallUI();
 setupTermsGate();
 setupAppBackNavigation();
+
+/* The cloud sync is loaded only for learners who have signed in.
+   The account page loads it directly. */
+(function loadCloudSyncIfNeeded() {
+  if (document.body && document.body.dataset.page === "account") return;
+  let signedIn = false;
+  try { signedIn = localStorage.getItem("mathphysics-cloud-sync") === "on"; } catch (e) { signedIn = false; }
+  if (!signedIn) return;
+  const script = document.createElement("script");
+  script.src = "js/cloud-sync.js";
+  document.head.appendChild(script);
+})();
