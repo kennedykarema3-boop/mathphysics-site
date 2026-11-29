@@ -35,8 +35,8 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v43`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v43` → `mathphysics-shell-v44`).
+The current cache is `mathphysics-shell-v44`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v44` → `mathphysics-shell-v45`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
@@ -115,19 +115,22 @@ The structured examination page loads an additional pack of 20 original practice
 
 ### Timed examination workflow updates
 
-The structured examination workflow includes per-question navigation, live answer progress, session-based draft recovery, a deadline-based countdown that continues across reloads, self-assessed exam results recorded through the existing browser progress store, and print styling that isolates the marking scheme. The KCSE 2025-reference paper pack uses 25-mark Physics Section A allocations in both Physics papers and validated regular-polygon exterior angles in Mathematics. The service-worker shell cache is currently `mathphysics-shell-v43`; increment this version when changing cached shell assets.
+The structured examination workflow includes per-question navigation, live answer progress, session-based draft recovery, a deadline-based countdown that continues across reloads, self-assessed exam results recorded through the existing browser progress store, and print styling that isolates the marking scheme. The KCSE 2025-reference paper pack uses 25-mark Physics Section A allocations in both Physics papers and validated regular-polygon exterior angles in Mathematics. The service-worker shell cache is currently `mathphysics-shell-v44`; increment this version when changing cached shell assets.
 
-The progress page and timed-exam history dashboard are also included in the offline shell cache (v43), so students can review saved exam attempts when offline after the app shell has been installed/cached.
+The progress page and timed-exam history dashboard are also included in the offline shell cache (v44), so students can review saved exam attempts when offline after the app shell has been installed/cached.
 
 
-The timed examination library now provides search plus subject and paper-number filters for the full paper collection. The latest v43 service-worker cache includes the corrected KCSE 2025-reference Physics diagrams, Mathematics Paper 2 quadratic questions, and the searchable exam-library script and styles.
+The timed examination library now provides search plus subject and paper-number filters for the full paper collection. The latest v44 service-worker cache includes the corrected KCSE 2025-reference Physics diagrams, Mathematics Paper 2 quadratic questions, and the searchable exam-library script and styles.
 
 
 ### Launch readiness and automated checks
 
-The GitHub Pages deployment workflow runs `node scripts/validate-site.mjs` before publishing. The validator checks JavaScript syntax, local HTML/CSS references, the web-app manifest, service-worker shell files, and the KCSE 2025-reference practice-paper structures, question parts, diagrams and mark totals. A failed check stops deployment rather than publishing a broken release. The current service-worker shell cache is `mathphysics-shell-v43`; the full set of local pages, scripts, styles and app icons is included for first-use offline access. The 3D laboratory imports Three.js from a CDN, so its full 3D view still requires an internet connection; the non-3D fallback remains available where supported.
+The GitHub Pages deployment workflow runs `node scripts/validate-site.mjs` before publishing. The validator checks JavaScript syntax, local HTML/CSS references, the web-app manifest, service-worker shell files, and the KCSE 2025-reference practice-paper structures, question parts, diagrams and mark totals. A failed check stops deployment rather than publishing a broken release. The current service-worker shell cache is `mathphysics-shell-v44`; the full set of local pages, scripts, styles and app icons is included for first-use offline access. The 3D laboratory imports Three.js from a CDN, so its full 3D view still requires an internet connection; the non-3D fallback remains available where supported.
 
 The site footer now links to the Privacy Notice and Terms of Use. Study progress, quiz results and exam drafts are browser-local; no account-based cloud synchronisation is currently provided. See `privacy.html` for details.
 
 
 The timed examination library includes live search plus subject and paper-number filters, including the existing Physics Paper 3 practical entry. Filter controls are cached for offline use with the v42 shell.
+
+
+Structured KCSE-style question scenarios are now displayed above their parts in both the timed paper and marking review, so numerical values and context are not lost between generation and presentation. The deployment validator checks that every new Mathematics Section II and Physics Section B question includes this context.
