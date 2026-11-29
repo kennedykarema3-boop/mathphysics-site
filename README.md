@@ -66,7 +66,7 @@ structured-papers.html ──loads──> js/structured-papers.js + js/structure
   formula sheet and progress page all update automatically.
 - **Colours:** edit `:root` (light) and `[data-theme="dark"]` at the top of `css/style.css`.
 - **Dashboard and 3D lab styling:** `css/visual-upgrade.css` (loaded after `style.css` on the home and progress pages). Its colours follow the same palette variables.
-- **3D physics lab:** `js/sim-lab-three.js` (Three.js scene; loads Three.js r180 from jsDelivr). The 2D maths and readings for each practical are in `js/sim-lab.js`. Camera framing for each practical is in the `FRAMES` table of `js/sim-lab-three.js`.
+- **3D physics lab:** `js/sim-lab-three.js` (Three.js scene). Three.js r180 is bundled into `js/vendor/three-lab.min.js` (about 130 KB gzipped, served from this site so it loads quickly and is cached for offline use). Rebuild it with the command in `js/vendor/three-lab-entry.js`. The 2D maths and readings for each practical are in `js/sim-lab.js`. Camera framing for each practical is in the `FRAMES` table of `js/sim-lab-three.js`.
 
 ## How to add a new topic
 

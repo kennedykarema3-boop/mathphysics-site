@@ -1,5 +1,5 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
-import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/controls/OrbitControls.js";
+import * as THREE from "./vendor/three-lab.min.js";
+import { OrbitControls, RoomEnvironment } from "./vendor/three-lab.min.js";
 
 const host=document.getElementById("sim-three-container");
 const fallback=document.getElementById("sim-canvas");
@@ -26,8 +26,9 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.15;
 renderer.domElement.setAttribute("aria-label","Interactive 3D physics laboratory. Drag to orbit and scroll to zoom.");
 host.appendChild(renderer.domElement);
-// Image-based lighting gives the steel, glass and rubber realistic reflections.
-import("https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/environments/RoomEnvironment.js").then(({RoomEnvironment})=>{const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;pmrem.dispose();}).catch(()=>{});
+// Image-based lighting gives the steel, glass and rubber realistic reflections. It is built up front so each
+// material compiles once, with its reflections already in place.
+{const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;pmrem.dispose();}
 const orbit=new OrbitControls(camera,renderer.domElement);
 orbit.enableDamping=true;orbit.dampingFactor=.06;orbit.minDistance=5;orbit.maxDistance=22;orbit.maxPolarAngle=Math.PI*.48;orbit.target.set(0,1.25,0);
 scene.add(new THREE.HemisphereLight(0xdcecff,0x6b5947,1.2));
