@@ -31,6 +31,8 @@
   if(paper&&!submitted){event.preventDefault();event.returnValue="";}
  }
  window.addEventListener("beforeunload",guardActiveExam);
+ window.addEventListener("pagehide",persistDraft);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)persistDraft();});
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),v=s%60;return [h,m,v].map(n=>String(n).padStart(2,"0")).join(":");};
  function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
@@ -66,6 +68,7 @@
   persistDraft();
   timer=setInterval(()=>{if(submitted)return;remaining=Math.max(0,Math.ceil((deadlineAt-Date.now())/1000));byId("exam-clock").textContent=fmt(remaining);if(remaining<=300)byId("exam-clock").classList.add("time-low");if(remaining%5===0)persistDraft();if(remaining<=0){stopTimer();submit(true);}},1000);
   workspace.scrollIntoView({behavior:"smooth",block:"start"});
+  if(remaining<=0){stopTimer();submit(true);}
  }
  function submit(auto){
   if(submitted||!paper)return;
@@ -91,7 +94,6 @@
    finish.disabled=true;finish.textContent="Marking saved";
   });
   byId("print-paper").addEventListener("click",()=>{document.body.classList.add("printing-marking-scheme");window.print();});
-  window.addEventListener("afterprint",()=>document.body.classList.remove("printing-marking-scheme"));
   updateScore();
  }
  function updateScore(){
