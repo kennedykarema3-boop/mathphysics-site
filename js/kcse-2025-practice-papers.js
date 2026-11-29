@@ -73,7 +73,7 @@ function mathLong(seed,paperNo,index){
    part("(c)","Write the general formula for the inverse of a non-singular 2×2 matrix.",2,["State inverse formula correctly (2)."],"M⁻¹=1/(ad−bc)[[d,−b],[−c,a]]."),
    part("(d)","Find M⁻¹ where it exists.",3,["Interchange diagonal entries (1).","Change signs of off-diagonal entries (1).","Divide by determinant (1)."],"Apply the 2×2 inverse formula.")
   ]}),
-  ()=>({prompt:"The function f(x)=x²−"+(5+n%5)+"x+"(6+n%6)+".",parts:[
+  ()=>({prompt:"The function f(x)=x²−"+(5+n%5)+"x+"+(6+n%6)+".",parts:[
    part("(a)","Calculate f(2).",2,["Substitute x=2 (1).","Evaluate (1)."],"Substitute x=2."),
    part("(b)","Factorise f(x).",3,["Identify two factors whose product is constant term (1).","Check their sum gives coefficient of x (1).","Write factorised expression (1)."],"Factorise the quadratic expression."),
    part("(c)","Solve f(x)=0.",2,["Set each factor to zero (1).","State both roots (1)."],"Set each linear factor to zero."),
