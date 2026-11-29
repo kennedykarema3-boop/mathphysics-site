@@ -101,8 +101,8 @@ function makeMath(seed,paperNo){
  const qs=[];
  const marks=[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,5];
  for(let i=0;i<16;i++){
-  const ps=mathShort(seed+i,paperNo);
-  if(marks[i]===5)ps[0].marks=5;
+  let ps=mathShort(seed+i,paperNo);
+  if(i===15) ps=[part("(a)","A rectangular garden is "+(12+seed)+" m long and "+(7+seed)+" m wide. Calculate its perimeter.",2,["Use P=2(l+w) (1).","Substitute and evaluate in metres (1)."],"Perimeter = 2(length + width)."),part("(b)","Calculate the area of the garden and state the correct unit.",3,["Use A=lw (1).","Substitute dimensions (1).","Evaluate in m² (1)."],"Area = length × width.")];
   qs.push(q(i+1,"I",ps,false));
  }
  for(let i=0;i<8;i++)qs.push(mathLong(seed,paperNo,i));
@@ -210,7 +210,7 @@ function physicsB(seed,paperNo,index){
  return q(15+index,"B",v.parts,false);
 }
 function makePhysics(seed,paperNo){
- const shortMarks=[2,2,2,2,2,2,2,2,2,2,1,1,1,1]; // 25 marks over questions 1–14
+ const shortMarks=[2,2,2,2,2,2,2,2,2,2,2,1,1,1]; // 25 marks over questions 1–14
  const questions=[];
  for(let i=0;i<14;i++){
   const qi=physicsA(seed+i,paperNo,i);
