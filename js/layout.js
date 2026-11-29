@@ -394,7 +394,7 @@ function showInstallStep(gate, behind) {
   const card = gate.querySelector(".terms-card");
   card.innerHTML = `
     <h2 id="terms-gate-title">Welcome to MathPhysics Hub</h2>
-    <p>Add the app to your phone's home screen for quicker access. Once you have visited the site, it also keeps working offline.</p>
+    <p>Install MathPhysics Hub as an app. It opens in its own window with no browser bars, and it keeps working offline after your first visit.</p>
     <p><button class="btn" id="terms-install" type="button">⬇ Add to my phone</button></p>
     <p><button class="btn btn-light" id="terms-continue" type="button">Continue to the site</button></p>`;
   // Close the gate before installing: on iPhone the instructions are shown
@@ -403,7 +403,7 @@ function showInstallStep(gate, behind) {
   document.getElementById("terms-install").addEventListener("click", function () {
     closeGate(gate, behind);
     if (canInstall()) startInstall();
-    else showToast("To install, open your browser menu and choose Install app or Add to Home screen.", null, null);
+    else showToast("To get the full app (its own window, no browser bars), open the browser menu (⋮) and choose Install app. If you already added a shortcut, remove it first.", null, null);
   });
   document.getElementById("terms-continue").addEventListener("click", function () {
     closeGate(gate, behind);
