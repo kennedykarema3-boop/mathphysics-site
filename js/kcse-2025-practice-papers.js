@@ -147,7 +147,7 @@ function physicsA(seed,paperNo,index){
   ["State the energy change in a falling object when air resistance is negligible.",1,["Gravitational potential energy changes to kinetic energy (1)."],"GPE to KE."]
  ];
  const [prompt,marks,scheme,answer]= (paperNo===1?mechanics:optics)[index% (paperNo===1?mechanics.length:optics.length)];
- return q(index+1,"A",[part("(a)",prompt,marks,scheme,answer,index===0?diagrams.vernier:null)],false);
+ return q(index+1,"A",[part("(a)",prompt,marks,scheme,answer,index===0?(paperNo===1?diagrams.vernier:diagrams.ray):null)],false);
 }
 function physicsB(seed,paperNo,index){
  const n=seed*11+index*5+paperNo, m=2+n%6, u=3+n%5, finalV=u+4+n%7, t=2+n%4, R=3+n%6, I=2+n%4, V=R*I, freq=2+n%6, lam=(0.4+0.2*(n%5)), temp=20+5*(n%8);
