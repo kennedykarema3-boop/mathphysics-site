@@ -378,9 +378,9 @@ function setupTermsGate() {
   checkbox.addEventListener("change", function () { accept.disabled = !checkbox.checked; });
   accept.addEventListener("click", function () {
     storeSet(TERMS_KEY, TERMS_VERSION);
-    // New members who can install the app see one more step; everyone else goes straight in.
-    if (canInstall()) showInstallStep(gate, behind);
-    else closeGate(gate, behind);
+    // New members see one install step, unless the app is already installed.
+    if (isInstalled()) closeGate(gate, behind);
+    else showInstallStep(gate, behind);
   });
   checkbox.focus();
 }
@@ -398,10 +398,12 @@ function showInstallStep(gate, behind) {
     <p><button class="btn" id="terms-install" type="button">⬇ Add to my phone</button></p>
     <p><button class="btn btn-light" id="terms-continue" type="button">Continue to the site</button></p>`;
   // Close the gate before installing: on iPhone the instructions are shown
-  // in a dialog that must not be blocked by the agreement screen.
+  // in a dialog that must not be blocked by the agreement screen. Browsers
+  // that cannot install from the page get a short hint instead.
   document.getElementById("terms-install").addEventListener("click", function () {
     closeGate(gate, behind);
-    startInstall();
+    if (canInstall()) startInstall();
+    else showToast("To install, open your browser menu and choose Install app or Add to Home screen.", null, null);
   });
   document.getElementById("terms-continue").addEventListener("click", function () {
     closeGate(gate, behind);
