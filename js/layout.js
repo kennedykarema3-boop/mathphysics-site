@@ -341,5 +341,49 @@ if (document.readyState === "complete") {
 window.addEventListener("pageshow", markMathPhysicsPageReady);
 window.setTimeout(markMathPhysicsPageReady, 15000);
 
+/* ---------- Terms agreement: shown before first use ----------
+   Visitors must tick and agree before the site can be used. Bump
+   TERMS_VERSION whenever terms.html or privacy.html changes so everyone
+   is asked again. The Terms and Privacy pages stay readable without agreeing. */
+const TERMS_VERSION = "2026-11-29";
+const TERMS_KEY = "mathphysics-terms-agreed";
+
+function setupTermsGate() {
+  const page = document.body.dataset.page || "";
+  if (page === "terms" || page === "privacy") return;
+  if (storeGet(TERMS_KEY) === TERMS_VERSION) return;
+
+  const gate = document.createElement("div");
+  gate.className = "terms-gate";
+  gate.innerHTML = `
+    <div class="terms-card" role="dialog" aria-modal="true" aria-labelledby="terms-gate-title">
+      <h2 id="terms-gate-title">Before you start</h2>
+      <p>MathPhysics Hub is a revision aid. Practice papers here are original KCSE-style questions, not official KNEC papers. Your progress is saved only on this device.</p>
+      <p>Please read the <a href="terms.html">Terms of use</a> and the <a href="privacy.html">Privacy notice</a>.</p>
+      <label class="terms-check">
+        <input type="checkbox" id="terms-agree">
+        <span>I have read and agree to the Terms of use and the Privacy notice.</span>
+      </label>
+      <button class="btn" id="terms-accept" type="button" disabled>Agree and continue</button>
+      <p class="muted">If you do not agree, please close this page.</p>
+    </div>`;
+  document.body.appendChild(gate);
+
+  // Stop keyboard and screen-reader users reaching the page behind the gate
+  const behind = Array.from(document.body.children).filter(function (el) { return el !== gate; });
+  behind.forEach(function (el) { el.setAttribute("inert", ""); });
+
+  const checkbox = document.getElementById("terms-agree");
+  const accept = document.getElementById("terms-accept");
+  checkbox.addEventListener("change", function () { accept.disabled = !checkbox.checked; });
+  accept.addEventListener("click", function () {
+    storeSet(TERMS_KEY, TERMS_VERSION);
+    gate.remove();
+    behind.forEach(function (el) { el.removeAttribute("inert"); });
+  });
+  checkbox.focus();
+}
+
 buildLayout();
 updateInstallUI();
+setupTermsGate();
