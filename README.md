@@ -36,7 +36,7 @@ and it works **without internet** after the first visit.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
 The current cache is `mathphysics-shell-v35`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v34` → `mathphysics-shell-v35`).
+version suffix (for example, `mathphysics-shell-v35` → `mathphysics-shell-v36`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
