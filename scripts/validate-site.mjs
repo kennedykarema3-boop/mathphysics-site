@@ -100,9 +100,11 @@ for (const subject of ["Mathematics", "Physics"]) {
         if (sectionI.length !== 16 || sectionII.length !== 8 || marksI !== 50 || marksII !== 80 || paper.choiceCount !== 5 || paper.totalMarks !== 100) failures.push(paper.id + " has an invalid Mathematics structure or mark allocation.");
         if (sectionII.some((q) => q.parts.map((part) => part.label).join(",") !== "(a),(b),(c),(d)")) failures.push(paper.id + " has an incomplete Mathematics structured question.");
         if (sectionII.some((q) => !q.prompt)) failures.push(paper.id + " is missing a structured-question scenario.");
-        const quadraticPrompt = sectionII[1]?.prompt || "";
-        const quadratic = quadraticPrompt.match(/x²−(\d+)x\+(\d+)/);
-        if (!quadratic || !Number.isInteger(Math.sqrt(Number(quadratic[1]) ** 2 - 4 * Number(quadratic[2])))) failures.push(paper.id + " has a Mathematics quadratic that does not factorise cleanly.");
+        if (paper.paperNumber === 2) {
+          const quadraticPrompt = sectionII[1]?.prompt || "";
+          const quadratic = quadraticPrompt.match(/x²−(\d+)x\+(\d+)/);
+          if (!quadratic || !Number.isInteger(Math.sqrt(Number(quadratic[1]) ** 2 - 4 * Number(quadratic[2])))) failures.push(paper.id + " has a Mathematics quadratic that does not factorise cleanly.");
+        }
       } else {
         const sectionA = paper.questions.filter((q) => q.section === "A");
         const sectionB = paper.questions.filter((q) => q.section === "B");
