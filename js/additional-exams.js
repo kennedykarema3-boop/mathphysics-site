@@ -111,30 +111,7 @@
   }
   const basePapers = typeof STRUCTURED_PAPERS !== "undefined" ? STRUCTURED_PAPERS : [];
   window.EXAM_PAPERS = basePapers.concat(added);
-  const grid=document.querySelector(".exam-grid");
-  if(grid) {
-    grid.innerHTML="";
-    ["Mathematics","Physics"].forEach(subject=>{
-      const papers=window.EXAM_PAPERS.filter(p=>p.subject===subject);
-      const section=document.createElement("section");section.className="exam-subject-group";
-      const heading=document.createElement("h3");heading.textContent=subject+" — "+papers.length+" papers";section.appendChild(heading);
-      [1,2,3].forEach(paperNo=>{
-        const group=papers.filter(p=>p.paperNumber===paperNo || (!p.paperNumber && p.paper==="Paper "+paperNo));
-        if(!group.length)return;
-        const sub=document.createElement("div");sub.className="exam-paper-group";
-        const subhead=document.createElement("h4");subhead.textContent="Paper "+paperNo+" ("+group.length+" papers)";sub.appendChild(subhead);
-        const list=document.createElement("div");list.className="exam-grid exam-grid-expanded";
-        group.forEach(p=>{
-          const btn=document.createElement("button");btn.type="button";btn.className="exam-choice";btn.dataset.paper=p.id;
-          const title=document.createElement("b");title.textContent=p.paper;
-          const meta=document.createElement("span");meta.textContent=(p.duration===150?"2 hours 30 minutes":"2 hours")+" · "+p.totalMarks+" marks · "+p.questions.length+" questions";
-          btn.append(title,meta);list.appendChild(btn);
-        });
-        sub.appendChild(list);section.appendChild(sub);
-      });
-      grid.appendChild(section);
-    });
-  }
+
 
   // Replace the five-question prototype sets with full KCSE-format practice papers.
   const makeQuestion=(number,section,marks,prompt,scheme,answer,diagram)=>({
@@ -233,4 +210,36 @@
     if(p.subject==="Mathematics"&&(pNo===1||pNo===2)){p.paperNumber=pNo;makeMathPaper(p,pNo,Number((p.id.match(/(\d+)$/)||[])[1]||1));}
     if(p.subject==="Physics"&&(pNo===1||pNo===2)){p.paperNumber=pNo;makePhysicsPaper(p,pNo,Number((p.id.match(/(\d+)$/)||[])[1]||1));}
   });
+
+  // Render exam cards only after every prototype has been expanded into its full paper.
+  const grid=document.querySelector(".exam-grid");
+  if(grid) {
+    grid.innerHTML="";
+    ["Mathematics","Physics"].forEach(subject=>{
+      const papers=window.EXAM_PAPERS.filter(p=>p.subject===subject);
+      const section=document.createElement("section");section.className="exam-subject-group";
+      const heading=document.createElement("h3");heading.textContent=subject+" — "+papers.length+" papers";section.appendChild(heading);
+      [1,2,3].forEach(paperNo=>{
+        const group=papers.filter(p=>p.paperNumber===paperNo || (!p.paperNumber && p.paper==="Paper "+paperNo));
+        if(!group.length)return;
+        const sub=document.createElement("div");sub.className="exam-paper-group";
+        const subhead=document.createElement("h4");subhead.textContent="Paper "+paperNo+" ("+group.length+" papers)";sub.appendChild(subhead);
+        const list=document.createElement("div");list.className="exam-grid exam-grid-expanded";
+        group.forEach(p=>{
+          const btn=document.createElement("button");btn.type="button";btn.className="exam-choice";btn.dataset.paper=p.id;
+          const title=document.createElement("b");title.textContent=p.paper;
+          const optionalCount=p.questions.filter(q=>q.optional).length;
+          const answerCount=p.choiceCount ? p.questions.length-optionalCount+p.choiceCount : p.questions.length;
+          const questionLabel=p.choiceCount
+            ? p.questions.length+" questions listed · answer "+answerCount
+            : p.questions.length+" questions · answer all";
+          const meta=document.createElement("span");meta.textContent=(p.duration===150?"2 hours 30 minutes":"2 hours")+" · "+p.totalMarks+" marks · "+questionLabel;
+          btn.append(title,meta);list.appendChild(btn);
+        });
+        sub.appendChild(list);section.appendChild(sub);
+      });
+      grid.appendChild(section);
+    });
+  }
+
 })();
