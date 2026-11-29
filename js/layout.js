@@ -411,6 +411,54 @@ function showInstallStep(gate, behind) {
   document.getElementById("terms-install").focus();
 }
 
+/* ---------- Phone back button: step back through the app, then to the dashboard ----------
+   Each page is its own document, so the browser keeps the order of pages
+   visited. Pages opened directly (for example from an app shortcut) get the
+   dashboard placed behind them, so Back returns to the dashboard instead of
+   closing the app. The dashboard is the end of the line; Back from it leaves the app. */
+const NAV_STACK_KEY = "mathphysics-nav-stack";
+
+function appPageName() {
+  return (location.pathname.split("/").pop() || "index.html") + location.search;
+}
+
+function isDashboardPage(name) {
+  return name.indexOf("index.html") === 0;
+}
+
+function readNavStack() {
+  try { return JSON.parse(sessionStorage.getItem(NAV_STACK_KEY) || "[]"); } catch (e) { return []; }
+}
+
+function writeNavStack(stack) {
+  try { sessionStorage.setItem(NAV_STACK_KEY, JSON.stringify(stack.slice(-50))); } catch (e) { /* ignore */ }
+}
+
+function setupAppBackNavigation() {
+  const here = appPageName();
+  let stack = readNavStack();
+  const freshLaunch = stack.length === 0;
+
+  if (isDashboardPage(here)) {
+    stack = [here];                                  // arriving at the dashboard starts a fresh trail
+  } else {
+    const at = stack.indexOf(here);
+    if (at !== -1) stack = stack.slice(0, at + 1);  // went back to a page already in the trail
+    else stack.push(here);                           // went forward to a new page
+  }
+  writeNavStack(stack);
+
+  if (freshLaunch && !isDashboardPage(here)) {
+    history.replaceState({ mpDashboard: true }, "", "index.html");
+    history.pushState({ mpPage: true }, "", here);
+  }
+
+  window.addEventListener("popstate", function (event) {
+    if (event.state && event.state.mpDashboard) location.replace("index.html");
+  });
+}
+
 buildLayout();
 updateInstallUI();
 setupTermsGate();
+setupAppBackNavigation();
