@@ -253,7 +253,7 @@ if(grid){
    const sh=document.createElement("h4");sh.textContent="Paper "+no+" ("+listP.length+" papers)";wrap.appendChild(sh);
    const list=document.createElement("div");list.className="exam-grid exam-grid-expanded";
    listP.forEach(p=>{
-    const b=document.createElement("button");b.type="button";b.className="exam-choice";b.dataset.paper=p.id;b.dataset.subject=p.subject;b.dataset.paperNumber=String(p.paperNumber||((p.paper.match(/Paper\\s+(\\d+)/)||[])[1]||""));
+    const b=document.createElement("button");b.type="button";b.className="exam-choice";b.dataset.paper=p.id;b.dataset.subject=p.subject;b.dataset.paperNumber=String(p.paperNumber||((p.paper.match(/Paper\s+(\d+)/)||[])[1]||""));
     const title=document.createElement("b");title.textContent=p.paper;
     const meta=document.createElement("span");
     meta.textContent=(p.duration===150?"2 hours 30 minutes":"2 hours")+" · "+p.totalMarks+" marks · "+p.questions.length+" questions"+(p.choiceCount?" listed · answer 21":" · answer all");
