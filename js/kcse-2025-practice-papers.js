@@ -62,7 +62,7 @@ function mathLong(seed,paperNo,index){
   ]}),
   ()=>({prompt:"A right-angled triangle has perpendicular sides "+(6+n%5)+" cm and "+(8+n%6)+" cm.",parts:[
    part("(a)","State Pythagoras' theorem.",2,["Square of hypotenuse equals sum of squares of other two sides (2)."],"c²=a²+b²."),
-   part("(b)","Calculate the hypotenuse.",3,["Substitute in Pythagoras' theorem (1).","Evaluate sum of squares (1).","Find square root (1)."],"Hypotenuse = √(a²+b²)."),
+   part("(b)","Calculate the hypotenuse.",3,["Substitute in Pythagoras' theorem (1).","Evaluate sum of squares (1).","Find square root (1)."],"Hypotenuse = √(a²+b²).",diagrams.triangle),
    part("(c)","If the angle θ is opposite the shorter perpendicular side, write the appropriate trigonometric ratio.",2,["Identify opposite and hypotenuse (1).","Use sine ratio (1)."],"sin θ = opposite/hypotenuse."),
    part("(d)","Calculate θ to one decimal place.",3,["Substitute the ratio (1).","Use inverse sine (1).","Give angle to 1 d.p. (1)."],"θ=sin⁻¹(opposite/hypotenuse).")
   ]})
