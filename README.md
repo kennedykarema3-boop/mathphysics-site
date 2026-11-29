@@ -35,8 +35,8 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v40`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v40` → `mathphysics-shell-v41`).
+The current cache is `mathphysics-shell-v41`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v41` → `mathphysics-shell-v41`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
@@ -110,14 +110,21 @@ The paper appears on `past-papers.html` under its year and subject, with its tim
 
 ### KCSE 2025-format practice papers
 
-The structured examination page loads an additional pack of 20 original practice papers from `js/kcse-2025-practice-papers.js`: 10 Mathematics papers (five Paper 1 and five Paper 2) and 10 Physics papers (five Paper 1 and five Paper 2). Mathematics uses 16 compulsory Section I questions and eight Section II questions, with any five to be answered. Physics theory uses 14 compulsory Section A short-answer questions (25 marks) and five compulsory Section B structured questions (55 marks). The structured Physics questions include labelled SVG diagrams where the question requires a visual. These are original KCSE-style practice questions, not official KNEC papers or reproductions of the 2025 examination. The new script is included in the v36 service-worker shell cache.
+The structured examination page loads an additional pack of 20 original practice papers from `js/kcse-2025-practice-papers.js`: 10 Mathematics papers (five Paper 1 and five Paper 2) and 10 Physics papers (five Paper 1 and five Paper 2). Mathematics uses 16 compulsory Section I questions and eight Section II questions, with any five to be answered. Physics theory uses 14 compulsory Section A short-answer questions (25 marks) and five compulsory Section B structured questions (55 marks). The structured Physics questions include labelled SVG diagrams where the question requires a visual. These are original KCSE-style practice questions, not official KNEC papers or reproductions of the 2025 examination. The new script is included in the v41 service-worker shell cache.
 
 
 ### Timed examination workflow updates
 
-The structured examination workflow includes per-question navigation, live answer progress, session-based draft recovery, a deadline-based countdown that continues across reloads, self-assessed exam results recorded through the existing browser progress store, and print styling that isolates the marking scheme. The KCSE 2025-reference paper pack uses 25-mark Physics Section A allocations in both Physics papers and validated regular-polygon exterior angles in Mathematics. The service-worker shell cache is currently `mathphysics-shell-v40`; increment this version when changing cached shell assets.
+The structured examination workflow includes per-question navigation, live answer progress, session-based draft recovery, a deadline-based countdown that continues across reloads, self-assessed exam results recorded through the existing browser progress store, and print styling that isolates the marking scheme. The KCSE 2025-reference paper pack uses 25-mark Physics Section A allocations in both Physics papers and validated regular-polygon exterior angles in Mathematics. The service-worker shell cache is currently `mathphysics-shell-v41`; increment this version when changing cached shell assets.
 
-The progress page and timed-exam history dashboard are also included in the offline shell cache (v40), so students can review saved exam attempts when offline after the app shell has been installed/cached.
+The progress page and timed-exam history dashboard are also included in the offline shell cache (v41), so students can review saved exam attempts when offline after the app shell has been installed/cached.
 
 
-The timed examination library now provides search plus subject and paper-number filters for the full paper collection. The latest v40 service-worker cache includes the corrected KCSE 2025-reference Physics diagrams, Mathematics Paper 2 quadratic questions, and the searchable exam-library script and styles.
+The timed examination library now provides search plus subject and paper-number filters for the full paper collection. The latest v41 service-worker cache includes the corrected KCSE 2025-reference Physics diagrams, Mathematics Paper 2 quadratic questions, and the searchable exam-library script and styles.
+
+
+### Launch readiness and automated checks
+
+The GitHub Pages deployment workflow runs `node scripts/validate-site.mjs` before publishing. The validator checks JavaScript syntax, local HTML/CSS references, the web-app manifest, service-worker shell files, and the KCSE 2025-reference practice-paper structures, question parts, diagrams and mark totals. A failed check stops deployment rather than publishing a broken release. The current service-worker shell cache is `mathphysics-shell-v41`; the full set of local pages, scripts, styles and app icons is included for first-use offline access. The 3D laboratory imports Three.js from a CDN, so its full 3D view still requires an internet connection; the non-3D fallback remains available where supported.
+
+The site footer now links to the Privacy Notice and Terms of Use. Study progress, quiz results and exam drafts are browser-local; no account-based cloud synchronisation is currently provided. See `privacy.html` for details.
