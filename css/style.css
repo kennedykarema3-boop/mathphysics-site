@@ -122,6 +122,19 @@ button, input, select { font-family: inherit; }
 
 /* ---------- Home page ---------- */
 .hero { text-align: center; padding: 28px 0 16px; }
+/* Classroom photo behind the home-page hero, with a light wash so the text stays readable */
+.dashboard-hero {
+  position: relative;
+  border-radius: 16px;
+  background:
+    linear-gradient(rgba(246, 247, 249, 0.86), rgba(246, 247, 249, 0.86)),
+    url("../images/students-classroom.png") center / cover no-repeat;
+}
+[data-theme="dark"] .dashboard-hero {
+  background:
+    linear-gradient(rgba(15, 23, 32, 0.88), rgba(15, 23, 32, 0.88)),
+    url("../images/students-classroom.png") center / cover no-repeat;
+}
 .hero h1 { font-size: 2.2rem; color: var(--primary); }
 .hero p { color: var(--muted); max-width: 560px; margin: 0 auto; font-size: 1.05rem; }
 .hero-stats { display: flex; justify-content: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
