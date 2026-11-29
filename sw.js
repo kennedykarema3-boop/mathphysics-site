@@ -2,10 +2,33 @@
    Version changes create a waiting worker. It only activates after an
    explicit SKIP_WAITING message from the user's "Install update" action.
 */
-const CACHE_NAME = "mathphysics-shell-v40";
+const CACHE_NAME = "mathphysics-shell-v41";
 const SHELL_FILES = [
   "./",
   "./index.html",
+  "./404.html",
+  "./about.html",
+  "./formulas.html",
+  "./question-bank-exam.html",
+  "./quiz.html",
+  "./sim-lab.html",
+  "./simulation.html",
+  "./topic.html",
+  "./privacy.html",
+  "./terms.html",
+  "./js/formulas.js",
+  "./js/question-bank-exam.js",
+  "./js/quiz.js",
+  "./js/sim-lab-three.js",
+  "./js/sim-lab.js",
+  "./js/simulation.js",
+  "./js/topic.js",
+  "./icons/apple-touch-icon.png",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon.svg",
+  "./icons/maskable-512.png",
+  "./icons/maskable.svg",
   "./offline.html",
   "./progress.html",
   "./manifest.webmanifest",
@@ -48,12 +71,14 @@ const SHELL_FILES = [
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
-      return cache.addAll(SHELL_FILES.map(function (path) {
-        return new Request(new URL(path, self.registration.scope).href, { cache: "reload" });
-      })).catch(function (error) {
-        // A missing optional shell asset must not make the entire app unusable.
-        console.warn("Some MathPhysics shell files could not be cached:", error);
-      });
+      return Promise.all(SHELL_FILES.map(function (path) {
+        const request = new Request(new URL(path, self.registration.scope).href, { cache: "reload" });
+        return cache.add(request).catch(function (error) {
+          // Cache each asset independently so one optional file cannot prevent
+          // the rest of the offline application shell from being installed.
+          console.warn("Could not cache MathPhysics shell asset:", path, error);
+        });
+      }));
     })
   );
   // Deliberately do not call skipWaiting() here.
