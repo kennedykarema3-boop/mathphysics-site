@@ -31,58 +31,6 @@
 <div id="site-footer"></div>
 <script defer src="js/progress.js"></script><script defer src="js/layout.js"></script>
 <script defer src="js/past-paper-quizzes.js"></script><script defer src="js/archive-practice-papers.js"></script>
-<script>
-/* Build the paper buttons before the timed-exam script attaches its handlers. */
-(function () {
-  var params = new URLSearchParams(window.location.search);
-  var year = params.get("year");
-  var subject = params.get("subject");
-  window.EXAM_PAPERS = PAST_PAPER_QUIZZES;
-
-  var list = PAST_PAPER_QUIZZES.filter(function (p) {
-    return (!year || String(p.year) === year) && (!subject || p.subject === subject);
-  });
-
-  var heading = document.getElementById("quiz-heading");
-  var title = document.getElementById("picker-title");
-  if (year && subject) {
-    heading.textContent = "KCSE " + year + " " + subject;
-    title.textContent = "Choose a paper";
-  }
-
-  var grid = document.getElementById("paper-buttons");
-  if (!list.length) {
-    var empty = document.createElement("p");
-    empty.className = "muted";
-    empty.textContent = "No quizzes are published for this selection yet.";
-    grid.appendChild(empty);
-    return;
-  }
-
-  list.forEach(function (p) {
-    var button = document.createElement("button");
-    button.className = "exam-choice";
-    button.dataset.paper = p.id;
-    var name = document.createElement("b");
-    name.textContent = p.subject + " " + p.paper + (p.year ? " · " + p.year : "");
-    var meta = document.createElement("span");
-    var hours = Math.floor(p.duration / 60);
-    var mins = p.duration % 60;
-    var time = hours + " hour" + (hours === 1 ? "" : "s") + (mins ? " " + mins + " minutes" : "");
-    meta.textContent = time + " · " + p.totalMarks + " marks";
-    button.append(name, meta);
-    grid.appendChild(button);
-  });
-})();
-</script>
+<script defer src="js/quiz-picker.js"></script>
 <script defer src="js/structured-exam.js"></script>
-<script>
-/* Open a paper straight away when a link supplies its id, e.g. past-quiz.html?id=math-2024-p1 */
-(function () {
-  var id = new URLSearchParams(window.location.search).get("id");
-  if (!id) return;
-  var button = document.querySelector('[data-paper="' + id + '"]');
-  if (button) button.click();
-})();
-</script>
 </body></html>

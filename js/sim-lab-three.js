@@ -218,7 +218,8 @@ el("sim-clear-data")?.addEventListener("click",()=>{recordedTrials=[];latestRead
 el("sim-export-data")?.addEventListener("click",()=>{const rows=[["Trial","Instrument","Indicated","Corrected","Least count","Zero error","Settings"],...recordedTrials.map((r,i)=>[i+1,r.instrument,r.observed,r.corrected,r.leastCount,r.zeroError,r.settings])];const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="physics-practical-readings.csv";a.click();URL.revokeObjectURL(a.href);});
 el("sim-download-graph")?.addEventListener("click",()=>{const a=document.createElement("a");a.download="physics-practical-graph.png";a.href=el("sim-data-graph").toDataURL("image/png");a.click();});
 const procedureObserver=new MutationObserver(()=>{refreshProcedure();populateAnalysisSelectors();recordedTrials=[];latestReading=null;renderTrials();});if(el("sim-title"))procedureObserver.observe(el("sim-title"),{childList:true,characterData:true,subtree:true});
-el("sim-controls")?.addEventListener("input",()=>{latestReading=null;populateAnalysisSelectors();});\nel("sim-measure-target")?.addEventListener("change",()=>{latestReading=null;});
+el("sim-controls")?.addEventListener("input",()=>{latestReading=null;populateAnalysisSelectors();});
+el("sim-measure-target")?.addEventListener("change",()=>{latestReading=null;});
 refreshProcedure();populateAnalysisSelectors();renderTrials();
 
 // Drag apparatus across the laboratory bench; orbit when no apparatus is selected.
