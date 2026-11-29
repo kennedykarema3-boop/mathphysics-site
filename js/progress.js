@@ -15,12 +15,18 @@ function loadProgress() {
   }
 }
 
+/* If this learner has signed in, the cloud sync copies progress after a change */
+function noteLocalChange() {
+  try { if (window.CloudSync) window.CloudSync.scheduleSync(); } catch (e) { /* ignore */ }
+}
+
 function writeProgress(progress) {
   try {
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
   } catch (e) {
     /* storage blocked: ignore */
   }
+  noteLocalChange();
 }
 
 /* Record one finished quiz: keeps the best score, last score and attempt count */
@@ -43,8 +49,11 @@ function getBestScore(topicId) {
 }
 
 function resetProgress() {
-  writeProgress({});
-  try { localStorage.removeItem(ACTIVITY_KEY); } catch (e) { /* ignore */ }
+  try {
+    localStorage.removeItem(PROGRESS_KEY);
+    localStorage.removeItem(ACTIVITY_KEY);
+  } catch (e) { /* ignore */ }
+  try { if (window.CloudSync) window.CloudSync.clearCloud(); } catch (e) { /* ignore */ }
 }
 
 /* =========================================================
@@ -67,6 +76,7 @@ function loadActivity() {
 
 function writeActivity(activity) {
   try { localStorage.setItem(ACTIVITY_KEY, JSON.stringify(activity)); } catch (e) { /* ignore */ }
+  noteLocalChange();
 }
 
 /* Mark today as a study day (opening a topic or finishing a quiz counts) */
