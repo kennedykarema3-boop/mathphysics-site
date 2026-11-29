@@ -31,13 +31,17 @@ and it works **without internet** after the first visit.
   inside the ☰ menu on phones, and a banner on the home page). Tap it → Install.
 - **iPhone (Safari):** the same button shows steps: Share → Add to Home Screen.
 - Files that make this work: `manifest.webmanifest` (app name, colours, icons),
-  `sw.js` (saves files for offline use), `icons/` (app icons).
+  `sw.js` (pre-caches the app shell and saves visited pages for offline use), `icons/` (app icons).
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
-**Every time you change a file, open `sw.js` and bump `CACHE_NAME`**
-(`mathphysics-v2` → `mathphysics-v3`). Installed apps then show a
-"New lessons and fixes are ready — Update" message.
-If you add a new page or JS file, also add it to the `FILES` list in `sw.js`.
+**Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
+The current cache is `mathphysics-shell-v34`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v34` → `mathphysics-shell-v35`).
+Installed apps then receive a waiting update and show the
+"New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
+in `sw.js` aligned with every page and JavaScript file students must be able to
+open on a first visit while offline. The list includes the KCSE practice, past-paper
+quiz, structured-paper and exam-room pages and their data/runner scripts.
 
 ## Other features
 
