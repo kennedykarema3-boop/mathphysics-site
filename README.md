@@ -115,4 +115,6 @@ The structured examination page loads an additional pack of 20 original practice
 
 ### Timed examination workflow updates
 
-The structured examination workflow includes per-question navigation, live answer progress, session-based draft recovery, a deadline-based countdown that continues across reloads, self-assessed exam results recorded through the existing browser progress store, and print styling that isolates the marking scheme. The KCSE 2025-reference paper pack uses 25-mark Physics Section A allocations in both Physics papers and validated regular-polygon exterior angles in Mathematics. The service-worker shell cache is currently `mathphysics-shell-v38`; increment this version when changing cached shell assets.
+The structured examination workflow includes per-question navigation, live answer progress, session-based draft recovery, a deadline-based countdown that continues across reloads, self-assessed exam results recorded through the existing browser progress store, and print styling that isolates the marking scheme. The KCSE 2025-reference paper pack uses 25-mark Physics Section A allocations in both Physics papers and validated regular-polygon exterior angles in Mathematics. The service-worker shell cache is currently `mathphysics-shell-v39`; increment this version when changing cached shell assets.
+
+The progress page and timed-exam history dashboard are also included in the offline shell cache (v39), so students can review saved exam attempts when offline after the app shell has been installed/cached.
