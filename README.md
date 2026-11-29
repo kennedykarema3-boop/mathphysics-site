@@ -35,7 +35,7 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v34`; for the next release, increment the
+The current cache is `mathphysics-shell-v35`; for the next release, increment the
 version suffix (for example, `mathphysics-shell-v34` → `mathphysics-shell-v35`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
