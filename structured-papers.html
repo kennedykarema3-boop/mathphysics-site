@@ -14,6 +14,13 @@
 <p class="lead">Choose from 140 additional timed KCSE-style papers: 70 Mathematics and 70 Physics, organised under Paper 1 and Paper 2. The new KCSE 2025-reference sets follow 16 compulsory Mathematics Section I questions plus five of eight Section II questions, and 14 compulsory Physics Section A questions plus five compulsory structured Section B questions. Relevant geometry, measurement, optics, wave and circuit questions include diagrams. Every paper includes a countdown, worked marking points and self-assessment. Write your working, submit when finished, then use the detailed marking scheme to award yourself marks.</p>
 <div class="exam-notice"><b>Important:</b> These are original KCSE-style practice papers, not official KNEC past papers. Written responses are self-marked against the model scheme; the app does not automatically judge your written working.</div>
 <section class="exam-picker" id="exam-picker">
+<div class="exam-library-filters" aria-label="Filter examination papers">
+<label for="exam-library-search">Search papers<input id="exam-library-search" type="search" placeholder="Search subject, paper or set number"></label>
+<label for="exam-library-subject">Subject<select id="exam-library-subject"><option value="all">All subjects</option><option value="Mathematics">Mathematics</option><option value="Physics">Physics</option></select></label>
+<label for="exam-library-paper">Paper number<select id="exam-library-paper"><option value="all">All papers</option><option value="1">Paper 1</option><option value="2">Paper 2</option><option value="3">Paper 3 (practical)</option></select></label>
+</div>
+<div class="exam-filter-actions"><p class="exam-filter-count" id="exam-filter-count" aria-live="polite"></p><button class="btn btn-light" id="clear-exam-filters" type="button">Clear filters</button></div>
+<p class="empty" id="exam-filter-empty" hidden>No examination papers match those filters.</p>
 <h2>Choose an examination</h2>
 <div class="exam-grid">
 <button class="exam-choice" data-paper="math-p1"><b>Mathematics Paper 1</b><span>2 hours 30 minutes · 100 marks</span></button>
@@ -37,5 +44,5 @@
 </main>
 <div id="site-footer"></div>
 <script defer src="js/progress.js"></script><script defer src="js/layout.js"></script>
-<script defer src="js/structured-papers.js"></script><script defer src="js/additional-exams.js"></script><script defer src="js/kcse-2025-practice-papers.js"></script><script defer src="js/structured-exam.js"></script>
+<script defer src="js/structured-papers.js"></script><script defer src="js/additional-exams.js"></script><script defer src="js/kcse-2025-practice-papers.js"></script><script defer src="js/exam-library-filters.js"></script><script defer src="js/structured-exam.js"></script>
 </body></html>
