@@ -111,3 +111,8 @@ The paper appears on `past-papers.html` under its year and subject, with its tim
 ### KCSE 2025-format practice papers
 
 The structured examination page loads an additional pack of 20 original practice papers from `js/kcse-2025-practice-papers.js`: 10 Mathematics papers (five Paper 1 and five Paper 2) and 10 Physics papers (five Paper 1 and five Paper 2). Mathematics uses 16 compulsory Section I questions and eight Section II questions, with any five to be answered. Physics theory uses 14 compulsory Section A short-answer questions (25 marks) and five compulsory Section B structured questions (55 marks). The structured Physics questions include labelled SVG diagrams where the question requires a visual. These are original KCSE-style practice questions, not official KNEC papers or reproductions of the 2025 examination. The new script is included in the v36 service-worker shell cache.
+
+
+### Timed examination workflow updates
+
+The structured examination workflow includes per-question navigation, live answer progress, session-based draft recovery, a deadline-based countdown that continues across reloads, self-assessed exam results recorded through the existing browser progress store, and print styling that isolates the marking scheme. The KCSE 2025-reference paper pack uses 25-mark Physics Section A allocations in both Physics papers and validated regular-polygon exterior angles in Mathematics. The service-worker shell cache is currently `mathphysics-shell-v37`; increment this version when changing cached shell assets.
