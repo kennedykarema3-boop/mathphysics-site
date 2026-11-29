@@ -34,7 +34,7 @@ function mathShort(seed,paperNo){
  return bank[(seed+paperNo)%bank.length]();
 }
 function mathLong(seed,paperNo,index){
- const n=seed*5+paperNo*7+index, a=2+n%6,b=3+n%5;
+ const n=seed*5+paperNo*7+index, a=2+n%6,b=3+n%5,r1=2+n%4,r2=3+n%4;
  const templates=paperNo===1?[
   ()=>({prompt:"A trader buys "+(30+n%20)+" cartons at KSh "+(500+20*n)+" each. He sells "+(20+n%10)+" cartons at KSh "+(650+10*n)+" each and the remainder at KSh "+(480+10*n)+" each.",parts:[
    part("(a)","Calculate the total buying cost.",2,["Multiply number of cartons by cost per carton (2)."],"Quantity × buying price."),
@@ -73,11 +73,11 @@ function mathLong(seed,paperNo,index){
    part("(c)","Write the general formula for the inverse of a non-singular 2×2 matrix.",2,["State inverse formula correctly (2)."],"M⁻¹=1/(ad−bc)[[d,−b],[−c,a]]."),
    part("(d)","Find M⁻¹ where it exists.",3,["Interchange diagonal entries (1).","Change signs of off-diagonal entries (1).","Divide by determinant (1)."],"Apply the 2×2 inverse formula.")
   ]}),
-  ()=>({prompt:"The function f(x)=x²−"+(5+n%5)+"x+"+(6+n%6)+".",parts:[
-   part("(a)","Calculate f(2).",2,["Substitute x=2 (1).","Evaluate (1)."],"Substitute x=2."),
-   part("(b)","Factorise f(x).",3,["Identify two factors whose product is constant term (1).","Check their sum gives coefficient of x (1).","Write factorised expression (1)."],"Factorise the quadratic expression."),
-   part("(c)","Solve f(x)=0.",2,["Set each factor to zero (1).","State both roots (1)."],"Set each linear factor to zero."),
-   part("(d)","State the coordinates of the turning point's x-coordinate.",3,["Use x=−b/(2a) (1).","Substitute coefficients (1).","Evaluate x-coordinate (1)."],"x-coordinate = −coefficient of x ÷ 2.")
+  ()=>({prompt:"The function f(x)=x²−"+(r1+r2)+"x+"+(r1*r2)+".",parts:[
+   part("(a)","Calculate f(2).",2,["Substitute x=2 (1).","Evaluate f(2) = "+(4-2*(r1+r2)+r1*r2)+" (1)."],"f(2) = "+(4-2*(r1+r2)+r1*r2)+"."),
+   part("(b)","Factorise f(x).",3,["Find two numbers with sum "+(r1+r2)+" and product "+(r1*r2)+" (1).","Write the factors (1).","Obtain (x−"+r1+")(x−"+r2+") (1)."],"(x−"+r1+")(x−"+r2+")."),
+   part("(c)","Solve f(x)=0.",2,["Set each factor to zero (1).","State x="+r1+" or x="+r2+" (1)."],"x="+r1+" or x="+r2+"."),
+   part("(d)","Find the x-coordinate of the turning point.",3,["Use x=−b/(2a) (1).","Substitute the coefficient of x (1).","Evaluate x = "+((r1+r2)/2)+" (1)."],"Turning point x-coordinate = "+((r1+r2)/2)+".")
   ]}),
   ()=>({prompt:"A circle has centre C("+(2+n%4)+", "+(-1-n%4)+") and radius "+(4+n%3)+" units.",parts:[
    part("(a)","State the general equation of a circle with centre (h,k) and radius r.",2,["(x−h)²+(y−k)²=r² (2)."],"(x−h)²+(y−k)²=r²."),
@@ -215,6 +215,7 @@ function physicsB(seed,paperNo,index){
   ]}
  ];
  const v=data[index%data.length];
+ if(v.diagram&&!v.parts.some(p=>p.diagram))v.parts[0].diagram=v.diagram;
  return q(15+index,"B",v.parts,false);
 }
 function makePhysics(seed,paperNo){
