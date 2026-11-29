@@ -345,7 +345,7 @@ window.setTimeout(markMathPhysicsPageReady, 15000);
    Visitors must tick and agree before the site can be used. Bump
    TERMS_VERSION whenever terms.html or privacy.html changes so everyone
    is asked again. The Terms and Privacy pages stay readable without agreeing. */
-const TERMS_VERSION = "2026-11-29";
+const TERMS_VERSION = "2026-11-29-community";
 const TERMS_KEY = "mathphysics-terms-agreed";
 
 function setupTermsGate() {
@@ -378,10 +378,35 @@ function setupTermsGate() {
   checkbox.addEventListener("change", function () { accept.disabled = !checkbox.checked; });
   accept.addEventListener("click", function () {
     storeSet(TERMS_KEY, TERMS_VERSION);
-    gate.remove();
-    behind.forEach(function (el) { el.removeAttribute("inert"); });
+    // New members who can install the app see one more step; everyone else goes straight in.
+    if (canInstall()) showInstallStep(gate, behind);
+    else closeGate(gate, behind);
   });
   checkbox.focus();
+}
+
+function closeGate(gate, behind) {
+  gate.remove();
+  behind.forEach(function (el) { el.removeAttribute("inert"); });
+}
+
+function showInstallStep(gate, behind) {
+  const card = gate.querySelector(".terms-card");
+  card.innerHTML = `
+    <h2 id="terms-gate-title">Welcome to MathPhysics Hub</h2>
+    <p>Add the app to your phone's home screen for quicker access. Once you have visited the site, it also keeps working offline.</p>
+    <p><button class="btn" id="terms-install" type="button">⬇ Add to my phone</button></p>
+    <p><button class="btn btn-light" id="terms-continue" type="button">Continue to the site</button></p>`;
+  // Close the gate before installing: on iPhone the instructions are shown
+  // in a dialog that must not be blocked by the agreement screen.
+  document.getElementById("terms-install").addEventListener("click", function () {
+    closeGate(gate, behind);
+    startInstall();
+  });
+  document.getElementById("terms-continue").addEventListener("click", function () {
+    closeGate(gate, behind);
+  });
+  document.getElementById("terms-install").focus();
 }
 
 buildLayout();
