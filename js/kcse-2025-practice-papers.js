@@ -52,7 +52,7 @@ function mathLong(seed,paperNo,index){
    part("(a)","Calculate the gradient of AB.",2,["Use change in y/change in x (1).","Evaluate gradient (1)."],"m=(y₂−y₁)/(x₂−x₁)."),
    part("(b)","Determine the equation of AB in the form y=mx+c.",3,["Use y−y₁=m(x−x₁) (1).","Substitute a point and gradient (1).","Simplify to y=mx+c (1)."],"Use point-gradient form."),
    part("(c)","Find the x-intercept of the line.",2,["Set y=0 (1).","Solve for x (1)."],"Set y=0 in the line equation."),
-   part("(d)","Find the perpendicular distance in gradient terms by stating the gradient of a line perpendicular to AB.",3,["Perpendicular gradients multiply to −1 (2).","State negative reciprocal (1)."],"Perpendicular gradient = −1/m.")
+   part("(d)","State the gradient of a line perpendicular to AB.",3,["Perpendicular gradients multiply to −1 (2).","State negative reciprocal (1)."],"Perpendicular gradient = −1/m.")
   ]}),
   ()=>({prompt:"A solid cylinder has radius "+(5+n%5)+" cm and height "+(12+n%8)+" cm. Use π=22/7.",parts:[
    part("(a)","Calculate the diameter of the cylinder.",2,["d=2r (2)."],"Twice the radius."),
