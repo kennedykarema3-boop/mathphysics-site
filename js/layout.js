@@ -75,7 +75,11 @@ function buildLayout() {
     return;
   }
 
+  const mainContent = document.querySelector("main");
+  if (mainContent && !mainContent.id) mainContent.id = "main-content";
+
   header.innerHTML = `
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <a href="index.html" class="logo" aria-label="MathPhysics Hub home"><img src="icons/icon.svg" alt="" width="30" height="30"><span class="logo-text">Math<em>Physics</em> Hub</span></a>
       <div class="header-buttons">
@@ -96,6 +100,7 @@ function buildLayout() {
         <a href="https://wa.me/254114824971" target="_blank" rel="noopener noreferrer">WhatsApp: +254 114 824 971 ↗</a>
         <a href="tel:+254114824971">Call: +254 114 824 971</a>
       </div>
+      <p class="footer-legal"><a href="privacy.html">Privacy notice</a><span aria-hidden="true">·</span><a href="terms.html">Terms of use</a></p>
       <p>&copy; ${new Date().getFullYear()} MathPhysics Hub · Learn. Practise. Master.</p>
     </footer>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
