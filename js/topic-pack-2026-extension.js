@@ -142,12 +142,12 @@
     ["Fixed distance from a point → circle","Fixed distance from a straight line → parallel lines","Equidistant from two points → perpendicular bisector"],
     [["Locus","A locus is the path traced by a point that obeys a stated geometrical condition."],["Fixed distance from a point","All points a fixed distance r from a point form a circle of radius r."],["Equidistant from two points","The locus is the perpendicular bisector of the line segment joining the two points."],["Equidistant from two intersecting lines","The locus consists of the angle bisectors of the angles formed."],["Construction","Use a sharp pencil, ruler and compass; retain construction arcs where required."]],
     ["Describe the locus of points 4 cm from a fixed point O.",["Every point must be exactly 4 cm from O.","The path is a circle centred at O."],"A circle of radius 4 cm centred at O"],
-    function(i){var r=2+i%8,mode=i%5;
-      if(mode===0)return q("What is the locus of points "+r+" cm from a fixed point O?","A circle of radius "+r+" cm centred at O",["A straight line through O","A square of side "+r+" cm","Two parallel lines "+r+" cm apart"],"The distance from a fixed point is constant, so the locus is a circle centred at that point.");
-      if(mode===1)return q("What is the locus of points equidistant from two fixed points A and B?","The perpendicular bisector of AB",["A circle through A and B","The line AB","A tangent to AB"],"Points equidistant from A and B lie on the perpendicular bisector of AB.");
-      if(mode===2)return q("What is the locus of points at a fixed perpendicular distance from a straight line?","Two parallel lines, one on each side",["A circle","A perpendicular bisector only","A single point"],"A fixed distance from a line produces parallel offsets on both sides.");
-      if(mode===3)return q("What construction gives points equidistant from the two arms of an angle?","The angle bisector",["The perpendicular bisector of one arm","A tangent","A median"],"Points equidistant from two intersecting lines lie on the angle bisectors.");
-      return q("Which instrument is used to draw a circle of radius "+r+" cm accurately in a construction?","A pair of compasses",["A protractor only","A set square only","A divider without a pencil"],"Compasses maintain a fixed radius from the centre.");
+    function(i){var r=2+i%8,mode=i%5,p="P"+(i+1),z="Q"+(i+1),angle=20+i*3;
+      if(mode===0)return q("For point "+p+", what is the locus of points "+r+" cm from O?","A circle of radius "+r+" cm centred at O",["A straight line through O","A square of side "+r+" cm","Two parallel lines "+r+" cm apart"],"The distance from a fixed point is constant, so the locus is a circle centred at that point.");
+      if(mode===1)return q("What is the locus of points equidistant from two fixed points "+p+" and "+z+"?","The perpendicular bisector of AB",["A circle through A and B","The line AB","A tangent to AB"],"Points equidistant from A and B lie on the perpendicular bisector of AB.");
+      if(mode===2)return q("What is the locus of points at a fixed perpendicular distance of "+r+" cm from straight line "+p+"?","Two parallel lines, one on each side",["A circle","A perpendicular bisector only","A single point"],"A fixed distance from a line produces parallel offsets on both sides.");
+      if(mode===3)return q("What construction gives points equidistant from the two arms of angle "+angle+"°?","The angle bisector",["The perpendicular bisector of one arm","A tangent","A median"],"Points equidistant from two intersecting lines lie on the angle bisectors.");
+      return q("Which instrument is used to draw a circle of radius "+r+" cm centred at "+p+"?","A pair of compasses",["A protractor only","A set square only","A divider without a pencil"],"Compasses maintain a fixed radius from the centre.");
     });
 
   add("congruence-geometric-proof-2026","Mathematics","Form 2","Congruence and Geometrical Proof",
@@ -155,9 +155,9 @@
     ["SSS: three corresponding sides equal","SAS: two sides and included angle equal","ASA: two angles and included side equal","RHS: right angle, hypotenuse and one side equal"],
     [["Congruent figures","Congruent figures have the same shape and size; corresponding sides and angles are equal."],["SSS","Three pairs of corresponding sides are equal."],["SAS and ASA","SAS requires the included angle between the equal sides. ASA uses two angles and the included side."],["RHS","For right-angled triangles, equal hypotenuse and one corresponding side establish congruence."],["Proof","Name the matching vertices in the same order and state the test used."]],
     ["Two right-angled triangles have equal hypotenuse and one corresponding side. Which test proves congruence?",["Both are right-angled.","The hypotenuse and one side are equal."],"RHS"],
-    function(i){var tests=[["SSS","three corresponding sides equal"],["SAS","two sides and the included angle equal"],["ASA","two angles and the included side equal"],["RHS","right angle, hypotenuse and one side equal"]],t=tests[i%4];
-      if(i%2===0)return q("Which congruence test uses "+t[1]+"?",t[0],tests.filter(function(x){return x[0]!==t[0];}).map(function(x){return x[0];}),t[0]+" is the test defined by "+t[1]+".");
-      return q("A pair of triangles satisfy the "+t[0]+" conditions. What does this establish?","The triangles are congruent",["The triangles are only similar","The triangles have equal area but different shapes","The triangles must be equilateral"],"A valid congruence test establishes equal shape and equal size.");
+    function(i){var tests=[["SSS","three corresponding sides equal"],["SAS","two sides and the included angle equal"],["ASA","two angles and the included side equal"],["RHS","right angle, hypotenuse and one side equal"]],t=tests[i%4],tri="Triangle pair "+(i+1);
+      if(i%2===0)return q("In "+tri+", "+t[1]+". Which congruence test applies?",t[0],tests.filter(function(x){return x[0]!==t[0];}).map(function(x){return x[0];}),t[0]+" is the test defined by "+t[1]+".");
+      return q(tri+" satisfy the "+t[0]+" conditions. What does this establish?","The triangles are congruent",["The triangles are only similar","The triangles have equal area but different shapes","The triangles must be equilateral"],"A valid congruence test establishes equal shape and equal size.");
     });
 
   add("commercial-arithmetic-2026","Mathematics","Form 2","Commercial Arithmetic: Discounts, Tax and Hire Purchase",
@@ -228,9 +228,9 @@
     ["F=Gm₁m₂/r²","g=GM/r²","Orbital speed v=√(GM/r)"],
     [["Universal gravitation","Every pair of masses attracts with a force along the line joining their centres."],["Inverse-square law","Gravitational force is proportional to the product of masses and inversely proportional to the square of their separation."],["Gravitational field strength","Field strength is force per unit mass and is measured in N/kg."],["Orbit","A satellite remains in circular orbit when gravitational attraction provides the required centripetal force."]],
     ["If the separation between two masses doubles, what happens to their gravitational force?",["F is proportional to 1/r².","Doubling r makes the force one quarter."],"It becomes one quarter"],
-    function(i){var r=2+i,ratio=i%3===0?2:i%3===1?3:4;
+    function(i){var r=2+i,ratio=2+i;
       if(i%2===0)return q("Two masses attract with force F at separation r. If separation is multiplied by "+ratio+", the new force is what fraction of F?","1/"+(ratio*ratio),["1/"+ratio,""+ratio,"1/"+(ratio*ratio*ratio)],"Gravitational force follows the inverse-square law, so the factor is 1/"+ratio+"² = 1/"+(ratio*ratio)+".");
-      return q("At a distance r from a planet's centre, gravitational field strength is g. At distance "+(2*r)+" when distance is doubled, the field strength is…","g/4",["g/2","2g","4g"],"Field strength follows the inverse-square law: doubling distance reduces it to one quarter.");
+      return q("At a distance r from a planet's centre, field strength is g. At distance "+ratio+"r, the field strength is…","g/"+(ratio*ratio),["g/"+ratio,""+ratio+"g","g/"+(ratio*ratio*ratio)],"Field strength follows the inverse-square law, so multiplying distance by "+ratio+" divides field strength by "+ratio+"².");
     });
 
   add("hookes-law-elasticity-2026","Physics","Form 3","Hooke's Law and Elasticity",
@@ -260,7 +260,7 @@
     ["A falling sphere reaches terminal velocity. What is the resultant force on it?",["Its weight is balanced by upthrust and viscous drag."],"Zero"],
     function(i){var eta=0.1+(i%5)*0.1,r=0.01*(1+i%4),v=0.2+(i%6)*0.1,F=6*Math.PI*eta*r*v;
       if(i%2===0)return q("Using F=6πηrv, calculate viscous drag for η="+eta.toFixed(2)+" Pa s, r="+r.toFixed(2)+" m and v="+v.toFixed(2)+" m/s. Use π=3.14.",Number((6*3.14*eta*r*v).toFixed(4)),[Number((3.14*eta*r*v).toFixed(4)),Number((6*eta*r/v).toFixed(4)),Number((6*3.14*eta*v).toFixed(4))],"F=6πηrv=6×3.14×"+eta.toFixed(2)+"×"+r.toFixed(2)+"×"+v.toFixed(2)+"="+(6*3.14*eta*r*v).toFixed(4)+" N.");
-      return q("At terminal velocity, what is the resultant force on a falling sphere?", "0 N",["Equal to its weight","Equal to its mass","Increasing continuously"],"At terminal velocity, drag plus upthrust balance weight; resultant force is zero.");
+      return q("A sphere of radius "+r.toFixed(2)+" m falls at terminal speed "+v.toFixed(2)+" m/s in a fluid of viscosity "+eta.toFixed(2)+" Pa s. What is its resultant force?", "0 N",["Equal to its weight","Equal to its mass","Increasing continuously"],"At terminal velocity, drag plus upthrust balance weight; resultant force is zero.");
     });
 
   add("stability-centre-gravity-2026","Physics","Form 2","Stability and Centre of Gravity",
@@ -268,12 +268,12 @@
     ["An object topples when the line of action of its weight falls outside its base."],
     [["Centre of gravity","The centre of gravity is the point through which the resultant weight of a body acts."],["Stable equilibrium","A body is more stable when it has a low centre of gravity and a wide base."],["Toppling","A body topples when the vertical line through its centre of gravity falls outside its base."],["Applications","Racing cars are designed low and wide; tall narrow objects are easier to topple."]],
     ["Why is a racing car designed with a low centre of gravity?",["A lower centre of gravity makes it harder for the line of action of weight to fall outside the base."],"To increase stability"],
-    function(i){var mode=i%5;
-      if(mode===0)return q("Which change generally increases the stability of an object?","Lowering its centre of gravity",["Raising its centre of gravity","Narrowing its base","Increasing its height"],"A low centre of gravity makes toppling less likely.");
-      if(mode===1)return q("An object topples when the vertical line through its centre of gravity…","falls outside its base",["passes through the centre of its base","is vertical","passes through its centre of gravity"],"Toppling begins when the line of action of weight lies outside the support base.");
-      if(mode===2)return q("Which object is generally more stable, if masses are comparable?","A wide-based object with a low centre of gravity",["A narrow tall object","An object balanced on a point","A tall object with a high centre of gravity"],"A wide base and low centre of gravity increase stability.");
-      if(mode===3)return q("Through which point does the resultant weight of a body act?","Centre of gravity",["Geometrical centre in every case","Centre of pressure","Point of suspension"],"The resultant gravitational force acts through the centre of gravity.");
-      return q("Why does a load become less stable when raised high on a vehicle?","Its centre of gravity rises",["Its mass becomes zero","Its base becomes wider","Its weight acts horizontally"],"Raising the load raises the centre of gravity and increases the risk of toppling.");
+    function(i){var mode=i%5,height=20+i,width=5+(i%6),scenario="Test block "+(i+1)+" (height "+height+" cm, base width "+width+" cm)";
+      if(mode===0)return q(scenario+" is made more stable by which change?","Lowering its centre of gravity",["Raising its centre of gravity","Narrowing its base","Increasing its height"],"A low centre of gravity makes toppling less likely.");
+      if(mode===1)return q(scenario+" begins to topple when its vertical line of action…","falls outside its base",["passes through the centre of its base","is vertical","passes through its centre of gravity"],"Toppling begins when the line of action of weight lies outside the support base.");
+      if(mode===2)return q(scenario+" is compared with a narrow tall block. Which design is more stable?","A wide-based object with a low centre of gravity",["A narrow tall object","An object balanced on a point","A tall object with a high centre of gravity"],"A wide base and low centre of gravity increase stability.");
+      if(mode===3)return q(scenario+" has a resultant weight acting through which point?","Centre of gravity",["Geometrical centre in every case","Centre of pressure","Point of suspension"],"The resultant gravitational force acts through the centre of gravity.");
+      return q(scenario+" carries a load higher above its base. Why does stability decrease?","Its centre of gravity rises",["Its mass becomes zero","Its base becomes wider","Its weight acts horizontally"],"Raising the load raises the centre of gravity and increases the risk of toppling.");
     });
 
   add("simple-machines-efficiency-2026","Physics","Form 2","Simple Machines and Mechanical Advantage",
@@ -281,7 +281,7 @@
     ["MA=Load/Effort","VR=distance moved by effort/distance moved by load","Efficiency=(MA/VR)×100%"],
     [["Purpose","A machine makes work more convenient by changing the size or direction of a force."],["Mechanical advantage","Mechanical advantage compares output load with input effort."],["Velocity ratio","Velocity ratio compares the distance moved by effort with the distance moved by load."],["Efficiency","Efficiency is useful output work divided by input work, expressed as a percentage."],["Real machines","Friction and other losses mean real machines usually have efficiency below 100%."]],
     ["A machine lifts a 300 N load using an effort of 60 N. Find its mechanical advantage.",["MA=load/effort.","MA=300/60."],"5"],
-    function(i){var effort=20+5*i,ma=2+(i%6),load=effort*ma,vr=ma+2,eff=ma/vr*100;
+    function(i){var effort=20+5*i,ma=2+Math.floor(i/3),load=effort*ma,vr=ma+2,eff=ma/vr*100;
       if(i%3===0)return q("A machine lifts a load of "+load+" N with effort "+effort+" N. Find its mechanical advantage.",ma,near(ma,[effort,load,ma+1]),"MA=load/effort="+load+"/"+effort+"="+ma+".");
       if(i%3===1)return q("A machine has MA="+ma+" and VR="+vr+". Find its efficiency.",Number(eff.toFixed(1)),[Number((ma*vr*100).toFixed(1)),Number((vr/ma*100).toFixed(1)),Number((100-eff).toFixed(1))],"Efficiency=(MA/VR)×100=("+ma+"/"+vr+")×100="+eff.toFixed(1)+"%.");
       return q("Effort moves "+(vr*2)+" m while load moves 2 m. Find velocity ratio.",vr,near(vr,[2,vr+1,vr-1]),"VR=distance moved by effort/distance moved by load = "+(vr*2)+"/2="+vr+".");
@@ -302,7 +302,7 @@
     ["Q=mL","Specific latent heat L=Q/m"],
     [["Change of state","During melting or boiling, energy changes the state without changing temperature while the change occurs."],["Specific latent heat","Specific latent heat is energy required to change the state of 1 kg of a substance without temperature change."],["Fusion and vaporisation","Specific latent heat of fusion applies to melting; specific latent heat of vaporisation applies to boiling."],["Calculation","Use Q=mL and keep mass in kilograms."]],
     ["How much energy is needed to melt 0.5 kg of ice if Lf=334,000 J/kg?",["Q=mL.","Q=0.5×334,000."],"167,000 J"],
-    function(i){var m=0.1+(i%9)*0.1,L=334000,Q=m*L;
+    function(i){var m=0.1+i*0.05,L=334000,Q=m*L;
       if(i%2===0)return q("Find the energy needed to melt "+m.toFixed(1)+" kg of ice if Lf=334,000 J/kg.",Q,near(Q,[Q/2,Q*2,Q+334000]),"Q=mL="+m.toFixed(1)+"×334,000="+Q.toFixed(0)+" J.");
       return q("A sample absorbs "+Q.toFixed(0)+" J while changing state. If L=334,000 J/kg, find its mass.",Number(m.toFixed(2)),[Number((m*2).toFixed(2)),Number((m/2).toFixed(2)),Number((Q*L).toFixed(2))],"m=Q/L="+Q.toFixed(0)+"/334,000="+m.toFixed(2)+" kg.");
     });
