@@ -13,7 +13,11 @@ const diagrams={
  circuit:svg('<path d="M80 45H230M280 45H510V150H80V45" fill="none" stroke="#263b53" stroke-width="3"/><path d="M230 25V65M245 33V57" stroke="#1769aa" stroke-width="3"/><path d="M280 45L300 25L320 65L340 25L360 65L380 45" fill="none" stroke="#c33" stroke-width="3"/><circle cx="125" cy="150" r="11" fill="white" stroke="#1769aa" stroke-width="2"/><text x="215" y="18">Cell</text><text x="300" y="18">Resistor</text><text x="110" y="178">A</text>'),
  magnet:svg('<rect x="55" y="35" width="115" height="120" fill="#f5dada" stroke="#a44"/><rect x="430" y="35" width="115" height="120" fill="#dceaff" stroke="#357"/><text x="100" y="105" font-size="26">N</text><text x="475" y="105" font-size="26">S</text><path d="M170 55Q300 0 430 55M170 95H430M170 135Q300 190 430 135" stroke="#1769aa" fill="none" stroke-width="2"/><text x="235" y="22">Field lines</text>'),
  ray:svg('<path d="M30 130H570" stroke="#263b53" stroke-width="2"/><path d="M300 25V165" stroke="#1769aa" stroke-width="5"/><path d="M80 30L300 95L500 30" fill="none" stroke="#c33" stroke-width="3"/><path d="M80 30L300 95L500 150" fill="none" stroke="#1769aa" stroke-width="3"/><text x="315" y="45">Mirror</text><text x="40" y="20">Incident ray</text><text x="485" y="20">Reflected ray</text>'),
- transformer:svg('<rect x="55" y="38" width="175" height="105" fill="#f5f7fa" stroke="#263b53" stroke-width="2"/><rect x="370" y="38" width="175" height="105" fill="#f5f7fa" stroke="#263b53" stroke-width="2"/><path d="M230 90H370" stroke="#1769aa" stroke-width="4"/><path d="M90 50Q60 90 90 130M110 50Q80 90 110 130M130 50Q100 90 130 130M150 50Q120 90 150 130M170 50Q140 90 170 130" fill="none" stroke="#c33" stroke-width="3"/><path d="M410 50Q380 90 410 130M450 50Q420 90 450 130" fill="none" stroke="#1769aa" stroke-width="3"/><text x="85" y="25">Primary coil</text><text x="390" y="25">Secondary coil</text><text x="260" y="75">Core</text>')
+ transformer:svg('<rect x="55" y="38" width="175" height="105" fill="#f5f7fa" stroke="#263b53" stroke-width="2"/><rect x="370" y="38" width="175" height="105" fill="#f5f7fa" stroke="#263b53" stroke-width="2"/><path d="M230 90H370" stroke="#1769aa" stroke-width="4"/><path d="M90 50Q60 90 90 130M110 50Q80 90 110 130M130 50Q100 90 130 130M150 50Q120 90 150 130M170 50Q140 90 170 130" fill="none" stroke="#c33" stroke-width="3"/><path d="M410 50Q380 90 410 130M450 50Q420 90 450 130" fill="none" stroke="#1769aa" stroke-width="3"/><text x="85" y="25">Primary coil</text><text x="390" y="25">Secondary coil</text><text x="260" y="75">Core</text>'),
+ triangle:svg('<path d="M120 150H440V40Z" fill="#eaf3fb" stroke="#1769aa" stroke-width="3"/><path d="M420 150V130H440" fill="none" stroke="#c33" stroke-width="2"/><text x="250" y="172">base</text><text x="70" y="90">height</text><text x="445" y="95">hypotenuse</text>'),
+ circle:svg('<circle cx="300" cy="95" r="65" fill="#edf5ff" stroke="#1769aa" stroke-width="3"/><path d="M300 95H365M300 95V30" stroke="#c33" stroke-width="2"/><circle cx="300" cy="95" r="3" fill="#263b53"/><text x="305" y="88">C</text><text x="330" y="85">r</text><text x="370" y="30">radius</text>'),
+ cylinder:svg('<ellipse cx="300" cy="40" rx="100" ry="25" fill="#eaf3fb" stroke="#1769aa" stroke-width="2"/><path d="M200 40V145M400 40V145" stroke="#1769aa" stroke-width="3"/><path d="M200 145Q300 195 400 145" fill="none" stroke="#1769aa" stroke-width="3"/><ellipse cx="300" cy="145" rx="100" ry="25" fill="none" stroke="#1769aa" stroke-width="2"/><path d="M300 40V145" stroke="#c33" stroke-dasharray="4 3"/><text x="310" y="95">h</text><text x="320" y="35">r</text>'),
+ vernier:svg('<path d="M60 45H490M60 70H490" stroke="#263b53" stroke-width="3"/><path d="M90 35V80M130 35V80M170 35V80M210 35V80M250 35V80M290 35V80M330 35V80M370 35V80M410 35V80" stroke="#1769aa" stroke-width="2"/><path d="M180 110H520M180 95V125M210 95V125M240 95V125M270 95V125M300 95V125M330 95V125M360 95V125M390 95V125M420 95V125M450 95V125" stroke="#c33" stroke-width="2"/><text x="60" y="20">Main scale</text><text x="180" y="155">Vernier scale (schematic)</text>')
 };
 function mathShort(seed,paperNo){
  const n=seed*3+paperNo, a=2+n%7,b=3+n%5;
@@ -52,7 +56,7 @@ function mathLong(seed,paperNo,index){
   ]}),
   ()=>({prompt:"A solid cylinder has radius "+(5+n%5)+" cm and height "+(12+n%8)+" cm. Use π=22/7.",parts:[
    part("(a)","Calculate the diameter of the cylinder.",2,["d=2r (2)."],"Twice the radius."),
-   part("(b)","Calculate its volume.",3,["V=πr²h (1).","Substitute values (1).","Evaluate in cm³ (1)."],"V=πr²h."),
+   part("(b)","Calculate its volume.",3,["V=πr²h (1).","Substitute values (1).","Evaluate in cm³ (1)."],"V=πr²h.",diagrams.cylinder),
    part("(c)","Calculate its curved surface area.",2,["CSA=2πrh (2)."],"CSA=2πrh."),
    part("(d)","Convert its volume into litres.",3,["Use 1000 cm³=1 litre (1).","Divide volume by 1000 (1).","State capacity in litres (1)."],"Litres = volume in cm³ ÷ 1000.")
   ]}),
@@ -77,7 +81,7 @@ function mathLong(seed,paperNo,index){
   ]}),
   ()=>({prompt:"A circle has centre C("+(2+n%4)+", "+(−1-n%4)+") and radius "+(4+n%3)+" units.",parts:[
    part("(a)","State the general equation of a circle with centre (h,k) and radius r.",2,["(x−h)²+(y−k)²=r² (2)."],"(x−h)²+(y−k)²=r²."),
-   part("(b)","Write the equation of the given circle.",3,["Substitute centre coordinates (1).","Substitute radius squared (1).","Simplify equation (1)."],"Substitute h, k and r."),
+   part("(b)","Write the equation of the given circle.",3,["Substitute centre coordinates (1).","Substitute radius squared (1).","Simplify equation (1)."],"Substitute h, k and r.",diagrams.circle),
    part("(c)","Calculate the diameter.",2,["d=2r (2)."],"Diameter = 2r."),
    part("(d)","Determine whether the point ("+(2+n%4)+", "+(3+n%4)+") lies on the circle.",3,["Substitute point into circle equation (1).","Evaluate left-hand side (1).","Compare with r² and conclude (1)."],"A point lies on the circle if its substitution satisfies the equation.")
   ]}),
@@ -143,7 +147,7 @@ function physicsA(seed,paperNo,index){
   ["State the energy change in a falling object when air resistance is negligible.",1,["Gravitational potential energy changes to kinetic energy (1)."],"GPE to KE."]
  ];
  const [prompt,marks,scheme,answer]= (paperNo===1?mechanics:optics)[index% (paperNo===1?mechanics.length:optics.length)];
- return q(index+1,"A",[part("",prompt,marks,scheme,answer)],false);
+ return q(index+1,"A",[part("(a)",prompt,marks,scheme,answer,index===0?diagrams.vernier:null)],false);
 }
 function physicsB(seed,paperNo,index){
  const n=seed*11+index*5+paperNo, m=2+n%6, u=3+n%5, v=u+4+n%7, t=2+n%4, R=3+n%6, I=2+n%4, V=R*I, freq=2+n%6, lam=(0.4+0.2*(n%5)), temp=20+5*(n%8);
