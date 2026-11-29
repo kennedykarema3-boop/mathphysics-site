@@ -1145,3 +1145,27 @@ body:not(.app-ready)::after {
 .exam-choice-toggle input{margin-right:8px}
 .exam-diagram{margin:14px 0;padding:8px;background:#fff;border:1px solid var(--border);border-radius:10px;overflow-x:auto}
 .exam-diagram svg{display:block;max-width:100%;height:auto}
+
+
+/* Structured exam navigation, live progress and marking print controls */
+.exam-progress-status{margin:14px 0 8px;padding:10px 12px;border-radius:9px;background:var(--primary-soft);color:var(--text);font-weight:700;font-size:.92rem}
+.exam-question-nav{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+.exam-question-jump{min-width:36px;min-height:36px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.exam-question-jump:hover,.exam-question-jump:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.exam-question-jump.is-answered{border-color:var(--good);background:var(--good-soft);color:var(--text)}
+.exam-question-jump.is-selected{box-shadow:inset 0 0 0 2px var(--accent)}
+.exam-selection-status{font-weight:700;color:var(--primary)}
+.exam-section-heading{scroll-margin-top:110px}
+.exam-question{scroll-margin-top:110px}
+.exam-diagram{max-width:100%;overflow-x:auto;margin:12px 0}
+.exam-diagram svg{display:block;max-width:100%;height:auto}
+@media(max-width:650px){
+ .exam-toolbar{top:0;align-items:flex-start}
+ .exam-question-nav{gap:5px;padding:9px}
+ .exam-question-jump{min-width:34px;min-height:34px}
+}
+@media print{
+ body.printing-marking-scheme #exam-workspace{display:none!important}
+ body.printing-marking-scheme #exam-results{display:block!important}
+ body.printing-marking-scheme #site-header,body.printing-marking-scheme #site-footer{display:none!important}
+}
