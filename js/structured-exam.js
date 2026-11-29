@@ -12,6 +12,14 @@
   }catch(e){/* storage may be unavailable; the exam remains usable */}
  }
  function clearDraft(id){try{sessionStorage.removeItem(draftKey(id));}catch(e){}}
+ function recordStructuredExamResult(score){
+  try{
+   const key="mathphysics-question-exam-history-v1";
+   const history=JSON.parse(localStorage.getItem(key)||"[]");
+   history.unshift({examType:"structured-paper",subject:paper.subject,paperName:paper.paper,paperNumber:paper.paperNumber||null,date:new Date().toISOString(),score,total:paper.totalMarks,percent:Math.round(score/paper.totalMarks*100),topics:[]});
+   localStorage.setItem(key,JSON.stringify(history.slice(0,100)));
+  }catch(e){/* the exam result remains visible even if browser storage is blocked */}
+ }
  function updateAttemptProgress(){
   if(!paper)return;
   const parts=paper.questions.reduce((n,q)=>n+q.parts.length,0);
@@ -90,6 +98,7 @@
    const finish=byId("finish-marking");if(finish.disabled)return;
    updateScore();const score=Number(results.querySelector("#self-score").textContent);const pct=results.querySelector("#self-percent").textContent;
    if(typeof saveQuizResult==="function")saveQuizResult("exam-"+paper.id,score,paper.totalMarks);
+   recordStructuredExamResult(score);
    const msg=document.createElement("p");msg.className="marking-complete";msg.textContent="Self-assessed result: "+score+" / "+paper.totalMarks+" ("+pct+"). This attempt has been added to your browser-based study progress.";results.querySelector(".exam-result-head").appendChild(msg);
    finish.disabled=true;finish.textContent="Marking saved";
   });
