@@ -239,6 +239,7 @@ for(let i=1;i<=5;i++){
  }
 }
 window.EXAM_PAPERS=(window.EXAM_PAPERS||[]).concat(added);
+window.EXAM_PAPERS.forEach(p=>{if(!p.paperNumber){const match=String(p.paper||"").match(/Paper\\s+(\\d+)/);if(match)p.paperNumber=Number(match[1]);}});
 const grid=document.querySelector(".exam-grid");
 if(grid){
  grid.innerHTML="";
