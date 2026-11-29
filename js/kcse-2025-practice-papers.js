@@ -27,7 +27,7 @@ function mathShort(seed,paperNo){
   ()=>[part("(a)","Solve for x: "+a+"(x − "+b+") = "+(a*(b+4))+".",3,["Expand the bracket (1).","Collect terms and divide by the coefficient of x (1).","State x (1)."],"x = "+(b+4)+".")],
   ()=>[part("(a)","A shop gives a discount of "+(5+n%16)+"% on an item marked KSh "+(900+25*n)+". Calculate the discount and sale price.",3,["Discount = rate/100 × marked price (1).","Calculate discount (1).","Subtract from marked price (1)."],"Calculate the stated percentage of the marked price and subtract it.")],
   ()=>[part("(a)","Find the gradient of the line joining A( "+(1+n%4)+", "+(2+n%5)+") and B("+(5+n%4)+", "+(8+n%5)+").",3,["Use m=(y₂−y₁)/(x₂−x₁) (1).","Substitute coordinates (1).","Evaluate gradient (1)."],"Gradient = change in y ÷ change in x.")],
-  ()=>[part("(a)","A regular polygon has an exterior angle of "+(18+6*(n%8))+"°. Find the number of sides.",3,["Sum of exterior angles = 360° (1).","Divide 360° by the exterior angle (1).","State the number of sides (1)."],"Number of sides = 360° ÷ exterior angle.")],
+  ()=>[part("(a)","A regular polygon has an exterior angle of "+[24,30,40,45,60,72,90,120][n%8]+"°. Find the number of sides.",3,["Sum of exterior angles = 360° (1).","Divide 360° by the exterior angle (1).","State the number of sides (1)."],"Number of sides = 360° ÷ exterior angle.")],
   ()=>[part("(a)","The first four values are "+(4+n%5)+", "+(6+n%5)+", "+(8+n%5)+" and x. If their mean is "+(7+n%5)+", find x.",3,["Use mean = sum ÷ number (1).","Find the required total (1).","Subtract known values to obtain x (1)."],"x = 4 × mean − sum of the three known values.")],
   ()=>[part("(a)","A bag contains "+(3+n%4)+" red and "+(4+n%5)+" blue counters. One counter is selected at random. Find the probability that it is red.",3,["Find total number of counters (1).","Identify favourable outcomes (1).","Write probability in simplest form (1)."],"Probability = red counters ÷ total counters.")]
  ];
@@ -125,7 +125,7 @@ function physicsA(seed,paperNo,index){
   ["Explain why a clinical thermometer has a constriction near the bulb.",2,["Constriction prevents mercury from flowing back immediately (1).","It retains the maximum reading for reading after removal (1)."],"It prevents immediate return of the mercury column."],
   ["State the SI unit of specific heat capacity and what it represents.",2,["J kg⁻¹ K⁻¹ (1).","Energy to raise 1 kg by 1 K (1)."],"J kg⁻¹ K⁻¹; energy required per kilogram per kelvin."],
   ["A liquid has mass "+(0.2+0.1*(n%5)).toFixed(1)+" kg and is heated by "+(10+5*(n%6))+" K. If c=4200 J kg⁻¹ K⁻¹, calculate heat gained.",2,["Q=mcΔT (1).","Correct substitution and joules (1)."],"Q=mcΔT."],
-  ["Name the mode of heat transfer that can occur through a vacuum.",1,["Radiation (1)."],"Radiation."],
+  ["Name the mode of heat transfer that can occur through a vacuum and explain why it can do so.",2,["Radiation (1).","It does not require a material medium (1)."],"Radiation transfers energy through electromagnetic waves and needs no material medium."],
   ["State one method of reducing heat loss from a hot-water tank.",1,["Insulation / lagging / reflective surface (1)."],"Insulation or lagging."],
   ["A spring extends by "+(2+n%5)+" cm under a force of "+(4+2*n%8)+" N. Calculate its spring constant in N/m.",2,["Convert extension to metres (1).","k=F/x (1)."],"k=F/x."],
   ["Give one difference between mass and weight.",2,["Mass is amount of matter; weight is gravitational force (1).","Mass in kg; weight in N (1)."],"Mass is scalar/in kg; weight is force/in N."]
@@ -137,13 +137,13 @@ function physicsA(seed,paperNo,index){
   ["Define the principal focus of a converging lens.",2,["Point where rays parallel to principal axis converge after refraction (2)."],"Point where parallel rays converge after refraction."],
   ["State the SI unit of electric charge.",1,["Coulomb (C) (1)."],"Coulomb."],
   ["A charge of "+(10+5*n)+" C flows in "+(2+n%6)+" s. Calculate current.",2,["I=Q/t (1).","Substitute and give A (1)."],"I=Q/t."],
-  ["State one factor that affects the resistance of a wire.",1,["Length / cross-sectional area / material / temperature (1)."],"Length, area, material or temperature."],
-  ["Name the rule used to determine the direction of force on a current-carrying conductor in a magnetic field.",1,["Fleming's left-hand rule (1)."],"Fleming's left-hand rule."],
+  ["State two factors that affect the resistance of a wire.",2,["Any two: length, cross-sectional area, material or temperature (1 each)."],"Length, cross-sectional area, material and temperature affect resistance."],
+  ["Name the rule used to determine the direction of force on a current-carrying conductor in a magnetic field and state what it predicts.",2,["Fleming's left-hand rule (1).","It relates the directions of field, current and force/motion (1)."],"Fleming's left-hand rule gives the force direction from field and current directions."],
   ["State one use of a step-up transformer.",2,["Increases alternating voltage (1).","Valid use e.g. power transmission (1)."],"Raises voltage for efficient transmission."],
   ["What is meant by the half-life of a radioactive substance?",2,["Time taken for half the radioactive nuclei/activity to decay (2)."],"Time for activity or undecayed nuclei to halve."],
-  ["State one advantage of using a fuse with the correct current rating in an electrical appliance.",1,["It melts and breaks the circuit when excessive current flows (1)."],"It interrupts an over-current fault."],
-  ["State the function of a lubricant in a machine.",1,["Reduces friction and wear between moving surfaces (1)."],"Reduces friction and wear."],
-  ["State one difference between evaporation and boiling.",1,["Evaporation occurs at the surface at any temperature; boiling occurs throughout at a fixed boiling point (1)."],"Evaporation is a surface process; boiling occurs throughout the liquid."],
+  ["State the function of a correctly rated fuse and explain why its rating matters.",2,["It melts and breaks the circuit when excessive current flows (1).","The rating must be above normal operating current but low enough to break an unsafe excess current (1)."],"A fuse protects against excessive current; its rating must suit the appliance."],
+  ["State the function of a lubricant in a machine and give one resulting benefit.",2,["Reduces friction between moving surfaces (1).","Reduces wear or heat loss (1)."],"Lubrication reduces friction and wear."],
+  ["Give two differences between evaporation and boiling.",2,["Evaporation occurs at the surface; boiling occurs throughout the liquid (1).","Evaporation can occur at many temperatures; boiling occurs at a fixed boiling point for a given pressure (1)."],"Evaporation is a surface process at a range of temperatures; boiling occurs throughout at the boiling point."],
   ["State the energy change in a falling object when air resistance is negligible.",1,["Gravitational potential energy changes to kinetic energy (1)."],"GPE to KE."]
  ];
  const [prompt,marks,scheme,answer]= (paperNo===1?mechanics:optics)[index% (paperNo===1?mechanics.length:optics.length)];
@@ -152,7 +152,7 @@ function physicsA(seed,paperNo,index){
 function physicsB(seed,paperNo,index){
  const n=seed*11+index*5+paperNo, m=2+n%6, u=3+n%5, v=u+4+n%7, t=2+n%4, R=3+n%6, I=2+n%4, V=R*I, freq=2+n%6, lam=(0.4+0.2*(n%5)), temp=20+5*(n%8);
  const data=paperNo===1?[
-  {title:"Motion and forces",diagram:diagrams.lever,parts:[
+  {title:"Motion and forces",diagram:null,parts:[
    part("(a)","Define acceleration and state its SI unit.",2,["Rate of change of velocity (1).","m/s² (1)."],"Acceleration is change in velocity per unit time, m/s²."),
    part("(b)","A vehicle of mass "+(m*100)+" kg changes velocity from "+u+" m/s to "+v+" m/s in "+t+" s. Calculate acceleration.",3,["a=(v−u)/t (1).","Substitute values (1).","Evaluate with unit (1)."],"a=(v−u)/t."),
    part("(c)","Calculate the distance travelled assuming uniform acceleration.",3,["s=(u+v)t/2 (1).","Substitute (1).","Evaluate in metres (1)."],"s=(u+v)t/2."),
@@ -218,7 +218,7 @@ function physicsB(seed,paperNo,index){
  return q(15+index,"B",v.parts,false);
 }
 function makePhysics(seed,paperNo){
- const shortMarks=[2,2,2,2,2,2,2,2,2,2,2,1,1,1]; // 25 marks over questions 1–14
+ const shortMarks=paperNo===1?[2,2,1,2,1,2,2,2,2,2,2,1,2,2]:[2,2,1,2,1,2,2,2,2,2,2,2,2,1]; // 25 marks in either paper
  const questions=[];
  for(let i=0;i<14;i++){
   const qi=physicsA(seed+i,paperNo,i);
