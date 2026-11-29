@@ -79,7 +79,7 @@ function mathLong(seed,paperNo,index){
    part("(c)","Solve f(x)=0.",2,["Set each factor to zero (1).","State both roots (1)."],"Set each linear factor to zero."),
    part("(d)","State the coordinates of the turning point's x-coordinate.",3,["Use x=−b/(2a) (1).","Substitute coefficients (1).","Evaluate x-coordinate (1)."],"x-coordinate = −coefficient of x ÷ 2.")
   ]}),
-  ()=>({prompt:"A circle has centre C("+(2+n%4)+", "+(−1-n%4)+") and radius "+(4+n%3)+" units.",parts:[
+  ()=>({prompt:"A circle has centre C("+(2+n%4)+", "+(-1-n%4)+") and radius "+(4+n%3)+" units.",parts:[
    part("(a)","State the general equation of a circle with centre (h,k) and radius r.",2,["(x−h)²+(y−k)²=r² (2)."],"(x−h)²+(y−k)²=r²."),
    part("(b)","Write the equation of the given circle.",3,["Substitute centre coordinates (1).","Substitute radius squared (1).","Simplify equation (1)."],"Substitute h, k and r.",diagrams.circle),
    part("(c)","Calculate the diameter.",2,["d=2r (2)."],"Diameter = 2r."),
@@ -150,12 +150,12 @@ function physicsA(seed,paperNo,index){
  return q(index+1,"A",[part("(a)",prompt,marks,scheme,answer,index===0?diagrams.vernier:null)],false);
 }
 function physicsB(seed,paperNo,index){
- const n=seed*11+index*5+paperNo, m=2+n%6, u=3+n%5, v=u+4+n%7, t=2+n%4, R=3+n%6, I=2+n%4, V=R*I, freq=2+n%6, lam=(0.4+0.2*(n%5)), temp=20+5*(n%8);
+ const n=seed*11+index*5+paperNo, m=2+n%6, u=3+n%5, finalV=u+4+n%7, t=2+n%4, R=3+n%6, I=2+n%4, V=R*I, freq=2+n%6, lam=(0.4+0.2*(n%5)), temp=20+5*(n%8);
  const data=paperNo===1?[
   {title:"Motion and forces",diagram:null,parts:[
    part("(a)","Define acceleration and state its SI unit.",2,["Rate of change of velocity (1).","m/s² (1)."],"Acceleration is change in velocity per unit time, m/s²."),
-   part("(b)","A vehicle of mass "+(m*100)+" kg changes velocity from "+u+" m/s to "+v+" m/s in "+t+" s. Calculate acceleration.",3,["a=(v−u)/t (1).","Substitute values (1).","Evaluate with unit (1)."],"a=(v−u)/t."),
-   part("(c)","Calculate the distance travelled assuming uniform acceleration.",3,["s=(u+v)t/2 (1).","Substitute (1).","Evaluate in metres (1)."],"s=(u+v)t/2."),
+   part("(b)","A vehicle of mass "+(m*100)+" kg changes velocity from "+u+" m/s to "+finalV+" m/s in "+t+" s. Calculate acceleration.",3,["a=(v−u)/t (1).","Substitute values (1).","Evaluate with unit (1)."],"a=(v−u)/t."),
+   part("(c)","Calculate the distance travelled assuming uniform acceleration.",3,["s=(u+finalV)t/2 (1).","Substitute (1).","Evaluate in metres (1)."],"s=(u+v)t/2."),
    part("(d)","Calculate the resultant force and state the direction of the force.",3,["F=ma (1).","Substitute mass and acceleration (1).","State magnitude and direction (1)."],"F=ma, in direction of acceleration.")
   ]},
   {title:"Moments and equilibrium",diagram:diagrams.lever,parts:[
