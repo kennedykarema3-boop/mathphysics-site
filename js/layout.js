@@ -453,9 +453,57 @@ function setupAppBackNavigation() {
     history.pushState({ mpPage: true }, "", here);
   }
 
+  // On the dashboard, keep one extra history entry on top. Back then lands on
+  // the dashboard itself, which asks whether to exit or stay.
+  if (isDashboardPage(here) && !(history.state && history.state.mpGuard)) {
+    history.pushState({ mpGuard: true }, "", location.href);
+  }
+
   window.addEventListener("popstate", function (event) {
-    if (event.state && event.state.mpDashboard) location.replace("index.html");
+    if (event.state && event.state.mpDashboard) {
+      location.replace("index.html");
+      return;
+    }
+    if (isDashboardPage(appPageName()) && !(event.state && event.state.mpGuard)) {
+      showExitPrompt();
+    }
   });
+}
+
+function showExitPrompt() {
+  // Never stack prompts, and never show this on top of the agreement screen.
+  if (document.querySelector(".terms-gate")) return;
+
+  const overlay = document.createElement("div");
+  overlay.className = "terms-gate exit-prompt";
+  overlay.innerHTML = `
+    <div class="terms-card" role="alertdialog" aria-modal="true" aria-labelledby="exit-title">
+      <h2 id="exit-title">Leave MathPhysics Hub?</h2>
+      <p>Do you want to exit the app, or stay on the dashboard?</p>
+      <p>
+        <button class="btn" id="exit-app" type="button">Exit</button>
+        <button class="btn btn-light" id="exit-stay" type="button">Stay</button>
+      </p>
+    </div>`;
+  document.body.appendChild(overlay);
+
+  const behind = Array.from(document.body.children).filter(function (el) { return el !== overlay; });
+  behind.forEach(function (el) { el.setAttribute("inert", ""); });
+
+  function close() {
+    overlay.remove();
+    behind.forEach(function (el) { el.removeAttribute("inert"); });
+  }
+
+  document.getElementById("exit-app").addEventListener("click", function () {
+    close();
+    history.back();   // leaves the app when the dashboard is the first page
+  });
+  document.getElementById("exit-stay").addEventListener("click", function () {
+    close();
+    history.pushState({ mpGuard: true }, "", location.href);   // keep the prompt for next time
+  });
+  document.getElementById("exit-stay").focus();
 }
 
 buildLayout();
