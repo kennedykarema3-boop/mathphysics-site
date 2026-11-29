@@ -2,13 +2,13 @@
 (function(){
  const byId=id=>document.getElementById(id);
  const picker=byId("exam-picker"),workspace=byId("exam-workspace"),results=byId("exam-results");
- let paper=null,remaining=0,timer=null,submitted=false,answers={};
+ let paper=null,remaining=0,deadlineAt=0,timer=null,submitted=false,answers={};
  const draftKey=id=>"mathphysics-exam-draft:"+id;
  function persistDraft(){
   if(!paper||submitted)return;
   try{
    const selected=Array.from(byId("exam-questions").querySelectorAll(".optional-question:checked")).map(el=>Number(el.dataset.question));
-   sessionStorage.setItem(draftKey(paper.id),JSON.stringify({remaining,answers,selected}));
+   sessionStorage.setItem(draftKey(paper.id),JSON.stringify({remaining,deadlineAt:deadlineAt||Date.now()+remaining*1000,answers,selected}));
   }catch(e){/* storage may be unavailable; the exam remains usable */}
  }
  function clearDraft(id){try{sessionStorage.removeItem(draftKey(id));}catch(e){}}
@@ -38,14 +38,15 @@
   stopTimer();paper=(window.EXAM_PAPERS||STRUCTURED_PAPERS).find(p=>p.id===id);if(!paper)return;
   let draft=null;
   try{draft=JSON.parse(sessionStorage.getItem(draftKey(id))||"null");}catch(e){draft=null;}
-  remaining=draft&&Number.isFinite(draft.remaining)?Math.max(0,Math.min(paper.duration*60,draft.remaining)):paper.duration*60;
+  remaining=draft&&Number.isFinite(draft.remaining)?Math.max(0,Math.min(paper.duration*60,draft.deadlineAt?Math.ceil((draft.deadlineAt-Date.now())/1000):draft.remaining)):paper.duration*60;
+  deadlineAt=draft&&Number.isFinite(draft.deadlineAt)?draft.deadlineAt:Date.now()+remaining*1000;
   submitted=false;answers=draft&&draft.answers&&typeof draft.answers==="object"?draft.answers:{};
   picker.hidden=true;results.hidden=true;workspace.hidden=false;
   byId("exam-name").textContent=(paper.year?paper.year+" ":"")+paper.subject+" "+paper.paper;
   byId("exam-meta").textContent=paper.questions.length+" questions set · "+paper.totalMarks+" marks"+(paper.choiceCount?" · Answer all Section I and any "+paper.choiceCount+" Section II questions":"");
   byId("exam-clock").textContent=fmt(remaining);byId("exam-clock").classList.remove("time-low");
   byId("exam-instructions").innerHTML=(paper.sectionInstructions||paper.instructions).map(x=>"<li>"+esc(x)+"</li>").join("");
-  byId("exam-questions").innerHTML=paper.questions.map((q,index)=>(index===0||paper.questions[index-1].section!==q.section?'<h3 class="exam-section-heading">SECTION '+q.section+'</h3>':'')+'<article class="exam-question" data-question-number="'+q.number+'"><div class="exam-qhead"><h2>Question '+q.number+'</h2><b>'+q.marks+' marks</b></div>'+(q.optional?'<label class="exam-choice-toggle"><input type="checkbox" class="optional-question" data-question="'+q.number+'" '+(draft&&Array.isArray(draft.selected)?(draft.selected.includes(q.number)?'checked':''):(index<21?'checked':''))+'> Include this Section II question</label>':'')+q.parts.map((part,i)=>'<div class="exam-part"><p><b>'+esc(part.label)+' </b>'+esc(part.prompt)+' <span class="mark-value">['+part.marks+' marks]</span></p>'+(part.diagram?'<div class="exam-diagram">'+part.diagram+'</div>':'')+'<textarea class="exam-answer" rows="4" data-key="'+q.number+'-'+i+'" placeholder="Write your working and final answer here..."></textarea></div>').join("")+'</article>').join("");
+  byId("exam-questions").innerHTML=paper.questions.map((q,index)=>(index===0||paper.questions[index-1].section!==q.section?'<h3 class="exam-section-heading">SECTION '+q.section+'</h3>':'')+'<article class="exam-question" data-question-number="'+q.number+'"><div class="exam-qhead"><h2>Question '+q.number+'</h2><b>'+q.marks+' marks</b></div>'+(q.optional?'<label class="exam-choice-toggle"><input type="checkbox" class="optional-question" data-question="'+q.number+'" '+(draft&&Array.isArray(draft.selected)?(draft.selected.includes(q.number)?'checked':''):(paper.questions.slice(0,index).filter(item=>item.optional).length<paper.choiceCount?'checked':''))+'> Include this Section II question</label>':'')+q.parts.map((part,i)=>'<div class="exam-part"><p><b>'+esc(part.label)+' </b>'+esc(part.prompt)+' <span class="mark-value">['+part.marks+' marks]</span></p>'+(part.diagram?'<div class="exam-diagram">'+part.diagram+'</div>':'')+'<textarea class="exam-answer" rows="4" data-key="'+q.number+'-'+i+'" placeholder="Write your working and final answer here..."></textarea></div>').join("")+'</article>').join("");
   byId("exam-questions").querySelectorAll("textarea").forEach(el=>{
    el.value=answers[el.dataset.key]||"";
    el.addEventListener("input",()=>{answers[el.dataset.key]=el.value;persistDraft();updateAttemptProgress();});
@@ -63,7 +64,7 @@
   updateAttemptProgress();
   byId("submit-exam").disabled=false;byId("submit-exam").textContent="Submit examination";
   persistDraft();
-  timer=setInterval(()=>{if(submitted)return;remaining--;byId("exam-clock").textContent=fmt(remaining);if(remaining<=300)byId("exam-clock").classList.add("time-low");if(remaining%5===0)persistDraft();if(remaining<=0){stopTimer();submit(true);}},1000);
+  timer=setInterval(()=>{if(submitted)return;remaining=Math.max(0,Math.ceil((deadlineAt-Date.now())/1000));byId("exam-clock").textContent=fmt(remaining);if(remaining<=300)byId("exam-clock").classList.add("time-low");if(remaining%5===0)persistDraft();if(remaining<=0){stopTimer();submit(true);}},1000);
   workspace.scrollIntoView({behavior:"smooth",block:"start"});
  }
  function submit(auto){
@@ -73,7 +74,7 @@
   if(paper.choiceCount&&selected!==paper.choiceCount){if(auto){const choices=byId("exam-questions").querySelectorAll(".optional-question");choices.forEach((el,i)=>{el.checked=i<paper.choiceCount;});}else{alert("Select exactly "+paper.choiceCount+" questions from Section II before submitting.");return;}}
   if(!auto&&!confirm("Submit this paper now? You have entered answers in "+filled+" of "+paper.questions.reduce((n,q)=>n+q.parts.length,0)+" parts. You cannot edit answers after submission."))return;
   submitted=true;stopTimer();clearDraft(paper.id);byId("submit-exam").disabled=true;
-  byId("exam-clock").textContent=auto?"TIME EXPIRED":fmt(remaining);
+  byId("exam-clock").textContent=auto?"TIME EXPIRED":fmt(remaining);deadlineAt=0;
   byId("exam-questions").querySelectorAll("textarea").forEach(el=>{el.disabled=true;});
   renderMarking(auto);
  }
