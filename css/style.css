@@ -152,6 +152,14 @@ button, input, select { font-family: inherit; }
 .terms-check { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; font-weight: 600; }
 .terms-check input { width: 20px; height: 20px; flex: 0 0 auto; margin-top: 2px; }
 #terms-accept:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Printed terms: hide the site chrome and buttons, show the signature block */
+.print-only { display: none; }
+@media print {
+  .no-print, #site-header, #site-footer, .breadcrumb { display: none !important; }
+  .print-only { display: block; }
+  .agreement-block { margin-top: 28px; page-break-inside: avoid; }
+}
 .hero h1 { font-size: 2.2rem; color: var(--primary); }
 .hero p { color: var(--muted); max-width: 560px; margin: 0 auto; font-size: 1.05rem; }
 .hero-stats { display: flex; justify-content: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
