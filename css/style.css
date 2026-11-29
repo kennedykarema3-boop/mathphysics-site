@@ -1189,3 +1189,6 @@ body:not(.app-ready)::after {
 .exam-filter-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
 .exam-filter-actions .exam-filter-count{margin:0}
 @media(max-width:650px){.exam-filter-actions{align-items:stretch}.exam-filter-actions .btn{width:100%}}
+
+.exam-question-context{margin:10px 0 14px;padding:12px 14px;border-left:4px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-weight:650;line-height:1.55}
+.marking-question>.exam-question-context{margin-top:12px}
