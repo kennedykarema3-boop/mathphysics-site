@@ -1185,3 +1185,7 @@ body:not(.app-ready)::after {
 .skip-link:focus{top:12px}
 .footer-legal{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 4px;font-size:.9rem}
 .footer-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+.exam-filter-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.exam-filter-actions .exam-filter-count{margin:0}
+@media(max-width:650px){.exam-filter-actions{align-items:stretch}.exam-filter-actions .btn{width:100%}}
