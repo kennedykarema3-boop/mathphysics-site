@@ -1,26 +1,28 @@
 /* =========================================================
    cloud-sync.js — optional copy of learner progress in
-   Supabase. Only used after a learner signs in with the email
+   Supabase. Used only after a learner signs in with the email
    link on account.html. Progress is always saved on the device
-   first. When the device is online, this merges the cloud copy
-   with the device copy, so nothing is lost, then saves the
-   result to the cloud.
+   first. When the device is online, this merges the progress of
+   the signed-in account and any linked accounts, saves the result,
+   and keeps this browser registered (three devices per account).
    ========================================================= */
 (function () {
   if (window.CloudSync) return;
 
   const SUPABASE_URL = "https://hwbazturbtgzalsdcezl.supabase.co";
   // Publishable key: designed for use in browser code. Row Level Security
-  // in Supabase limits each signed-in learner to their own row.
+  // in Supabase limits each learner to their own data and linked accounts.
   const SUPABASE_KEY = "sb_publishable_RKHMCdaVqxzqJ9vsjkSXlg_D9QWqsUL";
   const LIBRARY_URL = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
-  const TABLE = "learner_progress";
+  const PROGRESS_TABLE = "learner_progress";
+  const DEVICES_TABLE = "learner_devices";
 
   // Same storage keys as progress.js
   const PROGRESS_KEY = "mathphysics-progress";
   const ACTIVITY_KEY = "mathphysics-activity";
   // Sync-only keys
   const FLAG_KEY = "mathphysics-cloud-sync";              // "on" after sign-in
+  const DEVICE_KEY = "mathphysics-device-id";             // random id for this browser
   const PENDING_CLEAR_KEY = "mathphysics-cloud-clear";    // set by a reset, applied on next sync
   const LAST_SYNC_KEY = "mathphysics-cloud-last-sync";
   const MAX_DAYS = 90;
@@ -69,6 +71,65 @@
     return clientPromise;
   }
 
+  /* A random id for this browser, kept on the device */
+  function deviceId() {
+    try {
+      let id = localStorage.getItem(DEVICE_KEY);
+      if (!id || id.length < 8) {
+        const random = (window.crypto && window.crypto.randomUUID)
+          ? window.crypto.randomUUID()
+          : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+        id = "dev-" + random;
+        localStorage.setItem(DEVICE_KEY, id);
+      }
+      return id;
+    } catch (e) {
+      return null;   // storage blocked: this browser cannot be registered
+    }
+  }
+
+  function deviceLabel() {
+    const ua = (navigator && navigator.userAgent) || "";
+    if (/iPhone|iPad|iPod/.test(ua)) return "iPhone or iPad";
+    if (/Android/.test(ua)) return "Android phone or tablet";
+    if (/Windows/.test(ua)) return "Windows computer";
+    if (/Macintosh|Mac OS/.test(ua)) return "Mac";
+    if (/Linux/.test(ua)) return "Linux computer";
+    return "Other device";
+  }
+
+  /* Why the server refused this device, if it did */
+  function blockedReason(error) {
+    const text = String((error && (error.message || error.code)) || "");
+    if (text.indexOf("device_limit_reached") !== -1) return "limit";
+    if (text.indexOf("device_revoked") !== -1) return "revoked";
+    return null;
+  }
+
+  /* Missing link functions (not set up yet) rather than a real failure */
+  function isMissingFunction(error) {
+    const code = String((error && error.code) || "");
+    const message = String((error && error.message) || "");
+    return code === "PGRST202" || code === "42883" || /could not find|does not exist/i.test(message);
+  }
+
+  function signOutLocal(client) {
+    removeKey(FLAG_KEY);
+    // Local scope: signs out this browser only, not the learner's other devices
+    return client.auth.signOut({ scope: "local" }).catch(function () {});
+  }
+
+  function registerDevice(client, userId, id) {
+    return client.from(DEVICES_TABLE).upsert({
+      user_id: userId,
+      device_id: id,
+      label: deviceLabel(),
+      last_seen: new Date().toISOString()
+    }, { onConflict: "user_id,device_id" }).then(function (result) {
+      if (result.error) throw result.error;
+    });
+  }
+
   /* Merge two progress maps without losing any learner's results */
   function mergeProgress(local, remote) {
     const a = local || {};
@@ -114,22 +175,34 @@
     } catch (e) { /* ignore */ }
   }
 
-  function saveRemote(client, userId, doc) {
-    return client.from(TABLE).upsert({
-      user_id: userId,
-      progress: doc.progress,
-      activity: doc.activity,
-      updated_at: new Date().toISOString()
-    }, { onConflict: "user_id" }).then(function (result) {
-      if (result.error) throw result.error;
+  /* Saves one merged record to this learner and every linked account.
+     Falls back to this account's own record until the link functions exist. */
+  function saveGroup(client, userId, doc) {
+    return client.rpc("save_group_progress", { p: doc.progress, a: doc.activity }).then(function (result) {
+      if (!result.error) return;
+      if (!isMissingFunction(result.error)) throw result.error;
+      return client.from(PROGRESS_TABLE).upsert({
+        user_id: userId,
+        progress: doc.progress,
+        activity: doc.activity,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "user_id" }).then(function (own) {
+        if (own.error) throw own.error;
+      });
     });
   }
 
-  /* Pull, merge, save locally, push. Runs one at a time. */
+  /* Register this browser, pull progress for this account and linked accounts,
+     merge everything, save locally, save to the cloud. Runs one at a time. */
   function syncNow() {
     if (running) return running;
     running = (async function () {
       if (!navigator.onLine) { report("offline"); return; }
+      const thisDevice = deviceId();
+      if (!thisDevice) {
+        report("error", { message: "This browser does not allow saving on the device, so sync is off." });
+        return;
+      }
       const client = await getClient();
       const sessionResult = await client.auth.getSession();
       const session = sessionResult.data && sessionResult.data.session;
@@ -140,23 +213,35 @@
       }
       const userId = session.user.id;
 
+      try {
+        await registerDevice(client, userId, thisDevice);
+      } catch (error) {
+        const reason = blockedReason(error);
+        if (reason) {
+          await signOutLocal(client);
+          report("device-blocked", { reason: reason });
+          return;
+        }
+        throw error;
+      }
+
       // A reset made while offline: empty the cloud copy before merging
       if (readJSON(PENDING_CLEAR_KEY, false)) {
-        await saveRemote(client, userId, { progress: {}, activity: { days: [], lastTopic: null } });
+        await saveGroup(client, userId, { progress: {}, activity: { days: [], lastTopic: null } });
         removeKey(PENDING_CLEAR_KEY);
       }
 
-      const pulled = await client.from(TABLE).select("progress, activity").eq("user_id", userId).maybeSingle();
+      const pulled = await client.from(PROGRESS_TABLE).select("user_id, progress, activity");
       if (pulled.error) throw pulled.error;
-      const remote = pulled.data || {};
-      const local = localSnapshot();
-      const merged = {
-        progress: mergeProgress(local.progress, remote.progress),
-        activity: mergeActivity(local.activity, remote.activity)
-      };
-      writeJSON(PROGRESS_KEY, merged.progress);
-      writeJSON(ACTIVITY_KEY, merged.activity);
-      await saveRemote(client, userId, merged);
+      let progress = localSnapshot().progress;
+      let activity = localSnapshot().activity;
+      (pulled.data || []).forEach(function (row) {
+        progress = mergeProgress(progress, row.progress);
+        activity = mergeActivity(activity, row.activity);
+      });
+      writeJSON(PROGRESS_KEY, progress);
+      writeJSON(ACTIVITY_KEY, activity);
+      await saveGroup(client, userId, { progress: progress, activity: activity });
       const when = new Date().toISOString();
       writeJSON(LAST_SYNC_KEY, when);
       report("synced", { at: when });
@@ -194,6 +279,8 @@
     clearCloud: clearCloud,
     markSignedIn: function () { try { localStorage.setItem(FLAG_KEY, "on"); } catch (e) { /* storage blocked */ } },
     markSignedOut: function () { removeKey(FLAG_KEY); },
+    signOutLocal: function (client) { return signOutLocal(client); },
+    deviceId: deviceId,
     mergeProgress: mergeProgress,
     mergeActivity: mergeActivity
   };

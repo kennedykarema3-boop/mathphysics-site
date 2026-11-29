@@ -164,3 +164,217 @@ create policy "learners update own progress" on public.learner_progress
   for update to authenticated
   using (user_id = auth.uid())
   with check (user_id = auth.uid());
+
+-- ---------- Devices (up to three active devices per learner) ----------
+-- Removing a device sets revoked_at. A revoked device cannot register again.
+create table if not exists public.learner_devices (
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  device_id  text not null check (char_length(device_id) between 8 and 80),
+  label      text not null default 'Device' check (char_length(label) <= 60),
+  last_seen  timestamptz not null default now(),
+  revoked_at timestamptz,
+  primary key (user_id, device_id)
+);
+
+create or replace function public.enforce_device_limit()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  existing_revoked timestamptz;
+  active_count integer;
+begin
+  perform pg_advisory_xact_lock(hashtext(new.user_id::text));
+
+  select revoked_at into existing_revoked
+  from public.learner_devices
+  where user_id = new.user_id and device_id = new.device_id;
+
+  if found then
+    if existing_revoked is not null then
+      raise exception 'device_revoked' using errcode = 'P0001';
+    end if;
+    return new;
+  end if;
+
+  select count(*) into active_count
+  from public.learner_devices
+  where user_id = new.user_id and revoked_at is null;
+
+  if active_count >= 3 then
+    raise exception 'device_limit_reached' using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$$;
+
+create or replace trigger learner_devices_limit
+  before insert on public.learner_devices
+  for each row execute function public.enforce_device_limit();
+
+create or replace function public.protect_device_row()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.user_id <> old.user_id or new.device_id <> old.device_id then
+    raise exception 'device_row_locked' using errcode = 'P0001';
+  end if;
+  if old.revoked_at is not null and new.revoked_at is null then
+    raise exception 'device_revoked' using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$$;
+
+create or replace trigger learner_devices_protect
+  before update on public.learner_devices
+  for each row execute function public.protect_device_row();
+
+alter table public.learner_devices enable row level security;
+
+drop policy if exists "learners read own devices" on public.learner_devices;
+create policy "learners read own devices" on public.learner_devices
+  for select to authenticated using (user_id = auth.uid());
+
+drop policy if exists "learners add own devices" on public.learner_devices;
+create policy "learners add own devices" on public.learner_devices
+  for insert to authenticated with check (user_id = auth.uid());
+
+drop policy if exists "learners update own devices" on public.learner_devices;
+create policy "learners update own devices" on public.learner_devices
+  for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- ---------- Linked accounts (one learner, two sign-in emails) ----------
+create table if not exists public.learner_links (
+  user_id        uuid not null references auth.users(id) on delete cascade,
+  linked_user_id uuid not null references auth.users(id) on delete cascade,
+  linked_email   text not null,
+  created_at     timestamptz not null default now(),
+  primary key (user_id, linked_user_id),
+  check (user_id <> linked_user_id)
+);
+
+alter table public.learner_links enable row level security;
+
+drop policy if exists "learners read own links" on public.learner_links;
+create policy "learners read own links" on public.learner_links
+  for select to authenticated using (user_id = auth.uid());
+
+-- Link requests are handled only by the functions below (no direct access)
+create table if not exists public.link_requests (
+  id              uuid primary key default gen_random_uuid(),
+  requester_id    uuid not null references auth.users(id) on delete cascade,
+  requester_email text not null,
+  target_email    text not null,
+  created_at      timestamptz not null default now(),
+  expires_at      timestamptz not null default (now() + interval '1 day'),
+  check (lower(target_email) <> lower(requester_email))
+);
+
+alter table public.link_requests enable row level security;
+
+-- Linked learners can read each other's progress (writes go through save_group_progress)
+drop policy if exists "learners read linked progress" on public.learner_progress;
+create policy "learners read linked progress" on public.learner_progress
+  for select to authenticated
+  using (user_id in (select linked_user_id from public.learner_links where user_id = auth.uid()));
+
+create or replace function public.request_link(target text)
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := auth.uid();
+  my_email text := lower(coalesce(auth.email(), ''));
+  other text := lower(trim(coalesce(target, '')));
+  req uuid;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if other !~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$' then raise exception 'invalid_email'; end if;
+  if other = my_email then raise exception 'same_account'; end if;
+  if exists (select 1 from public.learner_links where user_id = me and linked_email = other) then
+    raise exception 'already_linked';
+  end if;
+  if (select count(*) from public.link_requests where requester_id = me and created_at > now() - interval '1 hour') >= 5 then
+    raise exception 'too_many_requests';
+  end if;
+  delete from public.link_requests where requester_id = me and target_email = other;
+  insert into public.link_requests (requester_id, requester_email, target_email)
+    values (me, my_email, other) returning id into req;
+  return req;
+end;
+$$;
+
+create or replace function public.confirm_pending_links()
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := auth.uid();
+  my_email text := lower(coalesce(auth.email(), ''));
+  r record;
+  n integer := 0;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  for r in
+    select * from public.link_requests
+    where target_email = my_email and expires_at > now() and requester_id <> me
+  loop
+    insert into public.learner_links (user_id, linked_user_id, linked_email)
+      values (r.requester_id, me, my_email) on conflict do nothing;
+    insert into public.learner_links (user_id, linked_user_id, linked_email)
+      values (me, r.requester_id, r.requester_email) on conflict do nothing;
+    insert into public.learner_progress (user_id) values (r.requester_id), (me) on conflict (user_id) do nothing;
+    n := n + 1;
+  end loop;
+  delete from public.link_requests where target_email = my_email;
+  return n;
+end;
+$$;
+
+create or replace function public.remove_link(other uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  delete from public.learner_links
+  where (user_id = me and linked_user_id = other) or (user_id = other and linked_user_id = me);
+end;
+$$;
+
+-- Writes one merged progress record to this learner and every linked account
+create or replace function public.save_group_progress(p jsonb, a jsonb)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  insert into public.learner_progress (user_id, progress, activity, updated_at)
+    values (me, p, a, now())
+    on conflict (user_id) do update
+      set progress = excluded.progress, activity = excluded.activity, updated_at = now();
+  update public.learner_progress
+    set progress = p, activity = a, updated_at = now()
+    where user_id in (select linked_user_id from public.learner_links where user_id = me);
+end;
+$$;
+
+revoke execute on function public.enforce_device_limit(), public.protect_device_row() from public, anon, authenticated;
+revoke execute on function public.request_link(text), public.confirm_pending_links(), public.remove_link(uuid), public.save_group_progress(jsonb, jsonb) from public, anon;
+grant execute on function public.request_link(text), public.confirm_pending_links(), public.remove_link(uuid), public.save_group_progress(jsonb, jsonb) to authenticated;

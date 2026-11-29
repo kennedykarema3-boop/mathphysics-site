@@ -10,9 +10,12 @@
 <meta name="theme-color" content="#1f4e79">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <style>
-  #account-form { display: grid; gap: 8px; max-width: 420px; margin-top: 10px; }
-  #account-form input { padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
+  #account-form, #link-form { display: grid; gap: 8px; max-width: 420px; margin-top: 10px; }
+  #account-form input, #link-form input { padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
   #account-signed-in .btn, #account-signed-in .btn-light { margin-right: 8px; margin-top: 8px; }
+  #account-signed-in h3 { margin-top: 18px; }
+  .account-list { list-style: none; padding: 0; margin: 8px 0; }
+  .account-list li { margin: 8px 0; }
 </style>
 </head>
 <body data-page="account">
@@ -38,6 +41,21 @@
 <p id="sync-status" role="status" aria-live="polite">Waiting to sync.</p>
 <button class="btn" id="sync-now" type="button">Sync now</button>
 <button class="btn btn-light" id="sign-out" type="button">Sign out</button>
+
+<h3>Your devices</h3>
+<p>Each account can be used on up to three devices. Remove a device you no longer use to free its place.</p>
+<p id="device-note" role="status" aria-live="polite"></p>
+<ul id="device-list" class="account-list"></ul>
+
+<h3>Linked accounts</h3>
+<p>Link another email address you own, and both accounts share one progress record. We send a sign-in link to that address to confirm the link.</p>
+<form id="link-form" novalidate>
+<label for="link-email">Other email address</label>
+<input id="link-email" type="email" autocomplete="off" required>
+<button class="btn" type="submit">Send link</button>
+</form>
+<p id="link-note" role="status" aria-live="polite"></p>
+<ul id="link-list" class="account-list"></ul>
 </section>
 
 <p id="account-message" role="status" aria-live="polite"></p>

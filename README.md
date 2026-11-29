@@ -50,7 +50,7 @@ quiz, structured-paper and exam-room pages and their data/runner scripts.
 - **Mixed Practice** with "topics to revise" based on wrong answers.
 - **Share my score** button (phone share menu, or WhatsApp on computers).
 - Dark mode follows the phone's setting until the student picks one.
-- **Optional cloud sync (Supabase):** progress is always saved on the device. A learner who signs in on `account.html` (one-time email link, no password) also has it copied to the `learner_progress` table whenever they are online. The device and cloud copies are merged, so nothing is lost. The publishable key in `js/cloud-sync.js` is safe to publish; row-level security limits each learner to their own row. Never put the service-role key in the site.
+- **Optional cloud sync (Supabase):** progress is always saved on the device. A learner who signs in on `account.html` (one-time email link, no password) also has it copied to the `learner_progress` table whenever they are online. The device and cloud copies are merged, so nothing is lost. The publishable key in `js/cloud-sync.js` is safe to publish; row-level security limits each learner to their own row and linked accounts. Each account can be used on up to three devices (the `learner_devices` table enforces this). Linked accounts share one progress record through the functions `request_link`, `confirm_pending_links`, `remove_link` and `save_group_progress` in `supabase/schema.sql`. Never put the service-role key in the site.
   - Supabase setup: run `supabase/schema.sql` in the project's SQL editor. Add the site's `account.html` address to the project's allowed redirect URLs under Authentication → URL Configuration, or sign-in links will not return to the site.
 
 ## How the files are connected
