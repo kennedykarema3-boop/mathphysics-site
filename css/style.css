@@ -1178,3 +1178,10 @@ body:not(.app-ready)::after {
 .exam-filter-count{margin:6px 2px 12px;color:var(--muted);font-size:.88rem}
 .exam-choice[hidden],.exam-paper-group[hidden],.exam-subject-group[hidden]{display:none!important}
 @media(max-width:650px){.exam-library-filters{grid-template-columns:1fr;gap:9px;padding:12px}}
+
+ 
+/* Accessibility and legal navigation */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:10000;padding:10px 14px;border:2px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-weight:800;text-decoration:none}
+.skip-link:focus{top:12px}
+.footer-legal{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 4px;font-size:.9rem}
+.footer-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
