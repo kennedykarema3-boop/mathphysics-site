@@ -253,7 +253,7 @@ if(grid){
    const sh=document.createElement("h4");sh.textContent="Paper "+no+" ("+listP.length+" papers)";wrap.appendChild(sh);
    const list=document.createElement("div");list.className="exam-grid exam-grid-expanded";
    listP.forEach(p=>{
-    const b=document.createElement("button");b.type="button";b.className="exam-choice";b.dataset.paper=p.id;
+    const b=document.createElement("button");b.type="button";b.className="exam-choice";b.dataset.paper=p.id;b.dataset.subject=p.subject;b.dataset.paperNumber=String(p.paperNumber||"");
     const title=document.createElement("b");title.textContent=p.paper;
     const meta=document.createElement("span");
     meta.textContent=(p.duration===150?"2 hours 30 minutes":"2 hours")+" · "+p.totalMarks+" marks · "+p.questions.length+" questions"+(p.choiceCount?" listed · answer 21":" · answer all");
@@ -263,5 +263,23 @@ if(grid){
   });
   grid.appendChild(group);
  });
+ const filters=document.createElement("div");filters.className="exam-library-filters";
+ filters.innerHTML='<label><span>Search papers</span><input id="exam-search" type="search" placeholder="Search subject, paper or set..." autocomplete="off"></label><label><span>Subject</span><select id="exam-subject-filter"><option value="">All subjects</option><option value="Mathematics">Mathematics</option><option value="Physics">Physics</option></select></label><label><span>Paper</span><select id="exam-paper-filter"><option value="">All papers</option><option value="1">Paper 1</option><option value="2">Paper 2</option><option value="3">Paper 3 / Practical</option></select></label>';
+ const count=document.createElement("p");count.id="exam-filter-count";count.className="exam-filter-count";count.setAttribute("aria-live","polite");
+ grid.parentElement.insertBefore(filters,grid);grid.parentElement.insertBefore(count,grid);
+ const search=filters.querySelector("#exam-search"),subjectFilter=filters.querySelector("#exam-subject-filter"),paperFilter=filters.querySelector("#exam-paper-filter");
+ const cards=Array.from(grid.querySelectorAll(".exam-choice[data-paper]")),total=cards.length;
+ function filterPapers(){
+  const term=search.value.trim().toLowerCase(),subject=subjectFilter.value,paperNo=paperFilter.value;
+  let visible=0;
+  cards.forEach(card=>{
+   const matches=(!term||card.textContent.toLowerCase().includes(term)||card.dataset.paper.toLowerCase().includes(term))&&(!subject||card.dataset.subject===subject)&&(!paperNo||card.dataset.paperNumber===paperNo);
+   card.hidden=!matches;if(matches)visible++;
+  });
+  grid.querySelectorAll(".exam-paper-group").forEach(group=>{group.hidden=!Array.from(group.querySelectorAll(".exam-choice")).some(card=>!card.hidden);});
+  grid.querySelectorAll(".exam-subject-group").forEach(group=>{group.hidden=!Array.from(group.querySelectorAll(".exam-choice")).some(card=>!card.hidden);});
+  count.textContent="Showing "+visible+" of "+total+" papers";
+ }
+ search.addEventListener("input",filterPapers);subjectFilter.addEventListener("change",filterPapers);paperFilter.addEventListener("change",filterPapers);filterPapers();
 }
 })();
