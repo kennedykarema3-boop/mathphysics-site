@@ -1169,3 +1169,12 @@ body:not(.app-ready)::after {
  body.printing-marking-scheme #exam-results{display:block!important}
  body.printing-marking-scheme #site-header,body.printing-marking-scheme #site-footer{display:none!important}
 }
+
+
+/* Search and filter controls for the large timed examination library */
+.exam-library-filters{display:grid;grid-template-columns:minmax(220px,2fr) repeat(2,minmax(150px,1fr));gap:12px;margin:16px 0 8px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.exam-library-filters label{display:grid;gap:6px;color:var(--text);font-size:.88rem;font-weight:700}
+.exam-library-filters input,.exam-library-filters select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-weight:400}
+.exam-filter-count{margin:6px 2px 12px;color:var(--muted);font-size:.88rem}
+.exam-choice[hidden],.exam-paper-group[hidden],.exam-subject-group[hidden]{display:none!important}
+@media(max-width:650px){.exam-library-filters{grid-template-columns:1fr;gap:9px;padding:12px}}
