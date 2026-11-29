@@ -6,7 +6,25 @@
   if (typeof TOPICS === "undefined") return;
 
   function q(question, answer, wrong, explanation) {
-    return { question: question, options: [String(answer), ...wrong.map(String)], answer: 0, explanation: explanation };
+    var options = [String(answer)];
+    wrong.forEach(function (item) {
+      var value = String(item);
+      if (options.indexOf(value) === -1 && options.length < 4) options.push(value);
+    });
+    var fallbacks = ["No other value satisfies the condition", "An unrelated result", "The opposite result"];
+    fallbacks.forEach(function (value) {
+      if (options.length < 4 && options.indexOf(value) === -1) options.push(value);
+    });
+    return { question: question, options: options, answer: 0, explanation: explanation };
+  }
+  function factQuestion(facts, i) {
+    var fact = facts[i % facts.length];
+    var frame = Math.floor(i / facts.length);
+    var stem = frame === 0 ? fact[0] :
+      frame === 1 ? "Revision scenario: " + fact[0] :
+      frame === 2 ? "Examination check: " + fact[0] :
+      "Apply the principle: " + fact[0];
+    return q(stem, fact[1], fact[2], fact[3]);
   }
   function add(id, subject, level, title, summary, formulas, notes, example, makeQuestion) {
     if (TOPICS.some(function (t) { return t.id === id; })) return;
@@ -82,7 +100,7 @@
     ["Length scale factor = k","Area scale factor = k²","Volume scale factor = k³"],
     [["Similar figures","Similar figures have equal corresponding angles and proportional corresponding lengths."],["Length","If the enlargement scale factor is k, every corresponding length is multiplied by k."],["Area and volume","Areas change by k² and volumes by k³. Do not use the length scale factor directly for area or volume."],["Correspondence","Match corresponding vertices and sides before setting up a proportion."]],
     ["Two similar triangles have corresponding sides 4 cm and 10 cm. Find the scale factor from the smaller to the larger.",["Divide the larger side by the smaller side.","10 ÷ 4 = 2.5."],"2.5"],
-    function(i){var k=2+(i%4),small=3+i,large=small*k;
+    function(i){var k=2+Math.floor(i/3),small=3+i,large=small*k;
       if(i%3===0)return q("Similar shapes have corresponding lengths "+small+" cm and "+large+" cm. Find the length scale factor.",k,near(k,[1,-1,2]),"Scale factor = corresponding image length ÷ original length = "+large+" ÷ "+small+" = "+k+".");
       if(i%3===1)return q("The length scale factor is "+k+". Find the area scale factor.",k*k,near(k*k,[k,k*k+1,k*k-1]),"Area scale factor is k² = "+k+"² = "+(k*k)+".");
       return q("The length scale factor is "+k+". Find the volume scale factor.",k*k*k,near(k*k*k,[k*k,k*k*k+1,k*k*k-1]),"Volume scale factor is k³ = "+k+"³ = "+(k*k*k)+".");
@@ -105,7 +123,7 @@
     ["y varies directly as x. If y=18 when x=6, find y when x=10.",["k=18/6=3.","y=3×10."],"30"],
     function(i){var k=2+(i%8),x=2+(i%6),z=3+(i%5);
       if(i%3===0)return q("y varies directly as x. If y="+(k*x)+" when x="+x+", find y when x="+(x+2)+".",k*(x+2),near(k*(x+2),[k*x,k*(x+2)+2,k*(x+2)-2]),"For direct variation k=y/x="+k+". Hence y="+k+"×"+(x+2)+"="+(k*(x+2))+".");
-      if(i%3===1)return q("y varies inversely as x. If y="+(k*x)+" when x=1, find y when x="+x+".",k,near(k,[x,-1,k+1]),"For inverse variation xy=k. Here k="+(k*x)+"×1? Use the stated first pair y="+(k*x)+", x=1, so k="+(k*x)+". Then y=k/x="+(k*x)+"/"+x+"="+k+".");
+      if(i%3===1)return q("y varies inversely as x. If y="+(k*x)+" when x=1, find y when x="+x+".",k,near(k,[x,-1,k+1]),"For inverse variation xy=k. The known pair gives k="+(k*x)+". Then y=k/x="+(k*x)+"/"+x+"="+k+".");
       return q("y varies jointly as x and z. If k=2, x="+x+" and z="+z+", find y.",2*x*z,near(2*x*z,[x*z,2*x+z,2*x*z+2]),"y=kxz=2×"+x+"×"+z+"="+(2*x*z)+".");
     });
 
@@ -158,7 +176,7 @@
     ["P(A)=n(A)/n(S)","P(A')=1−P(A)","For independent events: P(A∩B)=P(A)P(B)"],
     [["Sample space","The sample space is the complete set of possible outcomes."],["Probability","For equally likely outcomes, probability is favourable outcomes divided by total outcomes."],["Complement","The probability that an event does not occur is one minus the probability that it occurs."],["Independent events","For independent events, the probability that both occur is the product of their probabilities."],["Counting","Use the multiplication principle when a process has successive independent choices."]],
     ["A fair die is rolled. Find the probability of obtaining an even number.",["Even outcomes are 2, 4 and 6: three favourable outcomes.","There are six equally likely outcomes."],"3/6 = 1/2"],
-    function(i){var n=6+(i%9),f=1+(i%(n-1)),mode=i%3;
+    function(i){var n=6+i,f=1+(i%(n-1)),mode=i%3;
       if(mode===0)return q("There are "+f+" favourable outcomes among "+n+" equally likely outcomes. Find the probability.",f+"/"+n,[(n-f)+"/"+n,"1/"+f,f+"/"+(n+1)],"Probability = favourable outcomes ÷ total outcomes = "+f+"/"+n+".");
       if(mode===1)return q("If P(A) = "+f+"/"+n+", find P(not A).",(n-f)+"/"+n,[f+"/"+n,"1/"+n,(n+f)+"/"+n],"P(A') = 1 − P(A) = "+(n-f)+"/"+n+".");
       return q("A fair spinner has "+n+" equal sectors, "+f+" of which are blue. Find the probability of blue.",f+"/"+n,[(n-f)+"/"+n,"1/"+f,f+"/"+(n+2)],"There are "+f+" blue sectors out of "+n+" equally likely sectors.");
@@ -179,9 +197,9 @@
     ["Work rate = fraction of task completed per unit time","Combined rate = rate₁ + rate₂"],
     [["Work rate","If a worker completes a job in t hours, the rate is 1/t of the job per hour."],["Combined work","Add rates, not times, when people or machines work together at constant rates."],["Mixtures","The amount of a component equals concentration multiplied by total volume or mass."],["Sharing","Divide a total in a ratio by adding the ratio parts and allocating each share proportionally."]],
     ["One tap fills a tank in 6 hours and another in 3 hours. Find the time taken together.",["Combined rate=1/6+1/3=1/2 tank per hour.","Time=1÷(1/2)."],"2 hours"],
-    function(i){var a=2+(i%7),b=3+(i%5),total=a*b;
+    function(i){var a=2+(i%7),b=3+(i%5),total=a*(b+1);
       if(i%2===0)return q("One worker completes a job in "+a+" hours and another in "+b+" hours. What fraction of the job do they complete together in one hour?",(a+b)+"/"+(a*b),["1/"+(a+b),a+"/"+b,b+"/"+a],"Combined rate = 1/"+a+" + 1/"+b+" = ("+a+"+"+b+")/("+a+"×"+b+") = "+(a+b)+"/"+(a*b)+".");
-      return q("A total of "+total+" items is shared in the ratio 1:"+b+". Find the larger share.",b* a,near(b*a,[a,b,total]),"There are "+(b+1)+" parts; the larger share is "+b+"/"+(b+1)+" of "+total+".");
+      return q("A total of "+total+" items is shared in the ratio 1:"+b+". Find the larger share.",a*b,near(a*b,[a,b,total]),"There are "+(b+1)+" parts; the larger share is "+b+"/"+(b+1)+" of "+total+", which is "+(a*b)+".");
     });
 
   /* ========================== PHYSICS ========================== */
@@ -300,7 +318,7 @@
       ["Why are metals generally good thermal conductors?","They contain mobile electrons",["They contain no particles","They are always liquids","They prevent energy transfer"],"Mobile electrons help transfer thermal energy rapidly through metals."],
       ["Which surface is generally the best emitter of thermal radiation?","Dull black",["Shiny silver","Polished white","Highly reflective"],"Dull black surfaces are good emitters and absorbers of thermal radiation."],
       ["In which state does convection normally occur?","Liquids and gases",["Only in solids","Only in a vacuum","Only in metals"],"Convection requires bulk movement, which occurs in fluids."]
-    ];return (function(f){return q(f[0],f[1],f[2],f[3]);})(facts[i%facts.length]);});
+    ];return factQuestion(facts,i);});
 
   add("density-relative-density-2026","Physics","Form 1","Density and Relative Density",
     "Calculate density, compare materials and determine relative density using mass and volume.",
@@ -323,7 +341,7 @@
       ["Which radiation is commonly used in thermal imaging?","Infrared",["Gamma rays","Ultraviolet","X-rays"],"Warm objects emit infrared radiation, which thermal cameras detect."],
       ["As electromagnetic wavelength decreases, frequency…","increases",["decreases","becomes zero","remains unchanged"],"Since c=fλ and c is constant in vacuum, frequency increases as wavelength decreases."],
       ["Which part of the spectrum is associated with sterilising some medical equipment?","Gamma rays",["Radio waves","Visible light","Long-wave infrared"],"Gamma rays are highly penetrating ionising radiation and can be used for sterilisation."]
-    ];return (function(f){return q(f[0],f[1],f[2],f[3]);})(facts[i%facts.length]);});
+    ];return factQuestion(facts,i);});
 
   add("logic-gates-digital-electronics-2026","Physics","Form 4","Logic Gates and Digital Electronics",
     "Interpret truth tables and determine outputs of AND, OR and NOT gates and simple combinations.",
@@ -339,7 +357,7 @@
       ["A NOT gate receives input 1. What is its output?","0",["1","2","Undefined"],"NOT reverses the binary input."],
       ["Which gate gives 1 only when all its inputs are 1?","AND",["OR","NOT","NAND only"],"The AND gate requires every input to be high."],
       ["Which gate gives 1 if at least one input is 1?","OR",["AND","NOT","NOR only"],"The OR gate responds to any high input."]
-    ];return (function(f){return q(f[0],f[1],f[2],f[3]);})(facts[i%facts.length]);});
+    ];return factQuestion(facts,i);});
 
   add("emf-internal-resistance-2026","Physics","Form 4","EMF and Internal Resistance",
     "Distinguish electromotive force from terminal potential difference and calculate internal resistance.",
