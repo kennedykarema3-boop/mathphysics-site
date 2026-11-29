@@ -4,7 +4,7 @@
 "use strict";
 const $=(n)=>String(n), f=n=>Number.isInteger(n)?String(n):String(Number(n.toFixed(2)));
 const part=(label,prompt,marks,scheme,answer,diagram)=>({label,prompt,marks,scheme,answer,diagram:diagram||null});
-const q=(number,section,parts,optional)=>({number,section,marks:parts.reduce((s,p)=>s+p.marks,0),required:!optional,optional:!!optional,parts});
+const q=(number,section,parts,optional,prompt)=>({number,section,prompt:prompt||"",marks:parts.reduce((s,p)=>s+p.marks,0),required:!optional,optional:!!optional,parts});
 const svg=(body)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" role="img" style="width:100%;max-width:600px;height:auto;background:#fff;border:1px solid #ccd5df;border-radius:8px">'+body+'</svg>';
 const diagrams={
  lever:svg('<path d="M65 145H535" stroke="#263b53" stroke-width="3"/><path d="M300 145L270 175H330Z" fill="#dce8f5" stroke="#263b53" stroke-width="2"/><path d="M130 145V55M120 67L130 52L140 67" stroke="#c33" stroke-width="3" fill="none"/><path d="M450 145V35M440 47L450 32L460 47" stroke="#1769aa" stroke-width="3" fill="none"/><text x="95" y="35">Load</text><text x="425" y="20">Effort</text><text x="280" y="188">Pivot</text>'),
@@ -99,7 +99,7 @@ function mathLong(seed,paperNo,index){
   ]})
  ];
  const v=templates[index%templates.length]();
- return q(17+index,"II",v.parts,true);
+ return q(17+index,"II",v.parts,true,v.prompt);
 }
 function makeMath(seed,paperNo){
  const qs=[];
@@ -216,7 +216,7 @@ function physicsB(seed,paperNo,index){
  ];
  const v=data[index%data.length];
  if(v.diagram&&!v.parts.some(p=>p.diagram))v.parts[0].diagram=v.diagram;
- return q(15+index,"B",v.parts,false);
+ return q(15+index,"B",v.parts,false,v.title);
 }
 function makePhysics(seed,paperNo){
  const shortMarks=paperNo===1?[2,2,1,2,1,2,2,2,2,2,2,1,2,2]:[2,2,1,2,1,2,2,2,2,2,2,2,2,1]; // 25 marks in either paper
