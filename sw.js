@@ -2,7 +2,7 @@
    Version changes create a waiting worker. It only activates after an
    explicit SKIP_WAITING message from the user's "Install update" action.
 */
-const CACHE_NAME = "mathphysics-shell-v55";
+const CACHE_NAME = "mathphysics-shell-v56";
 const SHELL_FILES = [
   "./",
   "./index.html",
@@ -71,7 +71,10 @@ const SHELL_FILES = [
   "./js/progress-page.js",
   "./js/exam-history-dashboard.js",
   "./js/question-difficulty.js",
-  "./js/home.js"
+  "./js/home.js",
+  "./pdf-library.html",
+  "./js/pdf-library-data.js",
+  "./js/pdf-library.js"
 ];
 
 self.addEventListener("install", function (event) {

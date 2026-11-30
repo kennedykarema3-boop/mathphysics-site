@@ -20,6 +20,7 @@ in a browser, or in VS Code right-click `index.html` → "Open with Live Server"
 | `past-quiz.html` | Runs one timed past-paper quiz in the app (opened from `past-papers.html`) |
 | `exam-room.html` | Timed KCSE exam room with countdown, answer booklet, auto-submit and self-marking |
 | `structured-papers.html` | Four timed structured papers with working space and self-marking schemes |
+| `pdf-library.html` | PDF sections for Mathematics and Physics; each PDF has its own Answers section |
 | `offline.html`    | Shown if a student opens a page offline that was never saved    |
 
 ## Install as an app (PWA)
@@ -35,8 +36,8 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v55`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v55` → `mathphysics-shell-v56`).
+The current cache is `mathphysics-shell-v56`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v56` → `mathphysics-shell-v57`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
@@ -90,6 +91,19 @@ structured-papers.html ──loads──> js/structured-papers.js + js/structure
 4. Bump `CACHE_NAME` in `sw.js`.
 
 The paper appears on `past-papers.html` under its year and subject, with its timer and self-marking.
+
+## How to add a PDF section with answers
+
+1. Put the PDF in the `pdfs/` folder (create it if it does not exist yet). On GitHub, use
+   **Add file → Upload files** and type `pdfs/` before the file name. Or, to link a PDF stored
+   elsewhere, use its full `https://` link. Keep uploads small (well under 25 MB).
+2. Open `js/pdf-library-data.js`, copy one whole entry (from `{` to `}`) and paste it inside the list.
+3. Give it a new unique `id`, then set `title`, `subject` (`"Mathematics"` or `"Physics"`), `pdf`
+   (for example `"pdfs/physics-2024-p1.pdf"`), and optionally `year` and `description`.
+4. In `answers`, add one `{ label: "Q1", answer: "..." }` item per question. Use `\n` for a new line.
+5. Bump `CACHE_NAME` in `sw.js` (currently `mathphysics-shell-v56`; increase the number by one).
+
+The section appears on `pdf-library.html` with an **Open PDF** button and a collapsible **Answers** block.
 
 ## How to add a new page
 

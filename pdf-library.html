@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Library and Answers — MathPhysics Hub</title>
+<meta name="description" content="Mathematics and Physics PDFs, each with its own answers section, run inside the app.">
+<link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f4e79"><link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+</head>
+<body data-page="pdf-library"><div id="site-header"></div>
+<main class="page wide">
+<nav class="breadcrumb"><a href="index.html">Topics</a> › <span>PDF Library</span></nav>
+<h1>PDF Library and Answers</h1>
+<p class="lead">Open a PDF, attempt it, then check your working against the answers in the same section.</p>
+<div class="filters" id="pdf-subjects"><button class="filter active" data-subject="All">All</button><button class="filter" data-subject="Mathematics">Mathematics</button><button class="filter" data-subject="Physics">Physics</button></div>
+<p class="muted" id="pdf-library-empty" hidden></p>
+<div class="past-paper-grid" id="pdf-library-list"></div>
+</main><div id="site-footer"></div>
+<script defer src="js/layout.js"></script><script defer src="js/pdf-library-data.js"></script><script defer src="js/pdf-library.js"></script>
+</body></html>
