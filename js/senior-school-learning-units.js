@@ -48,18 +48,29 @@
       ["Explain why the main principle in "+t.title+" applies to the situation described in a question.","Award marks for identifying the principle, linking it to the stated conditions and giving a logically valid conclusion."],
       ["Describe a reliable step-by-step method for solving a structured problem in "+t.title+".","Award marks for a suitable model, correct substitution or logical steps, and a checked conclusion."],
       ["Identify two common errors a learner should avoid when answering questions on "+t.title+".","Award one mark for each relevant error and one mark for a suitable correction."],
-      ["Give one practical, scientific or real-world application of "+t.title+" and explain the principle involved.","Award marks for a valid application and a correct explanation linking it to the topic."]
+      ["Give one practical, scientific or real-world application of "+t.title+" and explain the principle involved.","Award marks for a valid application and a correct explanation linking it to the topic."],
+      ["State the assumptions that must hold before applying a standard model in "+t.title+".","Award marks for each relevant assumption and a brief statement of why it is needed."],
+      ["Explain how changing one important variable affects the result in a problem on "+t.title+".","Award marks for identifying the variable, describing the direction or nature of the change and supporting it with a relationship."],
+      ["Compare two methods or representations used in "+t.title+".","Award marks for a correct feature of each method and a valid comparison."],
+      ["Describe how a graph, table or diagram can be used to communicate a result in "+t.title+".","Award marks for correct axes or labels, suitable scale or representation and correct interpretation."],
+      ["Explain how you would check whether a calculated answer in "+t.title+" is reasonable.","Award marks for a suitable estimate, unit or dimensional check and comparison with the expected physical or mathematical behaviour."],
+      ["Write a short conclusion for an investigation or problem involving "+t.title+".","Award marks for a conclusion that answers the question and is supported by the supplied evidence or working."],
+      ["Identify the information that must be extracted from a question before solving a problem in "+t.title+".","Award marks for identifying relevant known values, the unknown quantity and any stated conditions."],
+      ["Explain the significance of the units or notation used in "+t.title+".","Award marks for correct interpretation of the symbols and consistent units or notation."],
+      ["Describe one way to improve the accuracy or reliability of work involving "+t.title+".","Award marks for a valid improvement and an explanation of how it reduces error."],
+      ["Explain what would happen if a key condition of the model in "+t.title+" were not satisfied.","Award marks for identifying the violated condition and explaining why the model or conclusion may no longer apply."],
+      ["Summarise the logical sequence from the initial information to a final result in "+t.title+".","Award marks for a coherent method, correct use of the governing principle and a justified conclusion."]
     ];
     prompts.forEach(function(p){practice.push({type:"Written practice",question:p[0],answer:p[1],marks:3,marking:[{mark:1,point:"Relevant idea or definition."},{mark:1,point:"Correct principle or method."},{mark:1,point:"Clear explanation or conclusion."}]});});
     var scheme=(sourceExample.steps||[]).map(function(s,i){return {mark:1,point:s};});
     scheme.push({mark:1,point:"Correct final answer with suitable units, notation or interpretation."});
     var total=scheme.reduce(function(s,x){return s+x.mark;},0);
     var structured=[
-      {title:"Structured question 1 — worked application",question:sourceExample.question,parts:[{label:"(a)",prompt:"State the relevant principle or formula.",marks:2},{label:"(b)",prompt:"Show the method and working clearly.",marks:Math.max(2,total-3)},{label:"(c)",prompt:"Give the final answer and interpret it where appropriate.",marks:1}],marking:scheme,marks:total}
+      {title:"Structured question 1 — worked application",question:sourceExample.question,parts:[{label:"(a)",prompt:"State the relevant principle or formula.",marks:2},{label:"(b)",prompt:"Show the method and working clearly.",marks:Math.max(1,(sourceExample.steps||[]).length-1)},{label:"(c)",prompt:"Give the final answer and interpret it where appropriate.",marks:1}],marking:scheme,marks:total}
     ];
     if(t.examples&&t.examples.length>1){
       var e=t.examples[1];
-      structured.push({title:"Structured question 2 — further application",question:e.question,parts:[{label:"(a)",prompt:"Identify the relevant quantities or mathematical relationships.",marks:2},{label:"(b)",prompt:"Show a valid sequence of working.",marks:Math.max(2,(e.steps||[]).length)},{label:"(c)",prompt:"State the final result clearly.",marks:1}],marking:(e.steps||[]).map(function(s){return {mark:1,point:s};}).concat([{mark:1,point:"Correct final answer."}]),marks:(e.steps||[]).length+1});
+      structured.push({title:"Structured question 2 — further application",question:e.question,parts:[{label:"(a)",prompt:"Identify the relevant quantities or mathematical relationships.",marks:2},{label:"(b)",prompt:"Show a valid sequence of working.",marks:Math.max(1,(e.steps||[]).length-1)},{label:"(c)",prompt:"State the final result clearly.",marks:1}],marking:(e.steps||[]).map(function(s){return {mark:1,point:s};}).concat([{mark:1,point:"Correct final answer."}]),marks:(e.steps||[]).length+1});
     }
     var diagramMarkup=diagram[t.id]||"";
     t.learningUnit={
