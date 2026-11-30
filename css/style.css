@@ -1239,3 +1239,27 @@ body:not(.app-ready)::after {
 
 .exam-question-context{margin:10px 0 14px;padding:12px 14px;border-left:4px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-weight:650;line-height:1.55}
 .marking-question>.exam-question-context{margin-top:12px}
+
+/* Senior School complete learning units */
+.senior-unit-label{display:inline-block;margin:10px 0 0;padding:6px 11px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:.88rem;font-weight:700}
+.senior-learning-unit{display:grid;gap:16px;margin:28px 0}
+.unit-panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(16px,3vw,22px);box-shadow:var(--shadow)}
+.unit-panel>h2{color:var(--primary);margin-bottom:12px}
+.unit-panel p{margin:8px 0}
+.unit-note{padding:13px 0;border-top:1px solid var(--border)}
+.unit-note:first-of-type{border-top:0}
+.unit-note h3{color:var(--text);margin-bottom:5px}
+.unit-note p{color:var(--muted);line-height:1.7}
+.unit-diagram{width:100%;overflow:hidden;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px}
+.unit-diagram svg{display:block;width:100%;max-height:260px}
+.unit-question-list{display:grid;gap:9px;margin-top:14px}
+.unit-question,.structured-question{border:1px solid var(--border);border-radius:10px;padding:13px;background:var(--bg)}
+.unit-question summary,.unit-marking summary{cursor:pointer;font-weight:650;color:var(--primary)}
+.unit-question>p{margin:12px 0}
+.unit-marking{margin-top:12px;padding:10px;background:var(--card);border-radius:8px}
+.unit-mark-total{float:right;color:var(--muted);font-size:.9rem;font-weight:700}
+.structured-question{margin:12px 0}
+.structured-question h3{margin-bottom:10px}
+.structured-question ol{margin-top:10px}
+.structured-question li{padding:5px 0}
+@media print{.unit-question details,.unit-marking{break-inside:avoid}.senior-learning-unit{display:block}.unit-panel{break-inside:avoid;margin:12px 0}}
