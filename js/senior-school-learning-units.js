@@ -1,0 +1,78 @@
+/* Senior School complete learning-unit layer.
+   Adds objectives, expanded teaching guidance, written practice, structured
+   assessment and marking guidance to the 30 Senior School topic records. */
+(function () {
+  "use strict";
+  if (typeof TOPICS === "undefined") return;
+  var IDS = TOPICS.filter(function(t){return /^senior-/.test(t.id);});
+  var guidance = {
+    Mathematics: [
+      ["Learning approach","Start by defining every symbol and writing the conditions under which a rule applies. Keep algebraic working visible: exam marks are often awarded for a correct method even when an arithmetic slip occurs."],
+      ["Developing a solution","Translate the wording into mathematical notation, choose a relevant identity or theorem, substitute carefully, simplify line by line and check the result in the original condition."],
+      ["Reasoning and communication","State restrictions on variables, domains and intervals. Give exact values where possible, include units in applied problems, and explain why a method is valid rather than presenting an unsupported answer."],
+      ["Common examination errors","Avoid premature rounding, sign errors, omitted constants, missing solutions and unexplained jumps. Check whether the question requests an exact value, decimal approximation, proof or interpretation."]
+    ],
+    Physics: [
+      ["Physical model and assumptions","Identify the system, the quantities known and the quantity required. State assumptions such as negligible air resistance, uniform field, ideal components or steady flow before applying a model."],
+      ["Choosing and applying equations","Write the governing law first, define symbols, convert all quantities to SI units, substitute with units and calculate. Rearrange algebraically before inserting numbers when this reduces errors."],
+      ["Experimental and graphical reasoning","Identify independent and dependent variables, control relevant conditions, choose suitable instrument ranges and record units. A graph should have labelled axes, sensible scales, a best-fit line or curve and a gradient interpreted with units."],
+      ["Common examination errors","Do not confuse scalar and vector quantities, mass and weight, energy and power, charge and current, or frequency and period. Include direction where required and check that the final unit matches the physical quantity."]
+    ]
+  };
+  var diagram = {
+    "senior-projectile-motion": '<svg viewBox="0 0 520 230" role="img" aria-label="Projectile trajectory with horizontal and vertical velocity components"><path d="M35 190 H490 M35 190 V18" stroke="currentColor" fill="none" stroke-width="2"/><path d="M55 175 Q245 -45 430 175" stroke="#2785d6" fill="none" stroke-width="3"/><path d="M55 175 L125 130 M55 175 H130 M55 175 V110" stroke="#d97706" stroke-width="2" fill="none"/><path d="M122 130 l-9 1 5 8 M130 175 l-9 -5 v10" stroke="#d97706" fill="none"/><text x="136" y="126" fill="currentColor" font-size="13">u</text><text x="135" y="180" fill="currentColor" font-size="13">u cos θ</text><text x="35" y="14" fill="currentColor" font-size="12">y</text><text x="490" y="210" fill="currentColor" font-size="12">x</text><text x="230" y="30" fill="currentColor" font-size="13">Trajectory</text></svg>',
+    "senior-dc-circuits": '<svg viewBox="0 0 520 190" role="img" aria-label="Simple series circuit with cell, switch and resistor"><path d="M105 40 H385 V150 H105 Z" stroke="currentColor" fill="none" stroke-width="2.5"/><path d="M220 40 v-10 m20 20 v-30" stroke="#2785d6" stroke-width="3"/><path d="M105 88 l-20 0 m0 -14 v28" stroke="currentColor" stroke-width="2"/><rect x="250" y="28" width="72" height="24" rx="3" fill="none" stroke="#d97706" stroke-width="2"/><text x="286" y="20" text-anchor="middle" fill="currentColor" font-size="12">R</text><text x="135" y="30" fill="currentColor" font-size="12">Switch</text><text x="210" y="95" fill="currentColor" font-size="12">Cell</text><text x="390" y="100" fill="currentColor" font-size="12">I</text><path d="M375 95 l10 5 -10 5" fill="none" stroke="#16a078" stroke-width="2"/></svg>',
+    "senior-wave-optics-interference": '<svg viewBox="0 0 520 190" role="img" aria-label="Double slit interference arrangement"><path d="M45 30 V160 M110 30 V78 M110 112 V160" stroke="currentColor" stroke-width="5"/><path d="M110 78 Q260 35 420 25 M110 112 Q260 130 420 160" fill="none" stroke="#2785d6" stroke-width="2"/><path d="M110 78 Q260 95 420 95 M110 112 Q260 95 420 95" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4"/><path d="M430 20 V170" stroke="currentColor" stroke-width="3"/><text x="60" y="20" fill="currentColor" font-size="12">Barrier</text><text x="118" y="72" fill="currentColor" font-size="12">Slits</text><text x="440" y="100" fill="currentColor" font-size="12">Screen</text></svg>',
+    "senior-electric-fields-capacitance": '<svg viewBox="0 0 520 170" role="img" aria-label="Parallel plate capacitor and electric field lines"><path d="M155 25 V145 M365 25 V145" stroke="#2785d6" stroke-width="7"/><g stroke="#16a078" stroke-width="2" fill="none"><path d="M170 45 H350 M170 85 H350 M170 125 H350"/><path d="M340 40 l10 5 -10 5 M340 80 l10 5 -10 5 M340 120 l10 5 -10 5"/></g><text x="130" y="18" fill="currentColor" font-size="13">+ plate</text><text x="350" y="18" fill="currentColor" font-size="13">− plate</text><text x="250" y="160" fill="currentColor" font-size="12">Uniform field (ideal interior)</text></svg>',
+    "senior-electromagnetic-induction": '<svg viewBox="0 0 520 190" role="img" aria-label="Magnet moving towards a coil connected to a galvanometer"><rect x="80" y="68" width="110" height="48" rx="5" fill="#e8eef5" stroke="#2785d6" stroke-width="2"/><text x="108" y="98" fill="#1f4e79" font-size="16">N</text><text x="160" y="98" fill="#1f4e79" font-size="16">S</text><path d="M210 92 H250" stroke="#d97706" stroke-width="2"/><path d="M243 84 l10 8 -10 8" fill="none" stroke="#d97706" stroke-width="2"/><g stroke="#16a078" fill="none" stroke-width="3"><path d="M270 55 q-22 37 0 74 q22 37 44 0 q22 -37 0 -74 q-22 -37 -44 0"/></g><path d="M314 92 H400" stroke="currentColor" stroke-width="2"/><circle cx="430" cy="92" r="22" fill="none" stroke="currentColor" stroke-width="2"/><text x="430" y="97" text-anchor="middle" fill="currentColor" font-size="14">G</text></svg>'
+  };
+  IDS.forEach(function(t){
+    if(t.learningUnit) return;
+    var subjectGuidance=guidance[t.subject] || guidance.Mathematics;
+    var sourceNotes=(t.notes||[]).map(function(n){return n.heading+": "+n.body;});
+    var objectives=[
+      "Define and use the central terms and symbols in "+t.title+".",
+      "Select and apply the relevant laws, identities or formulae, stating any conditions.",
+      "Solve unfamiliar questions using clear, logically ordered working.",
+      "Interpret the result, check its reasonableness and communicate the answer accurately."
+    ];
+    var extraNotes=subjectGuidance.map(function(n,i){return {heading:n[0],body:n[1]+" In this unit, connect this guidance to "+t.title.toLowerCase()+": "+(sourceNotes[i%Math.max(sourceNotes.length,1)]||t.summary)};});
+    var sourceExample=(t.examples&&t.examples[0])||{question:"Explain one important application of "+t.title+".",steps:["Identify the relevant principle.","Apply it to the stated situation.","Check that the conclusion follows from the principle."],answer:"A reasoned conclusion supported by the relevant principle."};
+    var practice=[];
+    (t.quiz||[]).forEach(function(q,i){
+      practice.push({type:"Knowledge check",question:q.question,answer:q.options&&q.options[q.answer],marking:[{mark:1,point:"Correct answer: "+(q.options&&q.options[q.answer])},{mark:1,point:q.explanation||"A valid explanation of the principle."}],marks:2});
+    });
+    var prompts=[
+      ["State the meaning of the principal terms used in "+t.title+".","Award one mark for each correctly defined term, with correct units or symbols where applicable."],
+      ["Write down the governing formula or law for a typical problem in "+t.title+".","Award a mark for the correct relationship and a mark for defining symbols or stating conditions."],
+      ["Explain why the main principle in "+t.title+" applies to the situation described in a question.","Award marks for identifying the principle, linking it to the stated conditions and giving a logically valid conclusion."],
+      ["Describe a reliable step-by-step method for solving a structured problem in "+t.title+".","Award marks for a suitable model, correct substitution or logical steps, and a checked conclusion."],
+      ["Identify two common errors a learner should avoid when answering questions on "+t.title+".","Award one mark for each relevant error and one mark for a suitable correction."],
+      ["Give one practical, scientific or real-world application of "+t.title+" and explain the principle involved.","Award marks for a valid application and a correct explanation linking it to the topic."]
+    ];
+    prompts.forEach(function(p){practice.push({type:"Written practice",question:p[0],answer:p[1],marks:3,marking:[{mark:1,point:"Relevant idea or definition."},{mark:1,point:"Correct principle or method."},{mark:1,point:"Clear explanation or conclusion."}]});});
+    var scheme=(sourceExample.steps||[]).map(function(s,i){return {mark:1,point:s};});
+    scheme.push({mark:1,point:"Correct final answer with suitable units, notation or interpretation."});
+    var total=scheme.reduce(function(s,x){return s+x.mark;},0);
+    var structured=[
+      {title:"Structured question 1 — worked application",question:sourceExample.question,parts:[{label:"(a)",prompt:"State the relevant principle or formula.",marks:2},{label:"(b)",prompt:"Show the method and working clearly.",marks:Math.max(2,total-3)},{label:"(c)",prompt:"Give the final answer and interpret it where appropriate.",marks:1}],marking:scheme,marks:total}
+    ];
+    if(t.examples&&t.examples.length>1){
+      var e=t.examples[1];
+      structured.push({title:"Structured question 2 — further application",question:e.question,parts:[{label:"(a)",prompt:"Identify the relevant quantities or mathematical relationships.",marks:2},{label:"(b)",prompt:"Show a valid sequence of working.",marks:Math.max(2,(e.steps||[]).length)},{label:"(c)",prompt:"State the final result clearly.",marks:1}],marking:(e.steps||[]).map(function(s){return {mark:1,point:s};}).concat([{mark:1,point:"Correct final answer."}]),marks:(e.steps||[]).length+1});
+    }
+    var diagramMarkup=diagram[t.id]||"";
+    t.learningUnit={
+      level:"Senior School (Grades 10–12)",
+      objectives:objectives,
+      prerequisites:["Review the key definitions and symbols in the notes.","Be confident rearranging equations and handling units or algebraic notation.","Attempt the worked example before revealing its solution."],
+      expandedNotes:extraNotes,
+      practiceQuestions:practice,
+      structuredAssessment:structured,
+      diagram:diagramMarkup,
+      studyAdvice:subjectGuidance[0][1]
+    };
+    // Preserve the existing topic quiz; append a written revision bank without
+    // pretending generic recall prompts are numerical calculation questions.
+  });
+})();
