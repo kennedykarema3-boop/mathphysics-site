@@ -7,7 +7,9 @@ in a browser, or in VS Code right-click `index.html` → "Open with Live Server"
 
 | Page              | What it does                                                    |
 |-------------------|-----------------------------------------------------------------|
-| `index.html`      | Home: search, Maths/Physics filter, topic cards with progress   |
+| `index.html`      | Home: Mathematics and Physics buttons, Topic Library, progress and quick access |
+| `mathematics.html` | Mathematics topics by grade and form, with that subject's papers at the top |
+| `physics.html`    | Physics topics by grade and form, with that subject's papers and practicals at the top |
 | `topic.html`      | Key formulas, notes, worked examples, previous/next topic       |
 | `quiz.html`       | Shuffled quiz, instant marking, explanations, answer review     |
 | `formulas.html`   | Every formula from every topic, printable                       |
@@ -36,8 +38,8 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v56`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v56` → `mathphysics-shell-v57`).
+The current cache is `mathphysics-shell-v64`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v64` → `mathphysics-shell-v65`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
@@ -73,6 +75,12 @@ structured-papers.html ──loads──> js/structured-papers.js + js/structure
   formula sheet and progress page all update automatically.
 - **Colours:** edit `:root` (light) and `[data-theme="dark"]` at the top of `css/style.css`.
 
+## Subject pages and grade labels
+
+- `mathematics.html` and `physics.html` are the pages the **Mathematics** and **Physics** buttons on the home page open. Each starts with that subject's papers (past-paper archive, exam room, structured papers), then lists its topics with search.
+- Topics are shown in sections, in the order set by `SECTIONS` at the top of `js/subject-page.js`. The sections use grade labels: Form 1 → Grade 9, Form 2 → Grade 10, Form 3 → Grade 11. Form 4 keeps its name. The KCSE practice sets and the Senior School topics have their own sections.
+- The topic data still uses the level names (`Form 1` to `Form 4`, `KCSE extension`, and so on). To change a label, edit the `title` of its section in `SECTIONS`. To move topics to another section, change that section's `levels`.
+
 ## How to add a new topic
 
 1. Open `js/data.js` and copy a whole topic block, from `{` to `},`.
@@ -81,6 +89,7 @@ structured-papers.html ──loads──> js/structured-papers.js + js/structure
 4. Change the `title`, `formulas`, `notes`, `examples` and `quiz`.
    In each quiz question, `answer` is the position of the correct option counting
    from 0 (first = 0, second = 1, ...). Options are shuffled on screen automatically.
+5. Set `level` to `"Form 1"` to `"Form 4"`, or to a KCSE or Senior School level name, so the topic appears in the right section on `mathematics.html` and `physics.html`.
 
 ## How to add a past-paper quiz
 
@@ -101,7 +110,7 @@ The paper appears on `past-papers.html` under its year and subject, with its tim
 3. Give it a new unique `id`, then set `title`, `subject` (`"Mathematics"` or `"Physics"`), `pdf`
    (for example `"pdfs/physics-2024-p1.pdf"`), and optionally `year` and `description`.
 4. In `answers`, add one `{ label: "Q1", answer: "..." }` item per question. Use `\n` for a new line.
-5. Bump `CACHE_NAME` in `sw.js` (currently `mathphysics-shell-v56`; increase the number by one).
+5. Bump `CACHE_NAME` in `sw.js` (increase the number by one).
 
 The section appears on `pdf-library.html` with an **Open PDF** button and a collapsible **Answers** block.
 
@@ -126,27 +135,27 @@ The section appears on `pdf-library.html` with an **Open PDF** button and a coll
 
 ### KCSE 2025-format practice papers
 
-The structured examination page loads an additional pack of 20 original practice papers from `js/kcse-2025-practice-papers.js`: 10 Mathematics papers (five Paper 1 and five Paper 2) and 10 Physics papers (five Paper 1 and five Paper 2). Mathematics uses 16 compulsory Section I questions and eight Section II questions, with any five to be answered. Physics theory uses 14 compulsory Section A short-answer questions (25 marks) and five compulsory Section B structured questions (55 marks). The structured Physics questions include labelled SVG diagrams where the question requires a visual. These are original KCSE-style practice questions, not official KNEC papers or reproductions of the 2025 examination. The new script is included in the v41 service-worker shell cache.
+The structured examination page loads an additional pack of 20 original practice papers from `js/kcse-2025-practice-papers.js`: 10 Mathematics papers (five Paper 1 and five Paper 2) and 10 Physics papers (five Paper 1 and five Paper 2). Mathematics uses 16 compulsory Section I questions and eight Section II questions, with any five to be answered. Physics theory uses 14 compulsory Section A short-answer questions (25 marks) and five compulsory Section B structured questions (55 marks). The structured Physics questions include labelled SVG diagrams where the question requires a visual. These are original KCSE-style practice questions, not official KNEC papers or reproductions of the 2025 examination. The new script is included in the service-worker shell cache.
 
 
 ### Timed examination workflow updates
 
-The structured examination workflow includes per-question navigation, live answer progress, session-based draft recovery, a deadline-based countdown that continues across reloads, self-assessed exam results recorded through the existing browser progress store, and print styling that isolates the marking scheme. The KCSE 2025-reference paper pack uses 25-mark Physics Section A allocations in both Physics papers and validated regular-polygon exterior angles in Mathematics. The service-worker shell cache is currently `mathphysics-shell-v44`; increment this version when changing cached shell assets.
+The structured examination workflow includes per-question navigation, live answer progress, session-based draft recovery, a deadline-based countdown that continues across reloads, self-assessed exam results recorded through the existing browser progress store, and print styling that isolates the marking scheme. The KCSE 2025-reference paper pack uses 25-mark Physics Section A allocations in both Physics papers and validated regular-polygon exterior angles in Mathematics. The service-worker shell cache name is set by `CACHE_NAME` in `sw.js`; increment it when changing cached shell assets.
 
-The progress page and timed-exam history dashboard are also included in the offline shell cache (v44), so students can review saved exam attempts when offline after the app shell has been installed/cached.
+The progress page and timed-exam history dashboard are also included in the offline shell cache, so students can review saved exam attempts when offline after the app shell has been installed/cached.
 
 
-The timed examination library now provides search plus subject and paper-number filters for the full paper collection. The latest v44 service-worker cache includes the corrected KCSE 2025-reference Physics diagrams, Mathematics Paper 2 quadratic questions, and the searchable exam-library script and styles.
+The timed examination library now provides search plus subject and paper-number filters for the full paper collection. The latest service-worker cache includes the corrected KCSE 2025-reference Physics diagrams, Mathematics Paper 2 quadratic questions, and the searchable exam-library script and styles.
 
 
 ### Launch readiness and automated checks
 
-The GitHub Pages deployment workflow runs `node scripts/validate-site.mjs` before publishing. The validator checks JavaScript syntax, local HTML/CSS references, the web-app manifest, service-worker shell files, and the KCSE 2025-reference practice-paper structures, question parts, diagrams and mark totals. A failed check stops deployment rather than publishing a broken release. The current service-worker shell cache is `mathphysics-shell-v44`; the full set of local pages, scripts, styles and app icons is included for first-use offline access. The 3D laboratory imports Three.js from a CDN, so its full 3D view still requires an internet connection; the non-3D fallback remains available where supported.
+The GitHub Pages deployment workflow runs `node scripts/validate-site.mjs` before publishing. The validator checks JavaScript syntax, local HTML/CSS references, the web-app manifest, service-worker shell files, and the KCSE 2025-reference practice-paper structures, question parts, diagrams and mark totals. A failed check stops deployment rather than publishing a broken release. The service-worker shell cache is set by `CACHE_NAME` in `sw.js`; the full set of local pages, scripts, styles and app icons is included for first-use offline access. The 3D laboratory imports Three.js from a CDN, so its full 3D view still requires an internet connection; the non-3D fallback remains available where supported.
 
 The site footer now links to the Privacy Notice and Terms of Use. Study progress, quiz results and exam drafts are browser-local; no account-based cloud synchronisation is currently provided. See `privacy.html` for details.
 
 
-The timed examination library includes live search plus subject and paper-number filters, including the existing Physics Paper 3 practical entry. Filter controls are cached for offline use with the v42 shell.
+The timed examination library includes live search plus subject and paper-number filters, including the existing Physics Paper 3 practical entry. Filter controls are cached for offline use in the service-worker shell.
 
 
 Structured KCSE-style question scenarios are now displayed above their parts in both the timed paper and marking review, so numerical values and context are not lost between generation and presentation. The deployment validator checks that every new Mathematics Section II and Physics Section B question includes this context.

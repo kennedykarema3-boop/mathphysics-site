@@ -1,7 +1,7 @@
 /* =========================================================
    subject-page.js — the dedicated Mathematics and Physics pages.
    Each page sets its subject in <body data-subject="...">. Topics for
-   that subject are split into one section per form, followed by the
+   that subject are placed into the sections below, followed by the
    KCSE practice sets and the senior-school topics. Search and the live
    count apply across every section.
    ========================================================= */
@@ -15,15 +15,18 @@
 
   if (!subject || !container) return;
 
-  // Each section lists the topic levels it holds, in display order.
-  // Sections with more than one level show each level as a sub-heading.
+  // Sections, in display order.
+  //   title:       the label students see
+  //   levels:      the topic levels from the data files that go in the section
+  //   subheadings: true shows each level as a sub-heading inside the section
+  // To relabel a section, change its title here. To move topics, change its levels.
   const SECTIONS = [
-    { title: "Form 1", levels: ["Form 1"] },
-    { title: "Form 2", levels: ["Form 2"] },
-    { title: "Form 3", levels: ["Form 3"] },
-    { title: "Form 4", levels: ["Form 4"] },
-    { title: "KCSE practice", levels: ["KCSE extension", "KCSE supplementary", "KCSE additional practice"] },
-    { title: "Senior school", levels: ["Senior secondary", "Senior School (Grades 10–12)"] }
+    { title: "Grade 9", levels: ["Form 1"], subheadings: false },
+    { title: "Grade 10", levels: ["Form 2"], subheadings: false },
+    { title: "Grade 11", levels: ["Form 3"], subheadings: false },
+    { title: "Form 4", levels: ["Form 4"], subheadings: false },
+    { title: "KCSE practice", levels: ["KCSE extension", "KCSE supplementary", "KCSE additional practice"], subheadings: true },
+    { title: "Senior school", levels: ["Senior secondary", "Senior School (Grades 10–12)"], subheadings: true }
   ];
 
   function cardHtml(topic) {
@@ -51,19 +54,22 @@
       </article>`;
   }
 
-  function sectionHtml(title, levels, topics) {
+  function sectionHtml(section, topics) {
     if (!topics.length) return "";
 
-    const blocks = levels.length > 1
-      ? levels.map(function (level) {
-          const cards = topics.filter(function (t) { return t.level === level; }).map(cardHtml).join("");
-          return cards
-            ? `<h4 class="subject-level-heading">${level}</h4><section class="topic-grid">${cards}</section>`
-            : "";
-        }).join("")
-      : `<section class="topic-grid">${topics.map(cardHtml).join("")}</section>`;
+    let body;
+    if (section.subheadings) {
+      body = section.levels.map(function (level) {
+        const cards = topics.filter(function (t) { return t.level === level; }).map(cardHtml).join("");
+        return cards
+          ? `<h4 class="subject-level-heading">${level}</h4><section class="topic-grid">${cards}</section>`
+          : "";
+      }).join("");
+    } else {
+      body = `<section class="topic-grid">${topics.map(cardHtml).join("")}</section>`;
+    }
 
-    return `<section class="subject-group"><h3>${title}</h3>${blocks}</section>`;
+    return `<section class="subject-group"><h3>${section.title}</h3>${body}</section>`;
   }
 
   function renderTopics() {
@@ -88,14 +94,13 @@
 
     // Any level not named in a section still appears, under "Other topics".
     const named = SECTIONS.reduce(function (levels, s) { return levels.concat(s.levels); }, []);
-    const sections = SECTIONS.concat([{
-      title: "Other topics",
-      levels: Array.from(new Set(list.map(function (t) { return t.level; }).filter(function (l) { return !named.includes(l); })))
-    }]);
+    const otherLevels = Array.from(new Set(list.map(function (t) { return t.level; })))
+      .filter(function (level) { return !named.includes(level); });
+    const sections = SECTIONS.concat([{ title: "Other topics", levels: otherLevels, subheadings: true }]);
 
     container.innerHTML = sections.map(function (section) {
       const topics = list.filter(function (t) { return section.levels.includes(t.level); });
-      return sectionHtml(section.title, section.levels, topics);
+      return sectionHtml(section, topics);
     }).join("");
   }
 
