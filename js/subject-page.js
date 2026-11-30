@@ -1,9 +1,9 @@
 /* =========================================================
    subject-page.js — the dedicated Mathematics and Physics pages.
    Each page sets its subject in <body data-subject="...">. Topics for
-   that subject are split into Junior secondary (Forms 1–2) and Normal
-   KCSE (everything else), with each topic's own level as a sub-heading.
-   Search and the live count apply across both groups.
+   that subject are split into one section per form, followed by the
+   KCSE practice sets and the senior-school topics. Search and the live
+   count apply across every section.
    ========================================================= */
 
 (function () {
@@ -15,17 +15,16 @@
 
   if (!subject || !container) return;
 
-  const JUNIOR_LEVELS = ["Form 1", "Form 2"];
-  const LEVEL_ORDER = [
-    "Form 1", "Form 2", "Form 3", "Form 4",
-    "KCSE extension", "KCSE supplementary", "KCSE additional practice",
-    "Senior secondary", "Senior School (Grades 10–12)"
+  // Each section lists the topic levels it holds, in display order.
+  // Sections with more than one level show each level as a sub-heading.
+  const SECTIONS = [
+    { title: "Form 1", levels: ["Form 1"] },
+    { title: "Form 2", levels: ["Form 2"] },
+    { title: "Form 3", levels: ["Form 3"] },
+    { title: "Form 4", levels: ["Form 4"] },
+    { title: "KCSE practice", levels: ["KCSE extension", "KCSE supplementary", "KCSE additional practice"] },
+    { title: "Senior school", levels: ["Senior secondary", "Senior School (Grades 10–12)"] }
   ];
-
-  function levelRank(level) {
-    const index = LEVEL_ORDER.indexOf(level);
-    return index === -1 ? LEVEL_ORDER.length : index;
-  }
 
   function cardHtml(topic) {
     const best = getBestScore(topic.id);
@@ -52,21 +51,19 @@
       </article>`;
   }
 
-  function groupHtml(title, note, topics) {
+  function sectionHtml(title, levels, topics) {
     if (!topics.length) return "";
 
-    const levels = Array.from(new Set(topics.map(function (t) { return t.level; })))
-      .sort(function (a, b) { return levelRank(a) - levelRank(b); });
+    const blocks = levels.length > 1
+      ? levels.map(function (level) {
+          const cards = topics.filter(function (t) { return t.level === level; }).map(cardHtml).join("");
+          return cards
+            ? `<h4 class="subject-level-heading">${level}</h4><section class="topic-grid">${cards}</section>`
+            : "";
+        }).join("")
+      : `<section class="topic-grid">${topics.map(cardHtml).join("")}</section>`;
 
-    const blocks = levels.map(function (level) {
-      const cards = topics
-        .filter(function (t) { return t.level === level; })
-        .map(cardHtml)
-        .join("");
-      return `<h4 class="subject-level-heading">${level}</h4><section class="topic-grid">${cards}</section>`;
-    }).join("");
-
-    return `<section class="subject-group"><h3>${title}</h3><p class="muted">${note}</p>${blocks}</section>`;
+    return `<section class="subject-group"><h3>${title}</h3>${blocks}</section>`;
   }
 
   function renderTopics() {
@@ -84,17 +81,22 @@
       return text.includes(term);
     });
 
-    const junior = list.filter(function (t) { return JUNIOR_LEVELS.includes(t.level); });
-    const kcse = list.filter(function (t) { return !JUNIOR_LEVELS.includes(t.level); });
-
     countLabel.textContent = list.length === all.length
       ? all.length.toLocaleString() + " " + subject + " topics"
       : list.length.toLocaleString() + " of " + all.length.toLocaleString() + " " + subject + " topics shown";
     emptyMsg.hidden = list.length > 0;
 
-    container.innerHTML =
-      groupHtml("Junior secondary", "Forms 1 and 2.", junior) +
-      groupHtml("Normal KCSE", "Forms 3 and 4, KCSE practice and senior-school topics.", kcse);
+    // Any level not named in a section still appears, under "Other topics".
+    const named = SECTIONS.reduce(function (levels, s) { return levels.concat(s.levels); }, []);
+    const sections = SECTIONS.concat([{
+      title: "Other topics",
+      levels: Array.from(new Set(list.map(function (t) { return t.level; }).filter(function (l) { return !named.includes(l); })))
+    }]);
+
+    container.innerHTML = sections.map(function (section) {
+      const topics = list.filter(function (t) { return section.levels.includes(t.level); });
+      return sectionHtml(section.title, section.levels, topics);
+    }).join("");
   }
 
   searchBox.addEventListener("input", renderTopics);
