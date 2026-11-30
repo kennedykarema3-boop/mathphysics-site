@@ -38,8 +38,8 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v67`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v67` → `mathphysics-shell-v68`).
+The current cache is `mathphysics-shell-v70`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v70` → `mathphysics-shell-v71`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
@@ -80,6 +80,7 @@ structured-papers.html ──loads──> js/structured-papers.js + js/structure
 - `mathematics.html` and `physics.html` are the pages the **Mathematics** and **Physics** buttons on the home page open. Each starts with that subject's papers (past-paper archive, exam room, structured papers), then lists its topics with search.
 - Topics are shown in sections, in the order set by `SECTIONS` at the top of `js/subject-page.js`. The sections use grade labels: Form 1 → Grade 9, Form 2 → Grade 10, Form 3 → Grade 11. Form 4 keeps its name. The KCSE practice sets and the Senior School topics have their own sections.
 - The topic data still uses the level names (`Form 1` to `Form 4`, `KCSE extension`, and so on). To change a label, edit the `title` of its section in `SECTIONS`. To move topics to another section, change that section's `levels`.
+- Extra subtopic notes for the Mathematics form topics (Grades 9 to 11 and Form 4) are in `js/maths-form-notes-1.js` to `js/maths-form-notes-4.js`. Each file adds notes to the topics it lists, and skips any note whose heading already exists, so it is safe to load more than once. Add the new files to `topic.html` and `SHELL_FILES` in `sw.js` if you create more.
 
 ## How to add a new topic
 
