@@ -29,6 +29,12 @@
     { title: "Senior school", levels: ["Senior secondary", "Senior School (Grades 10–12)"], subheadings: true }
   ];
 
+  // Search also matches the section label, so "grade 10" finds Form 2 topics.
+  const SECTION_TITLE_FOR_LEVEL = {};
+  SECTIONS.forEach(function (section) {
+    section.levels.forEach(function (level) { SECTION_TITLE_FOR_LEVEL[level] = section.title; });
+  });
+
   function cardHtml(topic) {
     const best = getBestScore(topic.id);
     const percent = best ? Math.round((best.score / best.total) * 100) : 0;
@@ -83,7 +89,8 @@
     const all = TOPICS.filter(function (t) { return t.subject === subject; });
     const term = searchBox.value.trim().toLowerCase();
     const list = all.filter(function (t) {
-      const text = (t.title + " " + t.summary + " " + t.level).toLowerCase();
+      const label = SECTION_TITLE_FOR_LEVEL[t.level] || "";
+      const text = (t.title + " " + t.summary + " " + t.level + " " + label).toLowerCase();
       return text.includes(term);
     });
 
