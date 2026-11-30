@@ -969,7 +969,7 @@ a.today-card:hover { outline: 2px solid var(--primary); }
 .dashboard-metric b{font-size:1.65rem;line-height:1.25;color:var(--primary);font-variant-numeric:tabular-nums}
 .dashboard-metric span{font-size:.82rem;color:var(--muted);font-weight:600}
 .dashboard-subject-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto}
-.dashboard-subject-link{display:flex;align-items:center;gap:13px;padding:14px 16px;border:1px solid var(--border);border-radius:13px;background:var(--card);color:var(--text);text-align:left;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.dashboard-subject-link{display:flex;align-items:center;gap:13px;text-decoration:none;padding:14px 16px;border:1px solid var(--border);border-radius:13px;background:var(--card);color:var(--text);text-align:left;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
 .dashboard-subject-link:hover{transform:translateY(-2px);border-color:var(--primary)}
 .dashboard-subject-link>span:first-child{display:grid;place-items:center;width:43px;height:43px;border-radius:11px;background:var(--primary-soft);font-size:1.5rem;color:var(--primary)}
 .dashboard-subject-link b,.dashboard-subject-link small{display:block}
