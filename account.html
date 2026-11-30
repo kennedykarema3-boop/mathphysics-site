@@ -16,6 +16,7 @@
   #account-signed-in h3 { margin-top: 18px; }
   .account-list { list-style: none; padding: 0; margin: 8px 0; }
   .account-list li { margin: 8px 0; }
+  #account-form .btn:disabled { opacity: .55; cursor: not-allowed; }
 </style>
 </head>
 <body data-page="account">
@@ -30,9 +31,10 @@
 <p>We email you a one-time sign-in link. There is no password. If you are under 18, please ask a parent or guardian before signing in.</p>
 <form id="account-form" novalidate>
 <label for="account-email">Email address</label>
-<input id="account-email" type="email" autocomplete="email" required>
+<input id="account-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
 <button class="btn" type="submit">Send sign-in link</button>
 </form>
+<p class="muted small">The email can take a minute to arrive and may land in your spam folder.</p>
 </section>
 
 <section class="note" id="account-signed-in" hidden>

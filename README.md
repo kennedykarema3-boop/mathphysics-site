@@ -36,8 +36,8 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v56`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v56` → `mathphysics-shell-v57`).
+The current cache is `mathphysics-shell-v57`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v57` → `mathphysics-shell-v58`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
@@ -101,7 +101,7 @@ The paper appears on `past-papers.html` under its year and subject, with its tim
 3. Give it a new unique `id`, then set `title`, `subject` (`"Mathematics"` or `"Physics"`), `pdf`
    (for example `"pdfs/physics-2024-p1.pdf"`), and optionally `year` and `description`.
 4. In `answers`, add one `{ label: "Q1", answer: "..." }` item per question. Use `\n` for a new line.
-5. Bump `CACHE_NAME` in `sw.js` (currently `mathphysics-shell-v56`; increase the number by one).
+5. Bump `CACHE_NAME` in `sw.js` (currently `mathphysics-shell-v57`; increase the number by one).
 
 The section appears on `pdf-library.html` with an **Open PDF** button and a collapsible **Answers** block.
 
