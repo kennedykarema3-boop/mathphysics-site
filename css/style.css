@@ -661,6 +661,15 @@ a.today-card:hover { outline: 2px solid var(--primary); }
 .past-paper-actions{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:14px}
 .text-link{color:var(--primary);font-weight:700;text-decoration:underline}
 
+/* ---------- PDF library with answers ---------- */
+.pdf-section p{min-height:0}
+.pdf-section .pdf-note{color:var(--muted);font-size:.9rem}
+.pdf-answers{margin-top:14px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--primary-soft)}
+.pdf-answers summary{cursor:pointer;font-weight:700;color:var(--primary)}
+.pdf-answer{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--border)}
+.pdf-answer strong{color:var(--text);font-size:.92rem}
+.pdf-answer p{margin:4px 0 0;color:var(--text);font-size:.95rem;white-space:pre-wrap}
+
 /* ---------- KCSE past-paper exam room ---------- */
 .exam-room-main{max-width:1080px}
 .exam-room-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(18px,3vw,30px);box-shadow:var(--shadow);margin-bottom:28px}

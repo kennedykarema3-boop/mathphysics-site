@@ -2,6 +2,7 @@ const NAV_LINKS = [
   { href: "index.html", label: "Topics", icon: "▦", page: "home", group: "Learn" },
   { href: "quiz.html?id=mixed", label: "Practice", icon: "✎", page: "practice", group: "Learn" },
   { href: "question-bank-exam.html", label: "Timed Practice Test", icon: "◷", page: "question-exam", group: "Learn" },
+  { href: "pdf-library.html", label: "PDF Library", icon: "▨", page: "pdf-library", group: "Learn" },
   { href: "kcse.html", label: "KCSE Practice", icon: "☑", page: "kcse", group: "KCSE Exams" },
   { href: "past-papers.html", label: "Past Papers", icon: "▤", page: "past-papers", group: "KCSE Exams" },
   { href: "exam-room.html", label: "Exam Room", icon: "▣", page: "exam-room", group: "KCSE Exams" },
