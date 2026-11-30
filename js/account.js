@@ -7,6 +7,7 @@
   const emailForm = document.getElementById("account-form");
   if (!emailForm) return;
 
+  const sendButton = emailForm.querySelector('button[type="submit"]');
   const emailInput = document.getElementById("account-email");
   const message = document.getElementById("account-message");
   const signedOutBox = document.getElementById("account-signed-out");
@@ -32,6 +33,59 @@
   function sayStatus(text) { statusLine.textContent = text; }
   function sayDeviceNote(text) { deviceNote.textContent = text; }
   function sayLinkNote(text) { linkNote.textContent = text; }
+
+  /* ---- Sign-in link form: pending state, resend cooldown, clearer errors ---- */
+  const RESEND_SECONDS = 60;
+  let resendTimer = null;
+
+  function setSending(on) {
+    sendButton.disabled = on;
+    sendButton.textContent = on ? "Sending…" : "Send sign-in link";
+  }
+
+  // Keeps the button off for a while, so a learner cannot trigger the server's rate limit
+  function startCooldown(seconds) {
+    let left = seconds;
+    clearInterval(resendTimer);
+    sendButton.disabled = true;
+    sendButton.textContent = "Send another link in " + left + "s";
+    resendTimer = setInterval(function () {
+      left -= 1;
+      if (left > 0) {
+        sendButton.textContent = "Send another link in " + left + "s";
+        return;
+      }
+      clearInterval(resendTimer);
+      sendButton.disabled = false;
+      sendButton.textContent = "Send sign-in link";
+    }, 1000);
+  }
+
+  // The server states the wait, e.g. "...you can only request this after 47 seconds."
+  function secondsToWait(error) {
+    const match = String((error && error.message) || "").match(/after (\d+) seconds?/i);
+    return match ? Math.min(Number(match[1]), 600) : 0;
+  }
+
+  function signInErrorText(error) {
+    const text = String((error && error.message) || "").toLowerCase();
+    if (Number(error && error.status) === 429 || /rate limit|too many|for security purposes/.test(text)) {
+      return "Too many sign-in links were requested. Wait a minute, then try again.";
+    }
+    if (/invalid.*email|email.*invalid/.test(text)) return "Enter a valid email address.";
+    return "We could not send the link. Check your connection and try again.";
+  }
+
+  // A link that failed comes back in the address, e.g. #error_code=otp_expired
+  function linkProblemFromUrl() {
+    const params = new URLSearchParams(location.hash.replace(/^#/, ""));
+    const code = params.get("error_code");
+    if (!code && !params.get("error")) return null;
+    history.replaceState(null, "", location.pathname + location.search);
+    return code === "otp_expired"
+      ? "That sign-in link has expired or was already used. Send a new one below."
+      : "That sign-in link did not work. Send a new one below.";
+  }
 
   function showSignedIn(session) {
     signedOutBox.hidden = true;
@@ -178,9 +232,14 @@
   });
 
   if (!window.CloudSync) {
-    say("Sign-in is not available right now.");
+    say("Sign-in is not available right now. Try again later.");
+    emailInput.disabled = true;
+    sendButton.disabled = true;
     return;
   }
+
+  const linkProblem = linkProblemFromUrl();
+  if (linkProblem) say(linkProblem);
 
   CloudSync.getClient().then(function (client) {
     db = client;
@@ -205,24 +264,36 @@
 
   emailForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    const address = emailInput.value.trim();
+    if (sendButton.disabled) return;   // a link is already being sent, or the cooldown is running
+    const address = emailInput.value.trim().toLowerCase();
+    emailInput.value = address;
     if (!address || !emailInput.checkValidity()) {
       say("Enter a valid email address.");
+      emailInput.focus();
       return;
     }
     if (!navigator.onLine) {
       say("You need an internet connection to sign in.");
       return;
     }
+    setSending(true);
     say("Sending the sign-in link…");
     CloudSync.getClient().then(function (client) {
       return client.auth.signInWithOtp({ email: address, options: { emailRedirectTo: RETURN_URL } });
     }).then(function (result) {
       if (result.error) throw result.error;
-      say("Check your email. Open the sign-in link on this device.");
-      emailForm.reset();
+      setSending(false);
+      say("Check your email for the sign-in link. It can take a minute and may land in spam. Open it on this device. The link works once.");
+      startCooldown(RESEND_SECONDS);
     }).catch(function (error) {
-      say("We could not send the link. " + (error && error.message ? error.message : "Try again later."));
+      setSending(false);
+      const seconds = secondsToWait(error);
+      if (seconds) {
+        say("For your security, wait " + seconds + " seconds before asking for another link.");
+        startCooldown(seconds);
+        return;
+      }
+      say(signInErrorText(error));
     });
   });
 
