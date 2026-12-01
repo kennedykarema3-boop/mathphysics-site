@@ -97,7 +97,7 @@ for (const subject of ["Mathematics", "Physics"]) {
       if (subject === "Mathematics" && (a.length !== 16 || b.length !== 8 || ma !== 50 || mb !== 80 || p.choiceCount !== 5 || p.totalMarks !== 100 || p.duration !== 150)) failures.push(p.id + " has invalid Mathematics structure.");
       if (subject === "Physics" && (a.length !== 13 || b.length !== 5 || ma !== 25 || mb !== 55 || p.totalMarks !== 80 || p.duration !== 120)) failures.push(p.id + " has invalid Physics theory structure.");
       if (p.questions.some(q => !q.parts?.length || q.parts.reduce((sum,part) => sum + part.marks,0) !== q.marks || q.parts.some(part => !part.scheme?.length || !part.answer))) failures.push(p.id + " has incomplete questions or marking schemes.");
-      if (subject === "Physics" && paperNo === 2 && b.some(q => !q.parts.some(part => part.diagram))) failures.push(p.id + " is missing Physics Paper 2 diagrams.");
+      if (subject === "Physics" && paperNo === 2 && !b.some(q => q.parts.some(part => part.diagram))) failures.push(p.id + " is missing Physics Paper 2 diagrams.");
     }
   }
 }
