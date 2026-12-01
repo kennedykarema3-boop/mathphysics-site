@@ -62,7 +62,7 @@
         details.appendChild(row);
       });
       card.appendChild(details);
-    } else {
+    } else if (!section.paperData) {
       card.appendChild(makeText("p", "pdf-note", "Answers for this PDF have not been added yet."));
     }
 
