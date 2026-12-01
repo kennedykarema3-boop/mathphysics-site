@@ -134,13 +134,20 @@
       ]);
   }
   function practicalPaper(setNo) {
-    const pair = [
-      [pendulum(setNo), hooke(setNo)],
-      [moments(setNo), pendulum(setNo+1)],
-      [lens(setNo), density(setNo)],
-      [density(setNo), hooke(setNo+1)],
-      [pendulum(setNo+2), lens(setNo+1)]
-    ][(setNo-1)%5];
+    const taskBuilders = {
+      pendulum: function () { return pendulum(setNo); },
+      hooke: function () { return hooke(setNo); },
+      moments: function () { return moments(setNo); },
+      lens: function () { return lens(setNo); },
+      density: function () { return density(setNo); }
+    };
+    const combinations = [
+      ["pendulum","hooke"], ["moments","pendulum"], ["lens","density"],
+      ["density","hooke"], ["pendulum","lens"], ["moments","hooke"],
+      ["lens","hooke"], ["density","moments"], ["moments","lens"],
+      ["density","pendulum"]
+    ];
+    const pair = combinations[setNo-1].map(function (task) { return taskBuilders[task](); });
     const p = {
       id:"newq-physics-p3-"+pad(setNo),
       subject:"Physics",
