@@ -119,7 +119,8 @@ for (const p of practicalSets) {
   if (p.duration !== 150 || p.totalMarks !== 40 || p.questions.length !== 2 || p.questions.some(q => q.marks !== 20 || !q.parts.some(part => Array.isArray(part.dataTable)))) failures.push(p.id + " has invalid practical structure or lacks observation tables.");
   if (p.questions.some(q => q.parts.some(part => !part.scheme?.length || !part.answer) || q.parts.reduce((sum,part) => sum + part.marks,0) !== 20)) failures.push(p.id + " has incomplete practical marking points.");
 }
-const pdfContext = vm.createContext({window:{PDF_LIBRARY:[],KCSE_2024_PRACTICE_PAPERS:[],MPH_PREVIOUS_QUESTION_PAPERS:previousPapers,MPH_EXPANDED_QUESTION_PAPERS:newQuestionPapers}});
+const existingPracticePapers = vm.runInContext("window.KCSE_2024_PRACTICE_PAPERS", context) || [];
+const pdfContext = vm.createContext({window:{PDF_LIBRARY:[],KCSE_2024_PRACTICE_PAPERS:existingPracticePapers,MPH_PREVIOUS_QUESTION_PAPERS:previousPapers,MPH_EXPANDED_QUESTION_PAPERS:newQuestionPapers}});
 vm.runInContext(fs.readFileSync(path.join(root,"js/pdf-library-practice.js"),"utf8"),pdfContext);
 const pdfEntries = vm.runInContext("window.PDF_LIBRARY",pdfContext);
 if (pdfEntries.filter(x => x.collection === "New Questions").length !== 50) failures.push("PDF Library does not receive all 50 restored New Questions entries.");
