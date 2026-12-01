@@ -8,16 +8,16 @@
   const papers = [];
   const pad = n => String(n).padStart(2, "0");
 
-  function addTheory(subject, paperNo, setNo) {
+  function addTheory(subject, paperNo, setNo, collection) {
     const isMath = subject === "Mathematics";
     const generator = isMath ? generators.mathPaper : generators.physicsPaper;
     if (typeof generator !== "function") throw new Error("The KCSE practice-paper generator is unavailable.");
     const seed = (isMath ? 260 : 360) + paperNo * 31 + setNo * 7;
     const p = generator(seed, paperNo, 150 + (isMath ? 0 : 50) + paperNo * 10 + setNo);
     p.id = "newq-" + (isMath ? "math" : "physics") + "-p" + paperNo + "-" + pad(setNo);
-    p.paper = "New Questions — " + subject + " Paper " + paperNo + " — Set " + pad(setNo);
-    p.year = "New Questions";
-    p.collection = "New Questions";
+    p.paper = collection + " — " + subject + " Paper " + paperNo + " — Set " + pad(setNo);
+    p.year = collection;
+    p.collection = collection;
     p.instructions = (p.instructions || []).concat(["Original MathPhysics Hub KCSE-style practice paper. Not an official KNEC paper."]);
     return p;
   }
@@ -170,10 +170,27 @@
     return p;
   }
 
-  for (const paperNo of [1,2]) for (let setNo=1;setNo<=50;setNo++) papers.push(addTheory("Mathematics",paperNo,setNo));
-  for (let setNo=1;setNo<=34;setNo++) papers.push(addTheory("Physics",1,setNo));
-  for (let setNo=1;setNo<=33;setNo++) papers.push(addTheory("Physics",2,setNo));
-  for (let setNo=1;setNo<=33;setNo++) papers.push(practicalPaper(setNo));
-  window.MPH_NEW_QUESTION_PAPERS = papers;
-  window.KCSE_NEW_QUESTION_PAPERS = papers;
+  const previousPapers = [];
+  const expandedPapers = [];
+  // Preserve the original 50-paper pack with its original IDs and set numbers.
+  for (const paperNo of [1,2]) for (let setNo=1;setNo<=10;setNo++) previousPapers.push(addTheory("Mathematics",paperNo,setNo,"New Questions"));
+  for (let setNo=1;setNo<=10;setNo++) previousPapers.push(addTheory("Physics",1,setNo,"New Questions"));
+  for (let setNo=1;setNo<=10;setNo++) previousPapers.push(addTheory("Physics",2,setNo,"New Questions"));
+  for (let setNo=1;setNo<=10;setNo++) previousPapers.push(practicalPaper(setNo));
+
+  // Add 200 further papers with non-overlapping IDs and set numbers.
+  for (const paperNo of [1,2]) for (let setNo=11;setNo<=60;setNo++) expandedPapers.push(addTheory("Mathematics",paperNo,setNo,"Expanded Question Bank"));
+  for (let setNo=11;setNo<=44;setNo++) expandedPapers.push(addTheory("Physics",1,setNo,"Expanded Question Bank"));
+  for (let setNo=11;setNo<=43;setNo++) expandedPapers.push(addTheory("Physics",2,setNo,"Expanded Question Bank"));
+  for (let setNo=11;setNo<=43;setNo++) {
+    const p = practicalPaper(setNo);
+    p.paper = "Expanded Question Bank — Physics Paper 3 Practical — Set " + pad(setNo);
+    p.year = "Expanded Question Bank";
+    p.collection = "Expanded Question Bank";
+    expandedPapers.push(p);
+  }
+  window.MPH_PREVIOUS_QUESTION_PAPERS = previousPapers;
+  window.MPH_EXPANDED_QUESTION_PAPERS = expandedPapers;
+  window.MPH_NEW_QUESTION_PAPERS = previousPapers;
+  window.KCSE_NEW_QUESTION_PAPERS = previousPapers.concat(expandedPapers);
 })();
