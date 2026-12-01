@@ -161,3 +161,8 @@ The timed examination library includes live search plus subject and paper-number
 
 
 Structured KCSE-style question scenarios are now displayed above their parts in both the timed paper and marking review, so numerical values and context are not lost between generation and presentation. The deployment validator checks that every new Mathematics Section II and Physics Section B question includes this context.
+
+
+### 2024-format Mathematics and Physics practice papers
+
+The structured examination page additionally loads 33 original 2024 KCSE-reference practice papers from `js/kcse-2024-practice-papers.js`: 17 Mathematics papers and 16 Physics theory papers, split between Paper 1 and Paper 2. Mathematics uses 16 compulsory Section I questions (50 marks) and eight Section II questions (10 marks each), of which candidates answer any five (100 marks, 2½ hours). Physics theory uses 13 compulsory Section A questions (25 marks) and five compulsory structured Section B questions (55 marks), all answered (80 marks, 2 hours). Model marking points and answers are included; diagrams are provided for relevant geometry, optics, waves, circuits, magnetic fields and transformers. These are independently written KCSE-style practice papers, not official KNEC past papers or verified KNEC marking schemes. The pack is cached for offline use after it has been loaded once online.
