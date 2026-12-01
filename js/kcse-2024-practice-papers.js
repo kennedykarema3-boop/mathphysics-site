@@ -24,7 +24,7 @@ function mathPaper(seed,paperNo,index){
  add("Without using a calculator, evaluate ("+(12+k%8)+" − "+(5+k%3)+")² − "+(3+k%4)+"².",["Evaluate the first bracket (1 mark).","Square and subtract accurately (2 marks)."],fmt((12+k%8- (5+k%3))**2-(3+k%4)**2));
  add("Express "+(84+6*(k%5))+" as a product of its prime factors.",["Divide by prime factors systematically (2 marks).","Give prime factorisation in index form (1 mark)."],"Prime factorisation by repeated division.");
  add("Divide KSh "+(840+40*k)+" in the ratio "+A+":"+B+". Find the larger share.",["Total ratio parts = "+(A+B)+" (1 mark).","One part = "+fmt((840+40*k)/(A+B))+" (1 mark).","Larger share = "+fmt((840+40*k)*Math.max(A,B)/(A+B))+" (1 mark)."],"Larger share = KSh "+fmt((840+40*k)*Math.max(A,B)/(A+B)));
- add("Solve the equation "+A+"(x − "+B+") = "+(A*(C-B))+".",["Divide by "+A+" (1 mark).","x − "+B+" = "+(C-B) (1 mark).","x = "+C+" (1 mark)."],"x = "+C);
+ add("Solve the equation "+A+"(x − "+B+") = "+(A*(C-B))+".",["Divide by "+A+" (1 mark).","x − "+B+" = "+(C-B)+" (1 mark).","x = "+C+" (1 mark)."],"x = "+C);
  add("A shop reduces an item marked KSh "+(1500+100*k)+" by "+(5+k%6)+"%. Find the sale price.",["Discount = marked price × rate/100 (1 mark).","Discount = KSh "+fmt((1500+100*k)*(5+k%6)/100)+" (1 mark).","Sale price = KSh "+fmt((1500+100*k)*(1-(5+k%6)/100))+" (1 mark)."],"KSh "+fmt((1500+100*k)*(1-(5+k%6)/100)));
  add("Find the simple interest on KSh "+(4000+250*k)+" at "+(4+k%7)+"% per annum for "+(2+k%4)+" years.",["I = PRT/100 (1 mark).","Substitute correctly (1 mark).","I = KSh "+fmt((4000+250*k)*(4+k%7)*(2+k%4)/100)+" (1 mark)."],"KSh "+fmt((4000+250*k)*(4+k%7)*(2+k%4)/100));
  add("Solve "+(2+k%4)+"x − "+(3+k%5)+" = "+(13+2*k)+".",["Transpose constant (1 mark).","Divide by coefficient (1 mark).","x = "+fmt((16+2*k)/(2+k%4))+" (1 mark)."],"x = "+fmt((16+2*k)/(2+k%4)));
@@ -38,7 +38,7 @@ function mathPaper(seed,paperNo,index){
  add("A map scale is 1:"+(10000*(1+k%4))+". Find the actual distance represented by "+(3+k%6)+" cm, in metres.",["Actual distance in cm = map distance × scale (1 mark).","Convert cm to m (1 mark).","Distance = "+(3+k%6)*10000*(1+k%4)/100+" m (1 mark)."],((3+k%6)*10000*(1+k%4)/100)+" m");
  add("A right-angled triangle has perpendicular sides "+(6+k%5)+" cm and "+(8+k%4)+" cm. Find the hypotenuse.",["Use c² = a² + b² (2 marks).","c = √("+((6+k%5)**2)+" + "+((8+k%4)**2)+") = "+fmt(Math.sqrt((6+k%5)**2+(8+k%4)**2))+" cm (3 marks)."],fmt(Math.sqrt((6+k%5)**2+(8+k%4)**2))+" cm",5,diagrams.triangle);
  const long=[];
- const push=(n,prompt,parts,diagram)=>long.push(question(n,"II",parts.map(p=>part(p[0],p[1],p[2],p[3],p[4],diagram||p[5])),true));
+ const push=(n,prompt,parts,diagram)=>long.push(question(n,"II",diagram?parts.map(p=>({...p,diagram})):parts,true));
  const p1=5000+500*(k%9), rate=5+k%6, years=2+k%3, amount=p1*(1+rate/100)**years;
  push(17,"A trader invests KSh "+p1+" at "+rate+"% compound interest per annum for "+years+" years. Calculate (a) the amount after "+years+" years, (b) the compound interest, and (c) the simple interest for the same period.",[
  part("(a)","Calculate the compound amount.",4,["A=P(1+r/100)^n (1 mark).","Substitute values (1 mark).","A = KSh "+fmt(amount)+" (2 marks)."],"KSh "+fmt(amount)),
@@ -61,7 +61,7 @@ function mathPaper(seed,paperNo,index){
  push(20,"The points P(1,2) and Q("+(1+m)+","+(2+n)+") lie on a straight line.",[
  part("(a)","Find the gradient of PQ.",3,["m=(y₂−y₁)/(x₂−x₁) (1 mark).","Substitute coordinates (1 mark).","Gradient = "+fmt(n/m)+" (1 mark)."],fmt(n/m)),
  part("(b)","Find the equation of PQ in the form y=mx+c.",4,["Use y−y₁=m(x−x₁) (2 marks).","Substitute P and simplify (2 marks)."],"y = "+fmt(n/m)+"x + "+fmt(2- n/m)),
- part("(c)","Find the x-intercept.",3,["Set y=0 (1 mark).","Solve for x (2 marks)."],fmt(-2*m/n))
+ part("(c)","Find the x-intercept.",3,["Set y=0 (1 mark).","Solve for x (2 marks)."],fmt(1-2*m/n))
  ]);
  const first=3+k%7,diff=2+k%5;
  push(21,"An arithmetic progression has first term "+first+" and common difference "+diff+".",[
@@ -122,7 +122,7 @@ function physicsPaper(seed,paperNo,index){
  ];
  const A=short.map((v,i)=>question(i+1,"A",[part("",v[0],i===12?1:2,v[1],v[2])],false));
  const structured=[];
- function addQ(num,prompt,parts,diagram){structured.push(question(num,"B",parts.map(p=>part(p[0],p[1],p[2],p[3],p[4],diagram)),false));}
+ function addQ(num,prompt,parts,diagram){structured.push(question(num,"B",parts.map(p=>part(p[0],p[1],p[2],p[3],p[4],diagram||p[5])),false));}
  if(isOne){
   const mass=2+k%5, u=2+k%4, v=u+4+k%5, time=2+k%4, acc=(v-u)/time, dist=(u+v)*time/2;
   addQ(14,"A trolley of mass "+mass+" kg accelerates uniformly from "+u+" m/s to "+v+" m/s in "+time+" s.",[
