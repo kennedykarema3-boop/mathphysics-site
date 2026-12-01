@@ -230,4 +230,6 @@ if(paperGrid){
   }
  }
 }
+window.MPH_PAPER_GENERATORS={mathPaper:mathPaper,physicsPaper:physicsPaper};
+
 })();
