@@ -1,5 +1,5 @@
-/* 50 new original KCSE-style full practice papers for the PDF Library.
-   Mathematics: 10 Paper 1 + 10 Paper 2. Physics: 10 Paper 1 + 10 Paper 2 + 10 Paper 3 practical.
+/* 200 new original KCSE-style full practice papers for the PDF Library.
+   Mathematics: 50 Paper 1 + 50 Paper 2. Physics: 34 Paper 1 + 33 Paper 2 + 33 Paper 3 practical.
    Paper 3 tasks are candidate-led practical investigations with recording tables and model marking points.
    None of these documents is an official KNEC examination paper. */
 (function () {
@@ -147,7 +147,7 @@
       ["lens","hooke"], ["density","moments"], ["moments","lens"],
       ["density","pendulum"]
     ];
-    const pair = combinations[setNo-1].map(function (task) { return taskBuilders[task](); });
+    const pair = combinations[(setNo-1) % combinations.length].map(function (task) { return taskBuilders[task](); });
     const p = {
       id:"newq-physics-p3-"+pad(setNo),
       subject:"Physics",
@@ -170,11 +170,10 @@
     return p;
   }
 
-  for (const subject of ["Mathematics"]) {
-    for (const paperNo of [1,2]) for (let setNo=1;setNo<=10;setNo++) papers.push(addTheory(subject,paperNo,setNo));
-  }
-  for (const paperNo of [1,2]) for (let setNo=1;setNo<=10;setNo++) papers.push(addTheory("Physics",paperNo,setNo));
-  for (let setNo=1;setNo<=10;setNo++) papers.push(practicalPaper(setNo));
+  for (const paperNo of [1,2]) for (let setNo=1;setNo<=50;setNo++) papers.push(addTheory("Mathematics",paperNo,setNo));
+  for (let setNo=1;setNo<=34;setNo++) papers.push(addTheory("Physics",1,setNo));
+  for (let setNo=1;setNo<=33;setNo++) papers.push(addTheory("Physics",2,setNo));
+  for (let setNo=1;setNo<=33;setNo++) papers.push(practicalPaper(setNo));
   window.MPH_NEW_QUESTION_PAPERS = papers;
   window.KCSE_NEW_QUESTION_PAPERS = papers;
 })();
