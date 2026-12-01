@@ -69,7 +69,7 @@ else {
   }
   if (!shellPaths.includes("./js/kcse-2025-practice-papers.js")) failures.push("The KCSE 2025 practice pack is not in the offline shell.");
   if (!shellPaths.includes("./js/kcse-2024-practice-papers.js")) failures.push("The KCSE 2024 practice pack is not in the offline shell.");
-  if (!shellPaths.includes("./js/kcse-new-question-papers.js")) failures.push("The new 50-paper practice pack is not in the offline shell.");
+  if (!shellPaths.includes("./js/kcse-new-question-papers.js")) failures.push("The new 200-paper practice pack is not in the offline shell.");
   if (!shellPaths.includes("./js/exam-library-filters.js")) failures.push("The exam library filters are not in the offline shell.");
 }
 
@@ -85,11 +85,12 @@ vm.runInContext(fs.readFileSync(path.join(root, "js/kcse-new-question-papers.js"
 
 const papers = vm.runInContext("window.EXAM_PAPERS", context) || [];
 const newQuestionPapers = vm.runInContext("window.MPH_NEW_QUESTION_PAPERS", context) || [];
-if (newQuestionPapers.length !== 50) failures.push("Expected 50 new PDF Library practice papers; found " + newQuestionPapers.length + ".");
+if (newQuestionPapers.length !== 200) failures.push("Expected 200 new PDF Library practice papers; found " + newQuestionPapers.length + ".");
 for (const subject of ["Mathematics", "Physics"]) {
   for (const paperNo of (subject === "Mathematics" ? [1,2] : [1,2])) {
     const set = newQuestionPapers.filter(p => p.subject === subject && p.paperNumber === paperNo);
-    if (set.length !== 10) failures.push("Expected 10 new " + subject + " Paper " + paperNo + " papers; found " + set.length + ".");
+    const expectedCount = subject === "Mathematics" ? 50 : (paperNo === 1 ? 34 : 33);
+    if (set.length !== expectedCount) failures.push("Expected " + expectedCount + " new " + subject + " Paper " + paperNo + " papers; found " + set.length + ".");
     for (const p of set) {
       const a = p.questions.filter(q => q.section === (subject === "Mathematics" ? "I" : "A"));
       const b = p.questions.filter(q => q.section === (subject === "Mathematics" ? "II" : "B"));
@@ -102,7 +103,7 @@ for (const subject of ["Mathematics", "Physics"]) {
   }
 }
 const practicalSets = newQuestionPapers.filter(p => p.subject === "Physics" && p.paperNumber === 3);
-if (practicalSets.length !== 10) failures.push("Expected 10 Physics Paper 3 practical papers; found " + practicalSets.length + ".");
+if (practicalSets.length !== 33) failures.push("Expected 33 Physics Paper 3 practical papers; found " + practicalSets.length + ".");
 for (const p of practicalSets) {
   if (p.duration !== 150 || p.totalMarks !== 40 || p.questions.length !== 2 || p.questions.some(q => q.marks !== 20 || !q.parts.some(part => Array.isArray(part.dataTable)))) failures.push(p.id + " has invalid practical structure or lacks observation tables.");
   if (p.questions.some(q => q.parts.some(part => !part.scheme?.length || !part.answer) || q.parts.reduce((sum,part) => sum + part.marks,0) !== 20)) failures.push(p.id + " has incomplete practical marking points.");
@@ -110,7 +111,7 @@ for (const p of practicalSets) {
 const pdfContext = vm.createContext({window:{PDF_LIBRARY:[],KCSE_2024_PRACTICE_PAPERS:[],MPH_NEW_QUESTION_PAPERS:newQuestionPapers}});
 vm.runInContext(fs.readFileSync(path.join(root,"js/pdf-library-practice.js"),"utf8"),pdfContext);
 const pdfEntries = vm.runInContext("window.PDF_LIBRARY",pdfContext);
-if (pdfEntries.filter(x => x.collection === "New Questions").length !== 50) failures.push("PDF Library does not receive all 50 New Questions entries.");
+if (pdfEntries.filter(x => x.collection === "New Questions").length !== 200) failures.push("PDF Library does not receive all 200 New Questions entries.");
 if (!papers.some((paper) => paper.subject === "Physics" && paper.paperNumber === 3)) failures.push("The existing Physics practical paper is missing from the examination library.");
 const examPage = fs.readFileSync(path.join(root, "structured-papers.html"), "utf8");
 if (!examPage.includes("exam-library-search") || !examPage.includes("js/exam-library-filters.js")) failures.push("The timed examination page is missing its search/filter controls.");
