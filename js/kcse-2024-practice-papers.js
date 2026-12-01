@@ -150,10 +150,10 @@ function physicsPaper(seed,paperNo,index){
    ["(b)","Calculate the thrust on the surface.",4,["F=PA (2 marks).","F="+fmt(thrust)+" N (2 marks)."],fmt(thrust)+" N"],
    ["(c)","State one factor other than depth that affects liquid pressure.",3,["Density of liquid or gravitational field strength (3 marks)."],"Density or gravitational field strength."]
   ]);
-  addQ(18,"A simple machine lifts a load of "+(200+20*k)+" N through "+(1+k%4)+" m when an effort of "+(80+10*(k%5))+" N moves "+(8*(1+k%4))+" m.",[
+  addQ(18,"A simple machine lifts a load of "+(200+20*k)+" N through "+(1+k%4)+" m when an effort of "+(80+10*(k%5))+" N moves "+(20*(1+k%4))+" m.",[
    ["(a)","Calculate mechanical advantage.",3,["MA=load/effort (1 mark).","Correct substitution and answer (2 marks)."],fmt((200+20*k)/(80+10*(k%5)))],
-   ["(b)","Calculate velocity ratio.",3,["VR=distance moved by effort/distance moved by load (2 marks).","Correct value (1 mark)."],fmt(8)],
-   ["(c)","Calculate efficiency.",5,["η=MA/VR×100% (2 marks).","Substitute MA and VR=8 (1 mark).","Correct percentage (2 marks)."],fmt(((200+20*k)/(80+10*(k%5)))/8*100)+"%"]
+   ["(b)","Calculate velocity ratio.",3,["VR=distance moved by effort/distance moved by load (2 marks).","Correct value (1 mark)."],fmt(20)],
+   ["(c)","Calculate efficiency.",5,["η=MA/VR×100% (2 marks).","Substitute MA and VR=20 (1 mark).","Correct percentage (2 marks)."],fmt(((200+20*k)/(80+10*(k%5)))/20*100)+"%"]
   ]);
  }else{
   const f=2+k%5, wavelength=.4+.2*(k%4), speed=f*wavelength;
