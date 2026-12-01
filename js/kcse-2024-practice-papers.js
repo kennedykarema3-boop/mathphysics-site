@@ -38,7 +38,7 @@ function mathPaper(seed,paperNo,index){
  add("A map scale is 1:"+(10000*(1+k%4))+". Find the actual distance represented by "+(3+k%6)+" cm, in metres.",["Actual distance in cm = map distance × scale (1 mark).","Convert cm to m (1 mark).","Distance = "+(3+k%6)*10000*(1+k%4)/100+" m (1 mark)."],((3+k%6)*10000*(1+k%4)/100)+" m");
  add("A right-angled triangle has perpendicular sides "+(6+k%5)+" cm and "+(8+k%4)+" cm. Find the hypotenuse.",["Use c² = a² + b² (2 marks).","c = √("+((6+k%5)**2)+" + "+((8+k%4)**2)+") = "+fmt(Math.sqrt((6+k%5)**2+(8+k%4)**2))+" cm (3 marks)."],fmt(Math.sqrt((6+k%5)**2+(8+k%4)**2))+" cm",5,diagrams.triangle);
  const long=[];
- const push=(n,prompt,parts)=>long.push(question(n,"II",parts,true));
+ const push=(n,prompt,parts,diagram)=>long.push(question(n,"II",parts.map(p=>part(p[0],p[1],p[2],p[3],p[4],diagram)),true));
  const p1=5000+500*(k%9), rate=5+k%6, years=2+k%3, amount=p1*(1+rate/100)**years;
  push(17,"A trader invests KSh "+p1+" at "+rate+"% compound interest per annum for "+years+" years. Calculate (a) the amount after "+years+" years, (b) the compound interest, and (c) the simple interest for the same period.",[
  part("(a)","Calculate the compound amount.",4,["A=P(1+r/100)^n (1 mark).","Substitute values (1 mark).","A = KSh "+fmt(amount)+" (2 marks)."],"KSh "+fmt(amount)),
@@ -78,7 +78,7 @@ function mathPaper(seed,paperNo,index){
  push(23,"A quadratic function is f(x)=x²−"+(aa+bb)+"x+"+(aa*bb)+".",[
  part("(a)","Factorise f(x).",3,["Identify factors (1 mark).","f(x)=(x−"+aa+")(x−"+bb+") (2 marks)."],"(x−"+aa+")(x−"+bb+")"),
  part("(b)","Solve f(x)=0.",3,["Set each factor to zero (1 mark).","x="+aa+" or x="+bb+" (2 marks)."],"x="+aa+" or x="+bb),
- part("(c)","Find the coordinates of the turning point.",4,["x-coordinate = −b/2a = "+fmt((aa+bb)/2)+" (2 marks).","Substitute to find y-coordinate (2 marks)."],"Turning point at x="+fmt((aa+bb)/2))
+ part("(c)","Find the coordinates of the turning point.",4,["x-coordinate = −b/2a = "+fmt((aa+bb)/2)+" (2 marks).","Substitute to find y-coordinate (2 marks)."],"Turning point ("+fmt((aa+bb)/2)+", "+fmt(-((aa-bb)**2)/4)+")")
  ]);
  push(24,"A right-angled triangular prism has triangular cross-section with perpendicular sides "+(6+k%5)+" cm and "+(8+k%4)+" cm. Its length is "+(10+k%6)+" cm.",[
  part("(a)","Calculate the area of the triangular cross-section.",3,["Area=½bh (1 mark).","Substitute (1 mark).","Correct area (1 mark)."],fmt(.5*(6+k%5)*(8+k%4))+" cm²"),
@@ -173,7 +173,7 @@ function physicsPaper(seed,paperNo,index){
    ["(c)","Give two ways of reducing energy losses in a transformer.",4,["Laminated soft-iron core reduces eddy currents (2 marks).","Thick low-resistance windings / soft iron core reduces heating and hysteresis (2 marks)."],"Use laminated core and low-resistance windings."]
   ]);
   addQ(17,"An object is placed "+(20+k%8)+" cm from a converging lens of focal length "+(10+k%4)+" cm.",[
-   ["(a)","Use the lens formula to calculate image distance.",5,["State 1/f=1/u+1/v and sign convention (2 marks).","Substitute values (1 mark).","Correct image distance (2 marks)."],"Apply lens formula with consistent sign convention.",diagrams.lens],
+   ["(a)","Use the lens formula to calculate image distance.",5,["Use 1/f=1/u+1/v with a consistent sign convention (2 marks).","Substitute the stated object distance and focal length (1 mark).","Rearrange and calculate image distance; accept correct method and numerical value (2 marks)."],"Apply the thin-lens formula with a consistent sign convention.",diagrams.lens],
    ["(b)","State two characteristics of the image for an object beyond 2F.",3,["Real (1 mark).","Inverted and diminished (2 marks)."],"Real, inverted and diminished."],
    ["(c)","Name one application of a converging lens.",3,["Camera, projector, magnifying glass or spectacles (3 marks)."],"Any valid application."]
   ]);
