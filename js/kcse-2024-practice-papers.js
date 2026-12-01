@@ -5,6 +5,7 @@
 (function(){
 "use strict";
 const fmt=n=>Number.isInteger(n)?String(n):String(Number(n.toFixed(3)));
+const primeFactors=n=>{const out=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++;}if(e)out.push(p+(e>1?"^"+e:""));}if(n>1)out.push(String(n));return out.join(" × ");};
 const part=(label,prompt,marks,scheme,answer,diagram)=>({label,prompt,marks,scheme,answer,diagram:diagram||null});
 const question=(number,section,parts,optional)=>({number,section,marks:parts.reduce((s,p)=>s+p.marks,0),required:!optional,optional:!!optional,parts});
 const svg=(s)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" role="img" style="max-width:560px;width:100%;height:auto;background:#fff;border:1px solid #ccd5df;border-radius:8px">'+s+'</svg>';
@@ -22,7 +23,8 @@ function mathPaper(seed,paperNo,index){
  const short=[];
  const add=(prompt,scheme,answer,marks=3,diagram=null)=>short.push(question(short.length+1,"I",[part("",prompt,marks,scheme,answer,diagram)],false));
  add("Without using a calculator, evaluate ("+(12+k%8)+" − "+(5+k%3)+")² − "+(3+k%4)+"².",["Evaluate the first bracket (1 mark).","Square and subtract accurately (2 marks)."],fmt((12+k%8- (5+k%3))**2-(3+k%4)**2));
- add("Express "+(84+6*(k%5))+" as a product of its prime factors.",["Divide by prime factors systematically (2 marks).","Give prime factorisation in index form (1 mark)."],"Prime factorisation by repeated division.");
+ const factorN=84+6*(k%5), factorText=primeFactors(factorN);
+ add("Express "+factorN+" as a product of its prime factors.",["Divide by prime factors systematically (2 marks).",factorN+" = "+factorText+" (1 mark)."],factorText);
  add("Divide KSh "+(840+40*k)+" in the ratio "+A+":"+B+". Find the larger share.",["Total ratio parts = "+(A+B)+" (1 mark).","One part = "+fmt((840+40*k)/(A+B))+" (1 mark).","Larger share = "+fmt((840+40*k)*Math.max(A,B)/(A+B))+" (1 mark)."],"Larger share = KSh "+fmt((840+40*k)*Math.max(A,B)/(A+B)));
  add("Solve the equation "+A+"(x − "+B+") = "+(A*(C-B))+".",["Divide by "+A+" (1 mark).","x − "+B+" = "+(C-B)+" (1 mark).","x = "+C+" (1 mark)."],"x = "+C);
  add("A shop reduces an item marked KSh "+(1500+100*k)+" by "+(5+k%6)+"%. Find the sale price.",["Discount = marked price × rate/100 (1 mark).","Discount = KSh "+fmt((1500+100*k)*(5+k%6)/100)+" (1 mark).","Sale price = KSh "+fmt((1500+100*k)*(1-(5+k%6)/100))+" (1 mark)."],"KSh "+fmt((1500+100*k)*(1-(5+k%6)/100)));
@@ -148,10 +150,10 @@ function physicsPaper(seed,paperNo,index){
    ["(b)","Calculate the thrust on the surface.",4,["F=PA (2 marks).","F="+fmt(thrust)+" N (2 marks)."],fmt(thrust)+" N"],
    ["(c)","State one factor other than depth that affects liquid pressure.",3,["Density of liquid or gravitational field strength (3 marks)."],"Density or gravitational field strength."]
   ]);
-  addQ(18,"A simple machine lifts a load of "+(200+20*k)+" N through "+(1+k%4)+" m when an effort of "+(80+10*(k%5))+" N moves "+(4+k%4)+" m.",[
+  addQ(18,"A simple machine lifts a load of "+(200+20*k)+" N through "+(1+k%4)+" m when an effort of "+(80+10*(k%5))+" N moves "+(8*(1+k%4))+" m.",[
    ["(a)","Calculate mechanical advantage.",3,["MA=load/effort (1 mark).","Correct substitution and answer (2 marks)."],fmt((200+20*k)/(80+10*(k%5)))],
-   ["(b)","Calculate velocity ratio.",3,["VR=distance moved by effort/distance moved by load (2 marks).","Correct value (1 mark)."],fmt((4+k%4)/(1+k%4))],
-   ["(c)","Calculate efficiency.",5,["η=MA/VR×100% (2 marks).","Substitute values (1 mark).","Correct percentage (2 marks)."],fmt(((200+20*k)/(80+10*(k%5)))/((4+k%4)/(1+k%4))*100)+"%"]
+   ["(b)","Calculate velocity ratio.",3,["VR=distance moved by effort/distance moved by load (2 marks).","Correct value (1 mark)."],fmt(8)],
+   ["(c)","Calculate efficiency.",5,["η=MA/VR×100% (2 marks).","Substitute MA and VR=8 (1 mark).","Correct percentage (2 marks)."],fmt(((200+20*k)/(80+10*(k%5)))/8*100)+"%"]
   ]);
  }else{
   const f=2+k%5, wavelength=.4+.2*(k%4), speed=f*wavelength;
@@ -175,7 +177,7 @@ function physicsPaper(seed,paperNo,index){
   ]);
   addQ(17,"An object is placed "+objectDistance+" cm from a converging lens of focal length "+focalLength+" cm.",[
    ["(a)","Use the lens formula to calculate image distance.",5,["Use 1/f=1/u+1/v with a consistent sign convention (2 marks).","Substitute f="+focalLength+" cm and u="+objectDistance+" cm (1 mark).","v=fu/(u−f)="+fmt(lensImageDistance)+" cm (2 marks)."],fmt(lensImageDistance)+" cm; real image.",diagrams.lens],
-   ["(b)","State two characteristics of the image for an object beyond 2F.",3,["Real (1 mark).","Inverted and diminished (2 marks)."],"Real, inverted and diminished."],
+   ["(b)","For an object placed beyond 2F, state two characteristics of the image formed.",3,["Real (1 mark).","Inverted and diminished (2 marks)."],"Real, inverted and diminished."],
    ["(c)","Name one application of a converging lens.",3,["Camera, projector, magnifying glass or spectacles (3 marks)."],"Any valid application."]
   ]);
   addQ(18,"A radioactive sample has an initial activity of "+(800+100*(k%5))+" counts per second and a half-life of 6 hours.",[
