@@ -38,7 +38,7 @@ function mathPaper(seed,paperNo,index){
  add("A map scale is 1:"+(10000*(1+k%4))+". Find the actual distance represented by "+(3+k%6)+" cm, in metres.",["Actual distance in cm = map distance × scale (1 mark).","Convert cm to m (1 mark).","Distance = "+(3+k%6)*10000*(1+k%4)/100+" m (1 mark)."],((3+k%6)*10000*(1+k%4)/100)+" m");
  add("A right-angled triangle has perpendicular sides "+(6+k%5)+" cm and "+(8+k%4)+" cm. Find the hypotenuse.",["Use c² = a² + b² (2 marks).","c = √("+((6+k%5)**2)+" + "+((8+k%4)**2)+") = "+fmt(Math.sqrt((6+k%5)**2+(8+k%4)**2))+" cm (3 marks)."],fmt(Math.sqrt((6+k%5)**2+(8+k%4)**2))+" cm",5,diagrams.triangle);
  const long=[];
- const push=(n,prompt,parts,diagram)=>long.push(question(n,"II",parts.map(p=>part(p[0],p[1],p[2],p[3],p[4],diagram)),true));
+ const push=(n,prompt,parts,diagram)=>long.push(question(n,"II",parts.map(p=>part(p[0],p[1],p[2],p[3],p[4],diagram||p[5])),true));
  const p1=5000+500*(k%9), rate=5+k%6, years=2+k%3, amount=p1*(1+rate/100)**years;
  push(17,"A trader invests KSh "+p1+" at "+rate+"% compound interest per annum for "+years+" years. Calculate (a) the amount after "+years+" years, (b) the compound interest, and (c) the simple interest for the same period.",[
  part("(a)","Calculate the compound amount.",4,["A=P(1+r/100)^n (1 mark).","Substitute values (1 mark).","A = KSh "+fmt(amount)+" (2 marks)."],"KSh "+fmt(amount)),
@@ -155,6 +155,7 @@ function physicsPaper(seed,paperNo,index){
   ]);
  }else{
   const f=2+k%5, wavelength=.4+.2*(k%4), speed=f*wavelength;
+  const objectDistance=20+k%8, focalLength=10+k%4, lensImageDistance=focalLength*objectDistance/(objectDistance-focalLength);
   addQ(14,"A progressive wave has frequency "+f+" Hz and wavelength "+wavelength+" m.",[
    ["(a)","Calculate wave speed.",3,["v=fλ (1 mark).","Substitute (1 mark).","v="+fmt(speed)+" m/s (1 mark)."],fmt(speed)+" m/s",diagrams.wave],
    ["(b)","Find the period.",3,["T=1/f (1 mark).","T="+fmt(1/f)+" s (2 marks)."],fmt(1/f)+" s"],
@@ -172,8 +173,8 @@ function physicsPaper(seed,paperNo,index){
    ["(b)","State whether it is step-up or step-down.",3,["Ns is less than Np (1 mark).","Step-down transformer (2 marks)."],"Step-down."],
    ["(c)","Give two ways of reducing energy losses in a transformer.",4,["Laminated soft-iron core reduces eddy currents (2 marks).","Thick low-resistance windings / soft iron core reduces heating and hysteresis (2 marks)."],"Use laminated core and low-resistance windings."]
   ]);
-  addQ(17,"An object is placed "+(20+k%8)+" cm from a converging lens of focal length "+(10+k%4)+" cm.",[
-   ["(a)","Use the lens formula to calculate image distance.",5,["Use 1/f=1/u+1/v with a consistent sign convention (2 marks).","Substitute the stated object distance and focal length (1 mark).","Rearrange and calculate image distance; accept correct method and numerical value (2 marks)."],"Apply the thin-lens formula with a consistent sign convention.",diagrams.lens],
+  addQ(17,"An object is placed "+objectDistance+" cm from a converging lens of focal length "+focalLength+" cm.",[
+   ["(a)","Use the lens formula to calculate image distance.",5,["Use 1/f=1/u+1/v with a consistent sign convention (2 marks).","Substitute f="+focalLength+" cm and u="+objectDistance+" cm (1 mark).","v=fu/(u−f)="+fmt(lensImageDistance)+" cm (2 marks)."],fmt(lensImageDistance)+" cm; real image.",diagrams.lens],
    ["(b)","State two characteristics of the image for an object beyond 2F.",3,["Real (1 mark).","Inverted and diminished (2 marks)."],"Real, inverted and diminished."],
    ["(c)","Name one application of a converging lens.",3,["Camera, projector, magnifying glass or spectacles (3 marks)."],"Any valid application."]
   ]);
