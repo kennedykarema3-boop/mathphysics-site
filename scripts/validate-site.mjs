@@ -69,6 +69,7 @@ else {
   }
   if (!shellPaths.includes("./js/kcse-2025-practice-papers.js")) failures.push("The KCSE 2025 practice pack is not in the offline shell.");
   if (!shellPaths.includes("./js/kcse-2024-practice-papers.js")) failures.push("The KCSE 2024 practice pack is not in the offline shell.");
+  if (!shellPaths.includes("./js/kcse-new-question-papers.js")) failures.push("The new 50-paper practice pack is not in the offline shell.");
   if (!shellPaths.includes("./js/exam-library-filters.js")) failures.push("The exam library filters are not in the offline shell.");
 }
 
@@ -80,7 +81,36 @@ const context = vm.createContext({
 for (const file of ["js/structured-papers.js", "js/additional-exams.js", "js/kcse-2025-practice-papers.js", "js/kcse-2024-practice-papers.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
 }
+vm.runInContext(fs.readFileSync(path.join(root, "js/kcse-new-question-papers.js"), "utf8"), context, { filename: "js/kcse-new-question-papers.js" });
+
 const papers = vm.runInContext("window.EXAM_PAPERS", context) || [];
+const newQuestionPapers = vm.runInContext("window.MPH_NEW_QUESTION_PAPERS", context) || [];
+if (newQuestionPapers.length !== 50) failures.push("Expected 50 new PDF Library practice papers; found " + newQuestionPapers.length + ".");
+for (const subject of ["Mathematics", "Physics"]) {
+  for (const paperNo of (subject === "Mathematics" ? [1,2] : [1,2])) {
+    const set = newQuestionPapers.filter(p => p.subject === subject && p.paperNumber === paperNo);
+    if (set.length !== 10) failures.push("Expected 10 new " + subject + " Paper " + paperNo + " papers; found " + set.length + ".");
+    for (const p of set) {
+      const a = p.questions.filter(q => q.section === (subject === "Mathematics" ? "I" : "A"));
+      const b = p.questions.filter(q => q.section === (subject === "Mathematics" ? "II" : "B"));
+      const ma = a.reduce((sum,q) => sum + q.marks, 0), mb = b.reduce((sum,q) => sum + q.marks, 0);
+      if (subject === "Mathematics" && (a.length !== 16 || b.length !== 8 || ma !== 50 || mb !== 80 || p.choiceCount !== 5 || p.totalMarks !== 100 || p.duration !== 150)) failures.push(p.id + " has invalid Mathematics structure.");
+      if (subject === "Physics" && (a.length !== 13 || b.length !== 5 || ma !== 25 || mb !== 55 || p.totalMarks !== 80 || p.duration !== 120)) failures.push(p.id + " has invalid Physics theory structure.");
+      if (p.questions.some(q => !q.parts?.length || q.parts.reduce((sum,part) => sum + part.marks,0) !== q.marks || q.parts.some(part => !part.scheme?.length || !part.answer))) failures.push(p.id + " has incomplete questions or marking schemes.");
+      if (subject === "Physics" && paperNo === 2 && b.some(q => !q.parts.some(part => part.diagram))) failures.push(p.id + " is missing Physics Paper 2 diagrams.");
+    }
+  }
+}
+const practicalSets = newQuestionPapers.filter(p => p.subject === "Physics" && p.paperNumber === 3);
+if (practicalSets.length !== 10) failures.push("Expected 10 Physics Paper 3 practical papers; found " + practicalSets.length + ".");
+for (const p of practicalSets) {
+  if (p.duration !== 150 || p.totalMarks !== 40 || p.questions.length !== 2 || p.questions.some(q => q.marks !== 20 || !q.parts.some(part => Array.isArray(part.dataTable)))) failures.push(p.id + " has invalid practical structure or lacks observation tables.");
+  if (p.questions.some(q => q.parts.some(part => !part.scheme?.length || !part.answer) || q.parts.reduce((sum,part) => sum + part.marks,0) !== 20)) failures.push(p.id + " has incomplete practical marking points.");
+}
+const pdfContext = vm.createContext({window:{PDF_LIBRARY:[],KCSE_2024_PRACTICE_PAPERS:[],MPH_NEW_QUESTION_PAPERS:newQuestionPapers}});
+vm.runInContext(fs.readFileSync(path.join(root,"js/pdf-library-practice.js"),"utf8"),pdfContext);
+const pdfEntries = vm.runInContext("window.PDF_LIBRARY",pdfContext);
+if (pdfEntries.filter(x => x.collection === "New Questions").length !== 50) failures.push("PDF Library does not receive all 50 New Questions entries.");
 if (!papers.some((paper) => paper.subject === "Physics" && paper.paperNumber === 3)) failures.push("The existing Physics practical paper is missing from the examination library.");
 const examPage = fs.readFileSync(path.join(root, "structured-papers.html"), "utf8");
 if (!examPage.includes("exam-library-search") || !examPage.includes("js/exam-library-filters.js")) failures.push("The timed examination page is missing its search/filter controls.");
@@ -145,4 +175,4 @@ if (failures.length) {
   process.exit(1);
 }
 console.log("MathPhysics Hub validation passed.");
-console.log("Checked " + files.length + " repository files, local HTML/CSS references, JavaScript syntax, manifest, offline shell and " + added.length + " KCSE 2025-reference practice papers and " + new2024.length + " KCSE 2024-format papers.");
+console.log("Checked " + files.length + " repository files, local HTML/CSS references, JavaScript syntax, manifest, offline shell, " + added.length + " KCSE 2025-reference papers, " + new2024.length + " KCSE 2024-format papers and " + newQuestionPapers.length + " new PDF Library papers.");
