@@ -36,7 +36,15 @@
 
     const actions = document.createElement("div");
     actions.className = "past-paper-actions";
-    if (section.paperData) {\n      const paperButton = document.createElement("button");\n      paperButton.type = "button"; paperButton.className = "btn"; paperButton.textContent = "Download question paper PDF";\n      paperButton.addEventListener("click", function () { downloadPrintable(section.paperData, "question"); });\n      const solutionButton = document.createElement("button");\n      solutionButton.type = "button"; solutionButton.className = "btn btn-light"; solutionButton.textContent = "Download worked solutions PDF";\n      solutionButton.addEventListener("click", function () { downloadPrintable(section.paperData, "solutions"); });\n      actions.append(paperButton, solutionButton);\n    } else if (isAllowedLink(section.pdf)) {
+    if (section.paperData) {
+      const paperButton = document.createElement("button");
+      paperButton.type = "button"; paperButton.className = "btn"; paperButton.textContent = "Download question paper PDF";
+      paperButton.addEventListener("click", function () { downloadPrintable(section.paperData, "question"); });
+      const solutionButton = document.createElement("button");
+      solutionButton.type = "button"; solutionButton.className = "btn btn-light"; solutionButton.textContent = "Download worked solutions PDF";
+      solutionButton.addEventListener("click", function () { downloadPrintable(section.paperData, "solutions"); });
+      actions.append(paperButton, solutionButton);
+    } else if (isAllowedLink(section.pdf)) {
       const link = document.createElement("a");
       link.className = "btn";
       link.href = section.pdf;
@@ -101,7 +109,8 @@
     const html = "<!doctype html><html><head><meta charset='utf-8'><title>" + escapeHtml(paper.paper) + " — MathPhysics Hub</title><style>body{font:11pt Arial,sans-serif;color:#172536;line-height:1.45;margin:22mm 18mm}header{text-align:center;border-bottom:3px solid #1f4e79;padding-bottom:12px;margin-bottom:18px}header h1{color:#1f4e79;margin:0;font-size:22pt}header p{margin:4px}.brand{font-weight:bold;letter-spacing:2px;color:#1f4e79}.meta{font-weight:bold}.instruction{margin:4px 0}.question{break-inside:avoid;margin:18px 0;border-bottom:1px solid #ccd5df;padding-bottom:10px}.question h3{font-size:12pt;margin:0 0 8px}.question h3 small{font-weight:normal}.part{margin:9px 0}.marks{font-weight:bold;white-space:nowrap}.solution{background:#f2f6fa;border-left:3px solid #1f4e79;padding:7px 12px;margin:8px 0}.solution ul{margin:5px 0}.diagram{margin:8px 0;max-width:520px}.diagram svg{max-width:100%;height:auto}.scenario{font-weight:600;margin:8px 0}.table-wrap{overflow:visible;margin:9px 0}.exam-data-table{border-collapse:collapse;width:100%;font-size:9pt}.exam-data-table th,.exam-data-table td{border:1px solid #68798a;padding:6px;text-align:center}.exam-data-table th{background:#edf2f7}.pdf-library-group-title{margin:28px 0 12px;color:#1f4e79}.pdf-library-group{margin-bottom:18px}footer{border-top:1px solid #1f4e79;margin-top:25px;padding-top:8px;text-align:center;color:#526477;font-size:9pt}@media print{body{margin:14mm}button{display:none}}</style></head><body><header><div class='brand'>MATHPHYSICS HUB</div><h1>" + escapeHtml(paper.subject) + "</h1><h2>" + escapeHtml(paper.paper) + "</h2><p class='meta'>" + escapeHtml(title) + " | " + escapeHtml(paper.duration) + " minutes | " + escapeHtml(paper.totalMarks) + " marks</p><p>MathPhysics Hub — Free learning and examination practice resource</p></header>" + (mode === "question" ? sections : "<h2>Worked solutions and examiner-style marking guide</h2><p>Solutions are model answers prepared for this MathPhysics Hub practice paper. Award marks for equivalent valid methods where appropriate.</p>") + questions + "<footer>© MathPhysics Hub | " + escapeHtml(paper.subject) + " | Original KCSE-style practice material — not an official KNEC examination paper.</footer><script>window.addEventListener('load',function(){setTimeout(function(){window.print();},300);});<\/script></body></html>";
     popup.document.open(); popup.document.write(html); popup.document.close();
   }
-\n  function render() {
+
+  function render() {
     const visible = sections.filter(function (section) {
       return subject === "All" || section.subject === subject;
     });
