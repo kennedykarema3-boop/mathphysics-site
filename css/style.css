@@ -140,7 +140,7 @@ button, input, select { font-family: inherit; }
 .terms-gate {
   position: fixed; inset: 0; z-index: 10000;
   display: flex; align-items: center; justify-content: center;
-  padding: 16px; background: rgba(13, 26, 40, 0.72);
+  padding: 16px; background: rgba(13, 26, 40, 0.25);
 }
 .terms-card {
   width: min(520px, 100%); max-height: 90vh; overflow-y: auto;
