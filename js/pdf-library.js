@@ -114,11 +114,14 @@
       group.items.push(section);
     });
     collections.forEach(function (group) {
-      list.appendChild(makeText("h2", "pdf-library-group-title", group.name + " (" + group.items.length + ")"));
+      const wrapper = document.createElement("section");
+      wrapper.className = "pdf-library-collection";
+      wrapper.appendChild(makeText("h2", "pdf-library-group-title", group.name + " (" + group.items.length + ")"));
       const cards = document.createElement("div");
       cards.className = "past-paper-grid pdf-library-group";
       group.items.forEach(function (section) { cards.appendChild(buildSection(section)); });
-      list.appendChild(cards);
+      wrapper.appendChild(cards);
+      list.appendChild(wrapper);
     });
     emptyNote.textContent = sections.length
       ? "No PDF sections for this subject yet."
