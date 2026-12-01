@@ -195,4 +195,39 @@ for(let i=1;i<=16;i++){const paperNo=i%2===1?1:2;pack.push(physicsPaper(40+i,pap
 const current=window.EXAM_PAPERS||[];
 window.EXAM_PAPERS=current.concat(pack);
 window.KCSE_2024_PRACTICE_PAPERS=pack;
+
+/* The preceding 2025 pack builds the paper cards before this script runs.
+   Append the 2024 cards to those groups so the new papers are actually selectable. */
+const paperGrid=document.querySelector("#paper-buttons")||document.querySelector(".exam-grid");
+if(paperGrid){
+ for(const p of pack){
+  let subjectGroup=Array.from(paperGrid.querySelectorAll(".exam-subject-group")).find(el=>(el.querySelector("h3")?.textContent||"").startsWith(p.subject));
+  if(!subjectGroup){
+   subjectGroup=document.createElement("section");subjectGroup.className="exam-subject-group";
+   const heading=document.createElement("h3");heading.textContent=p.subject+" — 0 papers";subjectGroup.appendChild(heading);paperGrid.appendChild(subjectGroup);
+  }
+  let paperGroup=Array.from(subjectGroup.querySelectorAll(".exam-paper-group")).find(el=>(el.querySelector("h4")?.textContent||"").startsWith("Paper "+p.paperNumber+" "));
+  if(!paperGroup){
+   paperGroup=document.createElement("div");paperGroup.className="exam-paper-group";
+   const heading=document.createElement("h4");heading.textContent="Paper "+p.paperNumber+" (0 papers)";paperGroup.appendChild(heading);
+   const list=document.createElement("div");list.className="exam-grid exam-grid-expanded";paperGroup.appendChild(list);subjectGroup.appendChild(paperGroup);
+  }
+  const list=paperGroup.querySelector(".exam-grid-expanded");
+  const button=document.createElement("button");button.type="button";button.className="exam-choice";
+  button.dataset.paper=p.id;button.dataset.subject=p.subject;button.dataset.paperNumber=String(p.paperNumber);
+  const title=document.createElement("b");title.textContent=p.paper;
+  const meta=document.createElement("span");
+  meta.textContent=(p.duration===150?"2 hours 30 minutes":"2 hours")+" · "+p.totalMarks+" marks · "+p.questions.length+" questions"+(p.choiceCount?" listed · answer 21":" · answer all");
+  button.append(title,meta);list.appendChild(button);
+ }
+ for(const subjectGroup of paperGrid.querySelectorAll(".exam-subject-group")){
+  const subject=(subjectGroup.querySelector("h3")?.textContent||"").split(" — ")[0];
+  const subjectCount=subjectGroup.querySelectorAll("button[data-paper]").length;
+  subjectGroup.querySelector("h3").textContent=subject+" — "+subjectCount+" papers";
+  for(const paperGroup of subjectGroup.querySelectorAll(".exam-paper-group")){
+   const paperMatch=(paperGroup.querySelector("h4")?.textContent||"").match(/Paper (\d+)/);
+   if(paperMatch)paperGroup.querySelector("h4").textContent="Paper "+paperMatch[1]+" ("+paperGroup.querySelectorAll("button[data-paper]").length+" papers)";
+  }
+ }
+}
 })();
