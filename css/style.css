@@ -1268,3 +1268,14 @@ body:not(.app-ready)::after {
 .structured-question ol{margin-top:10px}
 .structured-question li{padding:5px 0}
 @media print{.unit-question details,.unit-marking{break-inside:avoid}.senior-learning-unit{display:block}.unit-panel{break-inside:avoid;margin:12px 0}}
+
+/* Grade chooser on the Mathematics and Physics pages */
+.grade-chooser-intro{margin:6px 0 14px}
+.grade-chooser{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px;margin-bottom:24px}
+.grade-chooser .grade-card{min-height:0;display:flex;flex-direction:column;gap:4px;color:var(--text);text-decoration:none}
+.grade-chooser .grade-card:hover{text-decoration:none}
+.grade-card b{color:var(--text);font-size:1.05rem}
+.grade-card .grade-card-count{color:var(--primary);font-weight:700}
+.grade-card.is-empty{opacity:.55;cursor:default}
+.grade-card.is-empty:hover{transform:none;outline:none;border-color:var(--border);box-shadow:var(--shadow)}
+.grade-view-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:6px 0 14px}

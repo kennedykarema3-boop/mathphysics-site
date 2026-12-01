@@ -38,8 +38,8 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v72`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v72` → `mathphysics-shell-v73`).
+The current cache is `mathphysics-shell-v73`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v73` → `mathphysics-shell-v74`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
@@ -78,7 +78,7 @@ structured-papers.html ──loads──> js/structured-papers.js + js/structure
 ## Subject pages and grade labels
 
 - `mathematics.html` and `physics.html` are the pages the **Mathematics** and **Physics** buttons on the home page open. Each starts with that subject's papers (past-paper archive, exam room, structured papers), then lists its topics with search.
-- Topics are shown in sections, in the order set by `SECTIONS` at the top of `js/subject-page.js`. The sections use grade labels: Form 1 → Grade 9, Form 2 → Grade 10, Form 3 → Grade 11. Form 4 keeps its name. The KCSE practice sets and the Senior School topics have their own sections.
+- The Mathematics and Physics pages open on a grade chooser. Choosing a grade (Grade 9, Grade 10, Grade 11, Form 4, KCSE practice or Senior school) shows only that grade’s topics, and the page address changes to that grade (for example `#grade-10`), so Back and refresh keep the choice. Grades are set by `SECTIONS` at the top of `js/subject-page.js`: Form 1 → Grade 9, Form 2 → Grade 10, Form 3 → Grade 11, and Form 4 keeps its name. Searching looks across every grade and ignores the chooser; clearing the search returns to the grade that was chosen.
 - The topic data still uses the level names (`Form 1` to `Form 4`, `KCSE extension`, and so on). To change a label, edit the `title` of its section in `SECTIONS`. To move topics to another section, change that section's `levels`.
 - Extra subtopic notes for the Mathematics and Physics form topics (Grades 9 to 11 and Form 4) are in `js/maths-form-notes-1.js` to `js/maths-form-notes-4.js` and `js/physics-form-notes-1.js` to `js/physics-form-notes-4.js`. Each file adds notes to the topics it lists, and skips any note whose heading already exists, so it is safe to load more than once. Add the new files to `topic.html` and `SHELL_FILES` in `sw.js` if you create more.
 - Form 4 diagrams and sketches: `js/maths-form4-diagrams-1.js`, `js/maths-form4-diagrams-2.js`, and `js/physics-form4-diagrams-1.js` to `js/physics-form4-diagrams-3.js`. Each file adds SVG diagrams to a topic’s `diagrams` list, with a title and a caption. `js/topic.js` shows them below the notes under “Diagrams and sketches”. Diagrams are merged by title, so loading a file twice does not duplicate them. Add any new diagram file to `topic.html` and to `SHELL_FILES` in `sw.js`.
