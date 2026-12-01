@@ -1279,3 +1279,8 @@ body:not(.app-ready)::after {
 .grade-card.is-empty{opacity:.55;cursor:default}
 .grade-card.is-empty:hover{transform:none;outline:none;border-color:var(--border);box-shadow:var(--shadow)}
 .grade-view-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+
+/* PDF Library collection layout */
+.pdf-library-collection{grid-column:1/-1;min-width:0;margin:12px 0 24px}
+.pdf-library-group-title{margin:18px 0 12px;color:var(--primary,#1f4e79)}
+.pdf-library-group{margin:0}
