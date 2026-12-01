@@ -38,8 +38,8 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v74`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v74` → `mathphysics-shell-v75`).
+The current cache is `mathphysics-shell-v82`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v82` → `mathphysics-shell-v83`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
@@ -82,6 +82,7 @@ structured-papers.html ──loads──> js/structured-papers.js + js/structure
 - The topic data still uses the level names (`Form 1` to `Form 4`, `KCSE extension`, and so on). To change a label, edit the `title` of its section in `SECTIONS`. To move topics to another section, change that section's `levels`.
 - Extra subtopic notes for the Mathematics and Physics form topics (Grades 9 to 11 and Form 4) are in `js/maths-form-notes-1.js` to `js/maths-form-notes-4.js` and `js/physics-form-notes-1.js` to `js/physics-form-notes-4.js`. Each file adds notes to the topics it lists, and skips any note whose heading already exists, so it is safe to load more than once. Add the new files to `topic.html` and `SHELL_FILES` in `sw.js` if you create more.
 - Form 4 diagrams and sketches: `js/maths-form4-diagrams-1.js`, `js/maths-form4-diagrams-2.js`, and `js/physics-form4-diagrams-1.js` to `js/physics-form4-diagrams-3.js`. Each file adds SVG diagrams to a topic’s `diagrams` list, with a title and a caption. `js/topic.js` shows them below the notes under “Diagrams and sketches”. Diagrams are merged by title, so loading a file twice does not duplicate them. Add any new diagram file to `topic.html` and to `SHELL_FILES` in `sw.js`.
+- Mathematics Grade 9 notes: `js/maths-grade9-notes.js` adds notes to the eight Grade 9 (Form 1) topics so that each topic’s notes come to at least 1,000 words. A note is skipped if its heading already exists, so loading the file twice does not duplicate it.
 
 ## How to add a new topic
 
