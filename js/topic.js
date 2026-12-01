@@ -25,6 +25,9 @@ if (!topic) {
   document.getElementById("notes").innerHTML = topic.notes.map(function(note){
     return `<div class="note"><h3>${escapeTopicText(note.heading)}</h3><div>${note.body}</div></div>`;
   }).join("");
+  if (topic.diagrams && topic.diagrams.length) {
+    document.getElementById("notes").insertAdjacentHTML("beforeend", `<div class="topic-diagrams"><h3>Diagrams and sketches</h3>${topic.diagrams.map(function(d){return `<figure class="unit-diagram">${d.svg}<figcaption class="topic-diagram-caption"><b>${escapeTopicText(d.title)}.</b> ${escapeTopicText(d.caption)}</figcaption></figure>`;}).join("")}</div>`);
+  }
   document.getElementById("examples").innerHTML = topic.examples.map(function(ex,i){
     return `<div class="example"><p class="example-q"><b>Example ${i+1}:</b> ${escapeTopicText(ex.question)}</p><p class="hint">Try it yourself first, then check the working.</p><button class="btn btn-light toggle-steps" type="button">Show solution</button><div class="solution" hidden><ol>${ex.steps.map(function(s){return `<li>${escapeTopicText(s)}</li>`;}).join("")}</ol><p class="answer">Answer: ${escapeTopicText(ex.answer)}</p></div></div>`;
   }).join("");
