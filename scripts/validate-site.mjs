@@ -68,6 +68,7 @@ else {
     if (!fs.existsSync(path.join(root, target))) failures.push("Missing service-worker shell asset: " + item);
   }
   if (!shellPaths.includes("./js/kcse-2025-practice-papers.js")) failures.push("The KCSE 2025 practice pack is not in the offline shell.");
+  if (!shellPaths.includes("./js/kcse-2024-practice-papers.js")) failures.push("The KCSE 2024 practice pack is not in the offline shell.");
   if (!shellPaths.includes("./js/exam-library-filters.js")) failures.push("The exam library filters are not in the offline shell.");
 }
 
@@ -76,7 +77,7 @@ const context = vm.createContext({
   document: { querySelector: () => null },
   console
 });
-for (const file of ["js/structured-papers.js", "js/additional-exams.js", "js/kcse-2025-practice-papers.js"]) {
+for (const file of ["js/structured-papers.js", "js/additional-exams.js", "js/kcse-2025-practice-papers.js", "js/kcse-2024-practice-papers.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
 }
 const papers = vm.runInContext("window.EXAM_PAPERS", context) || [];
@@ -86,6 +87,22 @@ if (!examPage.includes("exam-library-search") || !examPage.includes("js/exam-lib
 const examRenderer = fs.readFileSync(path.join(root, "js/structured-exam.js"), "utf8");
 if (!examRenderer.includes("q.prompt")) failures.push("The structured examination renderer does not display question scenarios.");
 const added = papers.filter((paper) => String(paper.id).startsWith("kcse25-"));
+const new2024 = papers.filter((paper) => String(paper.id).startsWith("kcse24-"));
+if (new2024.length !== 33) failures.push("Expected 33 new 2024-format papers; found " + new2024.length + ".");
+for (const subject of ["Mathematics", "Physics"]) {
+  const expected = subject === "Mathematics" ? 17 : 16;
+  const subjectPapers = new2024.filter((p) => p.subject === subject);
+  if (subjectPapers.length !== expected) failures.push(subject + " should have " + expected + " new 2024-format papers; found " + subjectPapers.length + ".");
+  for (const p of subjectPapers) {
+    const a = p.questions.filter((q) => q.section === (subject === "Mathematics" ? "I" : "A"));
+    const b = p.questions.filter((q) => q.section === (subject === "Mathematics" ? "II" : "B"));
+    const ma = a.reduce((sum, q) => sum + q.marks, 0), mb = b.reduce((sum, q) => sum + q.marks, 0);
+    if (subject === "Mathematics" && (a.length !== 16 || b.length !== 8 || ma !== 50 || mb !== 80 || p.choiceCount !== 5 || p.totalMarks !== 100 || p.duration !== 150)) failures.push(p.id + " has invalid 2024 Mathematics format.");
+    if (subject === "Physics" && (a.length !== 13 || b.length !== 5 || ma !== 25 || mb !== 55 || p.totalMarks !== 80 || p.duration !== 120)) failures.push(p.id + " has invalid 2024 Physics format.");
+    if (p.questions.some(q => q.parts.reduce((sum, part) => sum + part.marks, 0) !== q.marks || q.parts.some(part => !part.scheme?.length || !part.answer))) failures.push(p.id + " has incomplete marking data.");
+    if (subject === "Physics" && p.paperNumber === 2 && !p.questions.filter(q => q.section === "B").some(q => q.parts.some(part => part.diagram))) failures.push(p.id + " is missing Physics Paper 2 diagrams.");
+  }
+}
 if (added.length !== 20) failures.push("Expected 20 KCSE 2025-reference papers; found " + added.length + ".");
 for (const subject of ["Mathematics", "Physics"]) {
   for (const paperNo of [1, 2]) {
@@ -128,4 +145,4 @@ if (failures.length) {
   process.exit(1);
 }
 console.log("MathPhysics Hub validation passed.");
-console.log("Checked " + files.length + " repository files, local HTML/CSS references, JavaScript syntax, manifest, offline shell and " + added.length + " KCSE 2025-reference practice papers.");
+console.log("Checked " + files.length + " repository files, local HTML/CSS references, JavaScript syntax, manifest, offline shell and " + added.length + " KCSE 2025-reference practice papers and " + new2024.length + " KCSE 2024-format papers.");
