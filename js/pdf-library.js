@@ -38,10 +38,10 @@
     actions.className = "past-paper-actions";
     if (section.paperData) {
       const paperButton = document.createElement("button");
-      paperButton.type = "button"; paperButton.className = "btn"; paperButton.textContent = "Download question paper PDF";
+      paperButton.type = "button"; paperButton.className = "btn"; paperButton.textContent = "Save question paper as PDF";
       paperButton.addEventListener("click", function () { downloadPrintable(section.paperData, "question"); });
       const solutionButton = document.createElement("button");
-      solutionButton.type = "button"; solutionButton.className = "btn btn-light"; solutionButton.textContent = "Download worked solutions PDF";
+      solutionButton.type = "button"; solutionButton.className = "btn btn-light"; solutionButton.textContent = "Save worked solutions as PDF";
       solutionButton.addEventListener("click", function () { downloadPrintable(section.paperData, "solutions"); });
       actions.append(paperButton, solutionButton);
     } else if (isAllowedLink(section.pdf)) {
