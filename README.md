@@ -38,8 +38,8 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v85`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v85` → `mathphysics-shell-v86`).
+The current cache is `mathphysics-shell-v86`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v86` → `mathphysics-shell-v87`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
@@ -86,6 +86,8 @@ structured-papers.html ──loads──> js/structured-papers.js + js/structure
 - Mathematics Grade 10 notes: `js/maths-grade10-notes.js` adds notes to the 35 Grade 10 (Form 2) Mathematics topics so that each topic’s notes come to at least 1,000 words. It loads after the Grade 9 file in `topic.html` and is listed in `SHELL_FILES` in `sw.js`. A note is skipped if its heading already exists, so loading the file twice does not duplicate it.
 - Mathematics Grade 11 notes: `js/maths-grade11-notes.js` adds notes to the 33 Grade 11 (Form 3) Mathematics topics so that each topic’s notes come to at least 1,000 words. It loads after the Grade 10 file in `topic.html` and is listed in `SHELL_FILES` in `sw.js`. A note is skipped if its heading already exists, so loading the file twice does not duplicate it.
 - Physics Grade 9 notes: `js/physics-grade9-notes.js` adds notes to the seven Grade 9 (Form 1) Physics topics so that each topic’s notes come to at least 1,000 words. It loads after the Grade 11 Mathematics file in `topic.html` and is listed in `SHELL_FILES` in `sw.js`. A note is skipped if its heading already exists, so loading the file twice does not duplicate it.
+- Physics Grade 10 notes: `js/physics-grade10-notes.js` adds notes to the 33 Grade 10 (Form 2) Physics topics so that each topic’s notes come to at least 1,000 words. It loads after the Physics Grade 9 file in `topic.html` and is listed in `SHELL_FILES` in `sw.js`. A note is skipped if its heading already exists, so loading the file twice does not duplicate it.
+
 ## How to add a new topic
 
 1. Open `js/data.js` and copy a whole topic block, from `{` to `},`.
