@@ -38,8 +38,8 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v87`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v87` → `mathphysics-shell-v88`).
+The current cache is `mathphysics-shell-v88`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v88` → `mathphysics-shell-v89`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
@@ -88,6 +88,7 @@ structured-papers.html ──loads──> js/structured-papers.js + js/structure
 - Physics Grade 9 notes: `js/physics-grade9-notes.js` adds notes to the seven Grade 9 (Form 1) Physics topics so that each topic’s notes come to at least 1,000 words. It loads after the Grade 11 Mathematics file in `topic.html` and is listed in `SHELL_FILES` in `sw.js`. A note is skipped if its heading already exists, so loading the file twice does not duplicate it.
 - Physics Grade 10 notes: `js/physics-grade10-notes.js` adds notes to the 33 Grade 10 (Form 2) Physics topics so that each topic’s notes come to at least 1,000 words. It loads after the Physics Grade 9 file in `topic.html` and is listed in `SHELL_FILES` in `sw.js`. A note is skipped if its heading already exists, so loading the file twice does not duplicate it.
 - Physics Grade 11 notes: `js/physics-grade11-notes.js` adds notes to the 30 Grade 11 (Form 3) Physics topics so that each topic’s notes come to at least 1,000 words. It loads after the Physics Grade 10 file in `topic.html` and is listed in `SHELL_FILES` in `sw.js`. A note is skipped if its heading already exists, so loading the file twice does not duplicate it.
+- Mathematics Form 4 notes: `js/maths-form4-extra-notes.js` adds notes to the 22 Form 4 (Mathematics) topics so that each topic’s notes come to at least 1,000 words. It loads after the Mathematics Grade 11 file in `topic.html` and is listed in `SHELL_FILES` in `sw.js`. A note is skipped if its heading already exists, so loading the file twice does not duplicate it.
 
 ## How to add a new topic
 
