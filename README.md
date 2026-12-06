@@ -44,8 +44,8 @@ and it works **without internet** after the first visit.
 - Installing only works on **https** (GitHub Pages and Netlify are fine) or localhost.
 
 **Whenever you publish an update that changes the offline app shell, bump `CACHE_NAME` in `sw.js`.**
-The current cache is `mathphysics-shell-v88`; for the next release, increment the
-version suffix (for example, `mathphysics-shell-v88` → `mathphysics-shell-v89`).
+The current cache is `mathphysics-shell-v89`; for the next release, increment the
+version suffix (for example, `mathphysics-shell-v89` → `mathphysics-shell-v90`).
 Installed apps then receive a waiting update and show the
 "New lessons and fixes are ready — Update" prompt. Keep the `SHELL_FILES` list
 in `sw.js` aligned with every page and JavaScript file students must be able to
@@ -110,6 +110,8 @@ Extra notes files:
 - Physics Grade 9 notes: `js/physics-grade9-notes.js` adds notes to the seven Grade 9 (Form 1) Physics topics.
 - Physics Grade 10 notes: `js/physics-grade10-notes.js` adds notes to the 33 Grade 10 (Form 2) Physics topics. It loads after the Physics Grade 9 file.
 - Physics Grade 11 notes: `js/physics-grade11-notes.js` adds notes to the 30 Grade 11 (Form 3) Physics topics. It loads after the Physics Grade 10 file.
+- Physics Form 4 notes: `js/physics-form4-extra-notes.js`, `js/physics-form4-extra-notes-2.js` and `js/physics-form4-extra-notes-3.js` add notes to the 29 Form 4 Physics topics. They load after the Physics Grade 11 file, in that order.
+- Physics Form 4 revision notes: `js/physics-form4-revision-notes.js`, `js/physics-form4-revision-notes-2.js` and `js/physics-form4-revision-notes-3.js` add common-mistake notes, exam-style questions with model answers, revision checklists and extended worked examples to the same topics. Every Physics Form 4 topic now has at least 1,000 words of notes.
 - Older subtopic notes for the form topics: `js/maths-form-notes-1.js` to `js/maths-form-notes-4.js` and `js/physics-form-notes-1.js` to `js/physics-form-notes-4.js`.
 
 Form 4 diagrams and sketches: `js/maths-form4-diagrams-1.js`, `js/maths-form4-diagrams-2.js`, and `js/physics-form4-diagrams-1.js` to `js/physics-form4-diagrams-3.js`. Each file adds SVG diagrams to a topic's `diagrams` list, with a title and a caption. `js/topic.js` shows them below the notes under "Diagrams and sketches". Diagrams are merged by title, so loading a file twice does not duplicate them.
