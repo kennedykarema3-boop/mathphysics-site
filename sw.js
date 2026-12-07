@@ -2,7 +2,7 @@
    Version changes create a waiting worker. It only activates after an
    explicit SKIP_WAITING message from the user's "Install update" action.
 */
-const CACHE_NAME = "mathphysics-shell-v89";
+const CACHE_NAME = "mathphysics-shell-v90";
 const SHELL_FILES = [
   "./",
   "./index.html",
@@ -80,6 +80,24 @@ const SHELL_FILES = [
   "./js/physics-form4-revision-notes.js",
   "./js/physics-form4-revision-notes-2.js",
   "./js/physics-form4-revision-notes-3.js",
+  "./js/senior-extension-maths-notes-1.js",
+  "./js/senior-extension-maths-notes-2.js",
+  "./js/senior-extension-maths-notes-3.js",
+  "./js/senior-extension-maths-notes-4.js",
+  "./js/senior-extension-physics-notes-1.js",
+  "./js/senior-extension-physics-notes-2.js",
+  "./js/senior-extension-physics-notes-3.js",
+  "./js/senior-extension-physics-notes-4.js",
+  "./js/senior-extension-physics-notes-5.js",
+  "./js/senior-extension-physics-notes-6.js",
+  "./js/senior-school-maths-notes-1.js",
+  "./js/senior-school-maths-notes-2.js",
+  "./js/senior-school-maths-notes-3.js",
+  "./js/senior-school-maths-notes-4.js",
+  "./js/senior-school-physics-notes-1.js",
+  "./js/senior-school-physics-notes-2.js",
+  "./js/senior-school-physics-notes-3.js",
+  "./js/senior-school-physics-notes-4.js",
   "./kcse.html",
   "./js/kcse-data.js",
   "./js/kcse.js",
