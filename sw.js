@@ -2,7 +2,7 @@
    Version changes create a waiting worker. It only activates after an
    explicit SKIP_WAITING message from the user's "Install update" action.
 */
-const CACHE_NAME = "mathphysics-shell-v116";
+const CACHE_NAME = "mathphysics-shell-v117";
 const SHELL_FILES = [
   "./",
   "./index.html",
@@ -125,6 +125,10 @@ const SHELL_FILES = [
   "./js/kcse-extension-physics-notes-14.js",
   "./js/kcse-extension-physics-notes-15.js",
   "./js/kcse-extension-physics-notes-16.js",
+  "./js/kcse-additional-maths-notes-1.js",
+  "./js/kcse-additional-maths-notes-2.js",
+  "./js/kcse-additional-physics-notes-1.js",
+  "./js/kcse-additional-physics-notes-2.js",
   "./kcse.html",
   "./js/kcse-data.js",
   "./js/kcse.js",
