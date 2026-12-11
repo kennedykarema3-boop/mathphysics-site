@@ -2,7 +2,7 @@
    Version changes create a waiting worker. It only activates after an
    explicit SKIP_WAITING message from the user's "Install update" action.
 */
-const CACHE_NAME = "mathphysics-shell-v118";
+const CACHE_NAME = "mathphysics-shell-v119";
 const SHELL_FILES = [
   "./",
   "./index.html",
@@ -210,18 +210,29 @@ self.addEventListener("fetch", function (event) {
   const appScope = new URL(self.registration.scope);
   if (url.origin !== appScope.origin || !url.href.startsWith(appScope.href)) return;
 
+  // Page navigations are served from the cache at once, so offline or on a
+  // slow connection the page appears without waiting for a network timeout.
+  // The network copy is fetched in the background and refreshes the cache for
+  // the next visit. Query strings are ignored when matching, because pages
+  // such as topic.html are static shells that read their parameters at runtime.
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request).then(function (response) {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+      caches.match(request, { ignoreSearch: true }).then(function (cached) {
+        const network = fetch(request).then(function (response) {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(function (cache) { return cache.put(request, copy); }).catch(function () {});
+          }
+          return response;
+        });
+        if (cached) {
+          network.catch(function () {});
+          return cached;
         }
-        return response;
-      }).catch(function () {
-        return caches.match(request).then(function (cached) {
-          return cached || caches.match(new URL("offline.html", appScope).href) ||
-            caches.match(new URL("index.html", appScope).href);
+        return network.catch(function () {
+          return caches.match(new URL("offline.html", appScope).href).then(function (page) {
+            return page || caches.match(new URL("index.html", appScope).href);
+          });
         });
       })
     );
