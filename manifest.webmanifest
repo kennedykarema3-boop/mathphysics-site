@@ -19,9 +19,13 @@
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
+  "screenshots": [
+    { "src": "screenshots/home-phone.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Home page with topics, practice and exam tools" },
+    { "src": "screenshots/topic-desktop.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Topic notes with key formulas and worked examples" }
+  ],
   "shortcuts": [
-    { "name": "Mixed Practice", "short_name": "Practice", "url": "./quiz.html?id=mixed", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Formula Sheet", "short_name": "Formulas", "url": "./formulas.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "My Progress", "short_name": "Progress", "url": "./progress.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Mixed Practice", "short_name": "Practice", "description": "Start a mixed set of practice questions", "url": "./quiz.html?id=mixed", "icons": [{ "src": "icons/shortcut-practice.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Formula Sheet", "short_name": "Formulas", "description": "Open the formula sheet", "url": "./formulas.html", "icons": [{ "src": "icons/shortcut-formulas.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "My Progress", "short_name": "Progress", "description": "See your saved progress", "url": "./progress.html", "icons": [{ "src": "icons/shortcut-progress.png", "sizes": "96x96", "type": "image/png" }] }
   ]
 }

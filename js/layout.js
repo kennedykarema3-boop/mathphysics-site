@@ -184,6 +184,7 @@ function showToast(message, actionLabel, action) {
      opens step-by-step instructions instead.
    ========================================================= */
 let installPrompt = null;
+const DECLINED_KEY = "mathphysics-install-declined";   // set when the browser prompt was dismissed
 
 function isInstalled() {
   return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
@@ -196,7 +197,7 @@ function isIOS() {
 }
 
 function canInstall() {
-  return !isInstalled() && (installPrompt !== null || isIOS());
+  return !isInstalled() && (installPrompt !== null || storeGet(DECLINED_KEY) === "1" || isIOS());
 }
 
 // Show or hide every install button on the page (header + home banner)
@@ -209,13 +210,18 @@ function updateInstallUI() {
 
 function startInstall() {
   if (installPrompt) {
-    installPrompt.prompt();
-    installPrompt.userChoice.then(function () {
-      installPrompt = null;
+    const promptEvent = installPrompt;
+    installPrompt = null;   // the browser lets each install prompt be shown only once
+    promptEvent.prompt();
+    promptEvent.userChoice.then(function (choice) {
+      // Keep the install button after a "not now", so the browser-menu route stays available
+      storeSet(DECLINED_KEY, choice && choice.outcome === "dismissed" ? "1" : "0");
       updateInstallUI();
     });
   } else if (isIOS()) {
     document.getElementById("ios-help").hidden = false;
+  } else {
+    showToast("To get the full app (its own window, no browser bars), open the browser menu (⋮) and choose Install app.");
   }
 }
 
@@ -227,6 +233,7 @@ window.addEventListener("beforeinstallprompt", function (event) {
 
 window.addEventListener("appinstalled", function () {
   installPrompt = null;
+  storeSet(DECLINED_KEY, "0");
   updateInstallUI();
   showToast("🎉 Installed! Find MathPhysics Hub on your home screen.");
 });
